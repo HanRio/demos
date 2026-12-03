@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:">
+<link rel="icon" href="data:,">
+<title>CONTEXT DIFF — 맥락을 붙이면 요약이 덜 틀려요</title>
+<style>
+  /* 방향: 교정지. 왼쪽 원고에는 취소선, 오른쪽에는 형광펜. 허브의 종이색 톤을 잇는다.
+     외부 요청이 없어야 해서 글꼴은 기기에 있는 것만 쓴다. */
+  :root {
+    --bg: #F3F1EC; --surface: #FDFCF9; --fg: #181714; --muted: #5E5B55; --line: #D9D5CC;
+    --hi: #FFE766; --hi-soft: #FFF3B0; --hi-fg: #181714; --pen: #B3361B;
+    --sans: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141412; --surface: #1D1C19; --fg: #EFECE5; --muted: #A8A49B; --line: #34322D;
+      --hi: #FFD83D; --hi-soft: #4A4119; --hi-fg: #181714; --pen: #FF8A6E; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg); font: 400 16px/1.7 var(--sans); word-break: keep-all; overflow-wrap: anywhere; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px 64px; }
+  header { padding: 40px 0 28px; }
+  header a { color: var(--muted); font-size: 14px; display: inline-block; padding: 10px 0; }
+  h1 { font-size: clamp(2rem, 1.2rem + 3vw, 3.4rem); line-height: 1.15; letter-spacing: -0.04em; text-wrap: balance; margin: 12px 0; }
+  h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--hi-soft) 62%); }
+  header p { color: var(--muted); max-width: 52ch; }
+
+  [role=tablist] { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--fg); }
+  [role=tab] { font: 600 16px/1.3 var(--sans); min-height: 48px; padding: 12px 18px; border: 0; border-radius: 8px 8px 0 0; background: none; color: var(--muted); cursor: pointer; }
+  [role=tab][aria-selected=true] { background: var(--fg); color: var(--bg); }
+  .room { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 16px 0; color: var(--muted); font-size: 14px; }
+  .legend mark { background: var(--hi-soft); color: inherit; padding: 0 4px; }
+  .legend s { color: var(--pen); }
+
+  .board { display: grid; grid-template-columns: 1fr 1.08fr minmax(300px, .9fr); gap: 20px; align-items: start; }
+  .sheet { padding: 20px 22px 28px; border-radius: 4px; }
+  .plain { border: 1px dashed var(--line); }
+  .graphed { background: var(--surface); box-shadow: 0 18px 40px -28px rgb(0 0 0 / .45); border-top: 4px solid var(--hi); }
+  h2 { font-size: 15px; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  .l-title { font-weight: 750; font-size: 17px; line-height: 1.45; margin-top: 18px; }
+  .l-body { margin-top: 4px; }
+  .l-detail { position: relative; padding-left: 14px; margin-top: 4px; font-size: 15px; color: var(--muted); }
+  .l-detail::before { content: ""; position: absolute; left: 0; top: .8em; width: 5px; height: 5px; background: currentColor; }
+  del { color: var(--pen); text-decoration-thickness: 1px; opacity: .85; }
+  mark { background: var(--hi-soft); color: var(--fg); padding: 1px 2px; border-radius: 2px; transition: background-color 180ms var(--ease); }
+  mark[data-f] { border-bottom: 2px solid var(--hi); cursor: pointer; }
+  mark.on { background: var(--hi); color: var(--hi-fg); box-shadow: 0 0 0 2px var(--hi); }
+
+  aside { position: sticky; top: 16px; }
+  aside p.hint { color: var(--muted); font-size: 14px; margin: 8px 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .edge line { stroke: var(--line); stroke-width: 1.2; }
+  .edge text { font-size: 8px; fill: var(--muted); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+  .node { cursor: pointer; }
+  .node .shape { fill: var(--surface); stroke: var(--fg); stroke-width: 1.5; }
+  .node text { font-size: 10.5px; font-weight: 650; fill: var(--fg); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+  .node.on .shape { fill: var(--hi); stroke-width: 2.5; }
+  .node:focus { outline: none; }
+  .node:focus-visible .shape { stroke-width: 4; }
+  .facts { list-style: none; margin-top: 12px; border-top: 1px solid var(--line); }
+  .facts button { display: block; width: 100%; min-height: 44px; text-align: left; font: 400 14px/1.55 var(--sans); color: var(--fg); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 9px 8px; cursor: pointer; }
+  .facts button.on { background: var(--hi); color: var(--hi-fg); }
+
+  details { margin-top: 32px; border-top: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 14px 0; font-weight: 650; }
+  .chat { list-style: none; max-width: 68ch; }
+  .chat li { padding: 4px 0; }
+  .chat time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; margin-right: 10px; }
+  .chat b { margin-right: 8px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 1040px) {
+    .board { grid-template-columns: 1fr 1fr; }
+    aside { grid-column: 1 / -1; position: static; max-width: 560px; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 0 16px 48px; }
+    .board { grid-template-columns: 1fr; }
+    [role=tablist] { flex-wrap: nowrap; }
+    [role=tab] { flex: 1 1 0; padding: 10px 4px; font-size: 14px; }
+    .sheet { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { mark { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../">데모 모음으로</a>
+    <h1>맥락을 붙이면,<br><em>요약이 덜 틀려요.</em></h1>
+    <p>같은 단톡방 대화를 같은 AI에게 두 번 맡겼어요. 한 번은 대화만, 한 번은 지식그래프에서 뽑은 사실을 함께 넣었어요.</p>
+  </header>
+  <main>
+    <div role="tablist" aria-label="예시 대화" id="tabs"></div>
+    <p id="status" role="status">예시를 불러오고 있어요.</p>
+    <div id="panel" role="tabpanel" tabindex="-1" hidden>
+      <div class="room">
+        <span id="room"></span>
+        <span class="legend"><s>취소선</s> 맥락을 넣자 사라진 표현 · <mark>형광펜</mark> 새로 생긴 표현</span>
+      </div>
+      <div class="board">
+        <section class="sheet plain" aria-labelledby="h-plain"><h2 id="h-plain">그래프 없이 요약</h2><div id="plain"></div></section>
+        <section class="sheet graphed" aria-labelledby="h-graph"><h2 id="h-graph">그래프 넣고 요약</h2><div id="graphed"></div></section>
+        <aside aria-labelledby="h-kg">
+          <h2 id="h-kg">이 방의 지식그래프</h2>
+          <p class="hint">점이나 사실에 마우스를 올리거나 눌러 보세요. 이어진 형광펜이 밝아져요.</p>
+          <svg id="graph" viewBox="0 0 320 240" role="group" aria-label="지식그래프"></svg>
+          <ul class="facts" id="facts"></ul>
+        </aside>
+      </div>
+      <details><summary>원문 대화 펼쳐 보기</summary><ol class="chat" id="chat"></ol></details>
+    </div>
+  </main>
+  <footer id="foot">이름과 회사, 대화는 모두 지어낸 예시예요. 이 페이지는 AI를 부르지 않아요.</footer>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const SVG = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, ...kids) => {
+  const n = tag.startsWith('svg:') ? document.createElementNS(SVG, tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  n.append(...kids);
+  return n;
+};
+
+let sample = null;
+let pinned = null; // fact indices kept lit after a tap/click
+
+function paint(active) {
+  const on = new Set(active ?? pinned ?? []);
+  document.querySelectorAll('[data-f]').forEach((n) => {
+    const own = n.dataset.f.split(' ').map(Number);
+    // a node lights up only when it belongs to a lit fact
+    n.classList.toggle('on', own.some((i) => on.has(i)));
+    if (n.matches('button, .node')) n.setAttribute('aria-pressed', String(pinned !== null && own.some((i) => pinned.includes(i))));
+  });
+}
+
+function link(node, indices) {
+  if (!indices.length) return;
+  const same = () => pinned !== null && pinned.join() === indices.join();
+  const toggle = () => { pinned = same() ? null : indices; paint(); };
+  node.dataset.f = indices.join(' ');
+  node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') paint(indices); });
+  node.addEventListener('pointerleave', () => paint());
+  node.addEventListener('focus', () => paint(indices));
+  node.addEventListener('blur', () => paint());
+  node.addEventListener('click', toggle);
+  if (node.matches('.node')) node.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+}
+
+// side "del" rebuilds the plain summary, side "add" the graph-informed one
+function drawSummary(box, diff, side) {
+  const lines = [[]];
+  for (const tok of diff) {
+    if (tok.k !== 'same' && tok.k !== side) continue;
+    if (tok.t === '\n') lines.push([]);
+    else lines[lines.length - 1].push(tok);
+  }
+  box.replaceChildren(...lines.filter((l) => l.length).map((line) => {
+    const mark = line[0].t;
+    const cls = mark === '▪' ? 'l-title' : mark === '·' ? 'l-detail' : 'l-body';
+    const words = cls === 'l-body' ? line : line.slice(1);
+    const p = el('p', { class: cls });
+    let run = null;
+    words.forEach((tok, i) => {
+      const facts = (tok.facts ?? []).join(' ');
+      const key = `${tok.k} ${facts}`;
+      if (run && run.key === key) { run.node.append(` ${tok.t}`); return; }
+      if (i) p.append(' ');
+      if (tok.k === 'same') { p.append(tok.t); run = null; return; }
+      const node = el(tok.k === 'add' ? 'mark' : 'del', {}, tok.t);
+      if (facts) link(node, tok.facts);
+      p.append(node);
+      run = { key, node };
+    });
+    return p;
+  }));
+}
+
+function drawGraph({ nodes, edges, facts }) {
+  const at = new Map(nodes.map((n) => [n.id, n]));
+  const lines = edges.map((e) => {
+    const a = at.get(e.s), b = at.get(e.o);
+    return el('svg:g', { class: 'edge' },
+      el('svg:line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y }),
+      el('svg:text', { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + 3 }, e.p));
+  });
+  const dots = nodes.map((n) => {
+    const own = facts.flatMap((f, i) => (f.nodes.includes(n.id) ? [i] : []));
+    // people are circles, everything else squares, so type does not rely on color
+    const shape = n.type === '사람'
+      ? el('svg:circle', { class: 'shape', cx: n.x, cy: n.y, r: 9 })
+      : el('svg:rect', { class: 'shape', x: n.x - 8, y: n.y - 8, width: 16, height: 16, rx: 2 });
+    const g = el('svg:g', { class: 'node' }, shape, el('svg:text', { x: n.x, y: n.y + 21 }, n.name));
+    if (own.length) {
+      for (const [k, v] of Object.entries({ tabindex: 0, role: 'button', 'aria-label': `${n.name} (${n.type})`, 'aria-pressed': 'false' })) g.setAttribute(k, v);
+      link(g, own);
+    }
+    return g;
+  });
+  $('graph').replaceChildren(...lines, ...dots);
+  $('facts').replaceChildren(...facts.map((f, i) => {
+    const b = el('button', { type: 'button', 'aria-pressed': 'false' }, el('b', {}, f.key), ` · ${f.text}`);
+    link(b, [i]);
+    return el('li', {}, b);
+  }));
+}
+
+function show(samples, index) {
+  sample = samples[index];
+  pinned = null;
+  [...$('tabs').children].forEach((t, i) => {
+    t.setAttribute('aria-selected', String(i === index));
+    t.tabIndex = i === index ? 0 : -1;
+  });
+  $('panel').setAttribute('aria-labelledby', `tab-${sample.id}`);
+  $('room').textContent = `${sample.chat} · 메시지 ${sample.messages.length}개`;
+  drawSummary($('plain'), sample.diff, 'del');
+  drawSummary($('graphed'), sample.diff, 'add');
+  drawGraph(sample.graph);
+  $('chat').replaceChildren(...sample.messages.map((m) =>
+    el('li', {}, el('time', {}, m.time), el('b', {}, m.sender), m.text)));
+}
+
+async function start() {
+  const res = await fetch('data.json');
+  if (!res.ok) throw new Error(`data.json ${res.status}`);
+  const { samples, model, generated } = await res.json();
+  $('tabs').replaceChildren(...samples.map((s, i) => {
+    const t = el('button', { type: 'button', role: 'tab', id: `tab-${s.id}`, 'aria-controls': 'panel' }, s.title);
+    t.addEventListener('click', () => show(samples, i));
+    t.addEventListener('keydown', (e) => {
+      const n = samples.length;
+      const next = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      show(samples, next);
+      $('tabs').children[next].focus();
+    });
+    return t;
+  }));
+  show(samples, 0);
+  $('foot').append(` 요약은 ${generated}에 ${model} 모델로 미리 만들었고, 손으로 고치지 않았어요.`);
+  $('status').hidden = true;
+  $('panel').hidden = false;
+}
+
+start().catch((e) => {
+  console.error(e);
+  $('status').textContent = '예시를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';
+});
+</script>
+</body>
+</html>
