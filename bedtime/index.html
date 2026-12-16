@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1시 반 소등</title>
+<meta name="claude:search" content="새벽 1시 30분까지 잠들도록 돕는 모바일 취침 코치 페이지. 남은 시간을 크게 보여 주고, 시간대마다 할 일을 알려 주며, '한 편만 더'를 누르면 그만큼 늦어지는 시각을 계산해 거절한다. 아이폰 단축어와 안드로이드 취침 모드로 폰을 실제로 잠그는 설정법과 연속 성공 기록이 있다. 어두운 화면의 취침 타이머, 수면 습관 앱과 비슷하다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0e1116;--card:#171b22;--ink:#e9e6df;--dim:#8a8f98;--line:#262b34;--warm:#f0b35a;--red:#ff6b5a;--ok:#7fd1a3}
+:root[data-theme="light"]{--bg:#f6f3ee;--card:#fff;--ink:#1d1f23;--dim:#6b6f76;--line:#e4dfd6;--warm:#b8741a;--red:#c9382a;--ok:#2f8a5a}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f3ee;--card:#fff;--ink:#1d1f23;--dim:#6b6f76;--line:#e4dfd6;--warm:#b8741a;--red:#c9382a;--ok:#2f8a5a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,-apple-system,system-ui,sans-serif;overflow-x:clip}
+main{max-width:520px;margin:0 auto;padding:24px 20px 64px}
+h1{font-size:15px;font-weight:600;color:var(--dim);margin:0 0 8px}
+h2{font-size:20px;margin:36px 0 12px}
+#clock{font-size:clamp(56px,20vw,88px);font-weight:700;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#sub{color:var(--dim);margin:6px 0 0}
+#now{font-size:20px;font-weight:600;margin:20px 0 0;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+body.late #clock,body.late #now{color:var(--red)}
+body.close #clock{color:var(--warm)}
+ol{list-style:none;padding:0;margin:0}
+ol li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+ol li b{font-variant-numeric:tabular-nums;font-weight:600}
+ol li.on{color:var(--ink)}
+ol li.on b{color:var(--warm)}
+ol li.done{text-decoration:line-through;opacity:.5}
+button{font:inherit;font-size:17px;font-weight:600;min-height:52px;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:10px}
+button.main{background:var(--warm);color:#1a1307;border:0}
+button:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+#verdict{margin:12px 0 0;padding:14px 16px;border-radius:14px;border:1px solid var(--red);display:none}
+#verdict.show{display:block}
+#streak{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#streak i{width:28px;height:28px;border-radius:8px;background:var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--dim)}
+#streak i.y{background:var(--ok);color:#06210f}
+#streak i.n{background:var(--red);color:#2a0703}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:10px}
+summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+details li{margin:6px 0}
+details ol{list-style:decimal;padding-left:20px}
+details ol li{display:list-item;border:0;padding:2px 0;color:var(--ink)}
+.tip{color:var(--dim);font-size:14px}
+code{background:var(--line);padding:1px 6px;border-radius:6px;font-size:14px}
+#lock{position:fixed;inset:0;background:#000;color:#bbb;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;z-index:9}
+#lock.show{display:flex}
+#lock p{font-size:22px;line-height:1.5;margin:0 0 28px;max-width:320px}
+#lock button{max-width:320px;background:#111;color:#999;border-color:#222}
+</style>
+</head>
+<body>
+<main>
+  <h1>목표 소등 01:30 · 넘기면 안 됨</h1>
+  <div id="clock">--:--</div>
+  <p id="sub"></p>
+  <p id="now"></p>
+
+  <button id="more">한 편만 더 볼래요</button>
+  <div id="verdict"></div>
+  <button id="bed" class="main">폰 내려놓고 누웠어요</button>
+
+  <h2>오늘 밤 순서</h2>
+  <ol id="plan"></ol>
+
+  <h2>최근 2주</h2>
+  <div id="streak"></div>
+  <p class="tip" id="streakTxt"></p>
+
+  <h2>폰이 직접 막게 하기 (한 번만 설정)</h2>
+  <p class="tip">이 페이지는 의지만 도와줘요. 진짜 강제는 폰 설정이 해요. 아래를 한 번만 해 두면 매일 밤 자동으로 돌아가요.</p>
+
+  <details open>
+    <summary>아이폰: 단축어 자동화</summary>
+    <p class="tip">단축어 앱 → 자동화 → 새로운 자동화 → 특정 시간. 각 자동화는 <b>매일</b>, <b>즉시 실행</b>, <b>실행 시 알림 끔</b>으로 둬요.</p>
+    <ol>
+      <li><b>00:30</b> 동작: <code>색상 필터 설정</code> 켬 (흑백). 화면이 재미없어져요.<br><span class="tip">처음 한 번: 설정 → 손쉬운 사용 → 디스플레이 및 텍스트 크기 → 색상 필터에서 '흑백'을 골라 둬요.</span></li>
+      <li><b>01:00</b> 동작: <code>집중 모드 설정</code> → 수면 켬, <code>밝기 설정</code> 10%, <code>URL 열기</code>로 이 페이지.</li>
+      <li><b>01:30</b> 동작: <code>화면 잠금</code>.</li>
+      <li><b>01:35, 01:40, 01:45 … 02:30</b> 같은 <code>화면 잠금</code> 자동화를 5분 간격으로 복제해요. 다시 켜도 계속 꺼져요.</li>
+    </ol>
+    <p class="tip">추가 안전장치: 설정 → 스크린 타임 → 다운타임 01:30~07:00, '다운타임 동안 차단' 켬. 스크린 타임 암호는 본인이 모르게 다른 사람이 정하게 해요. 이게 제일 셉니다.</p>
+  </details>
+
+  <details>
+    <summary>안드로이드: 취침 모드 + 앱 타이머</summary>
+    <ol>
+      <li>설정 → 디지털 웰빙 → 취침 모드 → 01:30~07:00, 흑백·방해 금지 켬.</li>
+      <li>디지털 웰빙 → 앱 타이머: 유튜브·틱톡·인스타 하루 사용량 제한.</li>
+      <li>포커스 모드에 영상·SNS 앱을 넣고 01:00~07:00 예약.</li>
+      <li>삼성이면 Modes and Routines → 루틴: 01:30에 '화면 끄기' + '앱 닫기'.</li>
+    </ol>
+  </details>
+
+  <details>
+    <summary>폰 밖에서 할 일 (효과 제일 큼)</summary>
+    <ol>
+      <li>충전기를 침대에서 손 안 닿는 곳(다른 방이면 최고)으로 옮겨요. 00:30에 폰은 거기에.</li>
+      <li>알람은 싼 탁상시계로. "알람 때문에 폰이 옆에 있어야 해"를 없애요.</li>
+      <li>영상 대신 누워서 들을 오디오(팟캐스트·라디오)를 하나만 정해 두고, 15분 타이머.</li>
+      <li>다음 날 아침 기상 시각을 고정해요. 일찍 깨면 다음 밤 1시 반이 쉬워져요.</li>
+    </ol>
+  </details>
+</main>
+
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockMsg">
+  <p id="lockMsg"></p>
+  <button id="lockBed" class="main">누웠어요</button>
+  <button id="lockOff">3초만 보고 끌게요</button>
+</div>
+
+<script>
+{
+const TARGET_H = 1, TARGET_M = 30;
+const DAY_START_H = 5; // ponytail: 05시를 '하룻밤'의 경계로 봄. 아침형 생활이면 바꿈
+const EPISODE_MIN = 25;
+const STEPS = [
+  {h:23,m:30,t:'마지막으로 볼 것 하나만 고르기. 자동재생 끄기.'},
+  {h:0,m:0,t:'씻기·양치. 내일 입을 옷 꺼내 두기.'},
+  {h:0,m:30,t:'폰 흑백 전환. 충전기는 침대에서 먼 곳으로.'},
+  {h:1,m:0,t:'불 끄고 눕기. 폰은 충전기에. 오디오만.'},
+  {h:1,m:30,t:'소등. 눈 감기.'},
+];
+const $ = (id) => document.getElementById(id);
+const KEY = 'bedtime.log.v1';
+
+// 하룻밤 기준 분: 05:00 = 0, 01:30 = 1230
+const nightMin = (d) => ((d.getHours() - DAY_START_H + 24) % 24) * 60 + d.getMinutes();
+const toNight = (h, m) => ((h - DAY_START_H + 24) % 24) * 60 + m;
+const TARGET = toNight(TARGET_H, TARGET_M);
+const nightKey = (d) => { const x = new Date(d.getTime() - DAY_START_H * 3600e3); return `${x.getFullYear()}-${x.getMonth()+1}-${x.getDate()}`; };
+const hm = (min) => { const t = toNight(0,0); const abs = (min - t + 1440 * 2) % 1440; return `${String(Math.floor(abs/60)).padStart(2,'0')}:${String(abs%60).padStart(2,'0')}`; };
+const dur = (min) => min >= 60 ? `${Math.floor(min/60)}시간 ${min%60}분` : `${min}분`;
+
+let mem = {}; // 저장소가 막힌 환경에서도 이번 밤엔 동작하게
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || mem; } catch { return mem; } };
+const save = (log) => { mem = log; try { localStorage.setItem(KEY, JSON.stringify(log)); } catch {} };
+
+let lockDismissedUntil = 0;
+
+function render() {
+  const now = new Date();
+  const n = nightMin(now);
+  const left = TARGET - n;
+  const log = load();
+  const slept = log[nightKey(now)];
+
+  document.body.classList.toggle('late', left < 0);
+  document.body.classList.toggle('close', left >= 0 && left <= 60);
+
+  if (left >= 0) {
+    $('clock').textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+    $('sub').textContent = `01:30까지 남은 시간 (지금 ${hm(n)})`;
+  } else {
+    $('clock').textContent = `+${dur(-left)}`;
+    $('sub').textContent = `01:30을 넘겼어요 (지금 ${hm(n)})`;
+  }
+
+  const cur = [...STEPS].reverse().find((s) => n >= toNight(s.h, s.m));
+  if (slept != null) $('now').textContent = slept <= TARGET ? '오늘 밤 성공. 이 페이지 닫고 자요.' : '누웠으면 됐어요. 폰 내려놓기.';
+  else if (left < 0) $('now').textContent = '지금 바로 폰을 충전기에 두고 누워요. 아무것도 마저 보지 않아요.';
+  else if (cur && n >= toNight(23, 30)) $('now').textContent = `지금 할 일: ${cur.t}`;
+  else $('now').textContent = `아직 여유 있어요. 23:30부터 마무리를 시작해요.`;
+
+  $('plan').innerHTML = STEPS.map((s) => {
+    const sm = toNight(s.h, s.m);
+    const cls = cur === s ? 'on' : (n >= sm && n >= toNight(23,30) ? 'done' : '');
+    return `<li class="${cls}"><b>${String(s.h).padStart(2,'0')}:${String(s.m).padStart(2,'0')}</b><span>${s.t}</span></li>`;
+  }).join('');
+
+  const days = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(now.getTime() - i * 864e5);
+    const v = log[nightKey(d)];
+    days.push(`<i class="${v == null ? '' : v <= TARGET ? 'y' : 'n'}" title="${nightKey(d)}">${d.getDate()}</i>`);
+  }
+  $('streak').innerHTML = days.join('');
+  let streak = 0;
+  for (let i = slept == null ? 1 : 0; ; i++) {
+    const v = log[nightKey(new Date(now.getTime() - i * 864e5))];
+    if (v == null || v > TARGET) break;
+    streak++;
+  }
+  $('streakTxt').textContent = streak ? `${streak}일 연속 01:30 전 소등` : '누웠을 때 버튼을 눌러야 기록돼요.';
+
+  const lockOn = slept == null && left <= 0 && Date.now() > lockDismissedUntil;
+  $('lockMsg').textContent = left === 0 ? '01:30이에요. 끝.' : `01:30에서 ${dur(-left)} 지났어요. 내일의 내가 갚아요. 지금 눕기.`;
+  $('lock').classList.toggle('show', lockOn);
+}
+
+$('more').onclick = () => {
+  const n = nightMin(new Date());
+  const end = n + EPISODE_MIN;
+  const v = $('verdict');
+  v.classList.add('show');
+  if (end <= toNight(23, 30)) {
+    v.style.borderColor = 'var(--ok)';
+    v.textContent = `한 편 끝나면 ${hm(end)}. 괜찮아요. 대신 자동재생은 꺼요.`;
+  } else if (end <= TARGET - 30) {
+    v.style.borderColor = 'var(--warm)';
+    v.textContent = `한 편 끝나면 ${hm(end)}. 이게 마지막이에요. 끝나자마자 씻으러 가요.`;
+  } else {
+    v.style.borderColor = 'var(--red)';
+    v.textContent = `안 돼요. 한 편 끝나면 ${hm(end)}, 씻고 눕는 데 30분이면 ${hm(end + 30)}. 01:30을 넘겨요. "한 편만"은 보통 세 편이에요.`;
+  }
+};
+
+const markBed = () => {
+  const now = new Date();
+  const log = { ...load(), [nightKey(now)]: nightMin(now) };
+  save(log);
+  $('verdict').classList.remove('show');
+  render();
+};
+$('bed').onclick = markBed;
+$('lockBed').onclick = markBed;
+$('lockOff').onclick = () => { lockDismissedUntil = Date.now() + 3000; render(); };
+
+render();
+setInterval(render, 1000);
+}
+</script>
+</body>
+</html>
