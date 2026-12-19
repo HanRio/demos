@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ты лучше, чем интернет</title>
+<meta name="claude:search" content="An interactive pixel-art poster that reads 'ты лучше, чем интернет' (you are better than the internet): a retro OS window with a pixel landscape, a warning dialog, an error box, speech bubbles, a VK badge, an hourglass and pixel hearts on a grey block background. Every piece works: drag and close windows, answer the dialog, rate with hearts, flip the hourglass, open the folder. It looks like a Y2K desktop-style poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d9d7d2,#15161a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;font:14px/1.3 'Pixelify Sans',monospace}
+#wrap{position:relative;width:calc(736px*var(--k,1));height:calc(1041px*var(--k,1))}
+#stage{position:absolute;left:0;top:0;width:736px;height:1041px;transform:scale(var(--k,1));transform-origin:0 0;
+  background:#efede9 url(img/base.webp) 0 0/736px 1041px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;
+  user-select:none;-webkit-user-select:none;color:#111;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28' shape-rendering='crispEdges'%3E%3Cpath d='M1 1v21h4l3 5h3l-3-5h7z' fill='%23fff' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") 1 1,auto}
+#stage.shake{animation:shake .4s}
+@keyframes shake{25%{translate:-5px 2px}50%{translate:4px -2px}75%{translate:-3px 0}}
+.el{position:absolute}
+.el>img{display:block;pointer-events:none;-webkit-user-drag:none}
+.drag{touch-action:none;cursor:grab}
+.drag.held{cursor:grabbing;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.hot{position:absolute;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.hot:focus-visible{outline:2px dashed #2a4fc4;outline-offset:1px}
+.gone{display:none!important}
+.ov{position:absolute;pointer-events:none}
+.pop-in{animation:popin .25s ease-out}
+@keyframes popin{from{scale:.7;opacity:0}}
+.boing{animation:boing .5s}
+@keyframes boing{30%{scale:1.15 .88}60%{scale:.94 1.08}}
+.wig{animation:wig .45s}
+@keyframes wig{25%{rotate:-7deg}75%{rotate:7deg}}
+
+#title:hover img,#title.go img{animation:glitch .35s steps(2) infinite}
+@keyframes glitch{0%{translate:0;filter:none}25%{translate:-2px 1px;filter:drop-shadow(2px 0 #ff3b6b) drop-shadow(-2px 0 #2a4fc4)}50%{translate:2px -1px}75%{translate:-1px 0;filter:drop-shadow(-2px 0 #ff3b6b)}}
+.sp{animation:tw 2s ease-in-out infinite}
+@keyframes tw{50%{scale:1.5;opacity:.45}}
+#load{left:318px;top:90px;width:103px;height:9px;background:#fdfdfd}
+#load i{display:block;height:100%;width:67%;background:#0a0a0a}
+#hand{animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{50%{translate:-3px 4px}}
+
+/* windows */
+#mainwin.min{clip-path:inset(0 0 calc(100% - 56px) 0)}
+#vkbadge{left:69px;top:2px;width:30px;height:30px;border-radius:50%;background:#e8323c;color:#fff;font:500 18px/30px 'Pixelify Sans';text-align:center;border:2px solid #fff;opacity:0;transition:opacity .2s,scale .2s}
+#vkbadge.show{opacity:1}
+#vk.read .badgecover{opacity:1}
+.badgecover{left:66px;top:0;width:36px;height:36px;border-radius:50%;opacity:0}
+#hourglass{transition:rotate .6s cubic-bezier(.5,-.3,.5,1.3)}
+#sadface{left:12px;top:16px;width:52px;height:40px;background:#fafafa;font:500 28px/32px 'Pixelify Sans';text-align:center;rotate:-9deg;opacity:0}
+#sad.happy #sadface{opacity:1}
+.txt{background:var(--c);display:flex;align-items:center;justify-content:center;text-align:center;opacity:0}
+.txt.on{opacity:1}
+#b1txt{left:24px;top:17px;width:356px;height:38px;--c:#fafafa;font:400 25px/1 'Pixelify Sans';justify-content:flex-start;padding-left:4px}
+#b2txt{left:14px;top:7px;width:190px;height:48px;--c:#fafbf8;font:400 15px/17px 'Pixelify Sans';justify-content:flex-start;text-align:left;padding-left:3px}
+#errtxt{left:22px;top:50px;width:160px;height:66px;--c:#0a0a0a;color:#fff;font:400 18px/22px 'Pixelify Sans';text-transform:uppercase}
+#warntxt{left:24px;top:56px;width:294px;height:64px;--c:#ebece5;color:#2a4fc4;font:400 18px/22px 'Pixelify Sans'}
+#later{transition:left .18s,top .18s}
+#laterLbl{left:0;top:0;width:100%;height:100%;--c:#ebece5;font:400 12px/29px 'Pixelify Sans';border:1px solid #444}
+.typing::after{content:'_';animation:blink .6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hrt{top:2px;width:25px;height:25px;background-color:#efede9;opacity:0}
+.hrt.f{background:#efede9 url(img/hearts.png) -3px -1px;opacity:1}
+.hrt.e{background:#efede9 url(img/hearts.png) -115px -1px;opacity:1}
+
+/* windows built in code */
+.w{background:#ebece5;border:3px solid #2a4fc4;box-shadow:4px 4px 0 rgba(0,0,0,.15);font:400 15px/1.35 'Pixelify Sans';color:#123}
+.w .tb{background:#2a4fc4;color:#fff;padding:4px 6px 4px 10px;display:flex;align-items:center;gap:8px;cursor:grab;touch-action:none}
+.w .tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w .x{width:24px;height:22px;background:#e8323c;color:#fff;border:2px solid #fff;font:500 14px/16px 'Pixelify Sans';cursor:pointer;padding:0}
+.w .bd{padding:12px}
+.w .b{min-height:32px;padding:2px 14px;background:#ebece5;border:1px solid #444;font:inherit;cursor:pointer}
+.w .b:active{translate:1px 1px}
+.files{display:grid;gap:4px}
+.files button{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #c9c9c2;padding:6px 8px;font:inherit;text-align:left;cursor:pointer}
+.files button:hover{background:#2a4fc4;color:#fff}
+.files i{width:14px;height:12px;background:#f5d76e;border:1px solid #111;flex:none}
+.spark{position:absolute;width:12px;height:12px;pointer-events:none;z-index:9990;animation:spk .8s ease-out forwards}
+.spark::before{content:'';position:absolute;inset:0;background:var(--c,#e8323c);clip-path:polygon(20% 0,40% 0,50% 15%,60% 0,80% 0,100% 20%,100% 45%,50% 100%,0 45%,0 20%)}
+@keyframes spk{to{translate:var(--dx) var(--dy);scale:.3;opacity:0}}
+.ring{position:absolute;width:30px;height:30px;border:3px solid #111;pointer-events:none;z-index:9990;animation:ring .5s ease-out forwards}
+@keyframes ring{from{scale:.3;opacity:1}to{scale:1.6;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+  <button class="el hot" id="title" style="left:126px;top:126px" aria-label="Title"><img src="img/title.png" alt="ты лучше, чем интернет"></button>
+  <div class="el ov" id="load"><i></i></div>
+  <img class="el ov sp" src="img/sp1.png" style="left:640px;top:110px" alt="">
+  <img class="el ov sp" src="img/sp2.png" style="left:68px;top:209px;animation-delay:-.7s" alt="">
+  <img class="el ov sp" src="img/sp3.png" style="left:62px;top:815px;animation-delay:-1.2s" alt="">
+  <img class="el ov sp" src="img/sp4.png" style="left:648px;top:825px;animation-delay:-.4s" alt="">
+
+  <div class="el drag" id="mainwin" style="left:78px;top:264px" data-close><img src="img/mainwin.png" alt="Window poster_by_sabina_beys with a pixel landscape">
+    <button class="hot" id="minBtn" style="left:484px;top:12px;width:36px;height:35px" aria-label="Minimize"></button>
+    <button class="hot" data-x style="left:526px;top:12px;width:41px;height:35px" aria-label="Close"></button>
+  </div>
+  <div class="el drag" id="vk" style="left:46px;top:353px"><img src="img/vk.png" alt="VK icon with one notification">
+    <div class="ov badgecover" style="background:#efede9"></div>
+    <div class="ov" id="vkbadge">1</div>
+  </div>
+  <div class="el drag" id="hourglass" style="left:596px;top:376px"><img src="img/hourglass.png" alt="Pixel hourglass"></div>
+  <div class="el drag" id="sad" style="left:551px;top:503px"><img src="img/sad.png" alt="Note =("><div class="ov" id="sadface">=)</div></div>
+  <div class="el drag" id="bubble1" style="left:33px;top:573px"><img src="img/bubble1.png" alt="всё это не просто так :)"><div class="ov txt" id="b1txt"></div></div>
+  <div class="el drag" id="error" style="left:494px;top:650px" data-close><img src="img/error.png" alt="ERROR: хочется стабильности">
+    <div class="ov txt" id="errtxt"></div>
+    <button class="hot" data-x style="left:163px;top:16px;width:26px;height:26px" aria-label="Close"></button>
+  </div>
+  <div class="el drag" id="folder" style="left:528px;top:766px"><img src="img/folder.png" alt="Folder"></div>
+  <div class="el drag" id="warning" style="left:141px;top:700px" data-close><img src="img/warning.png" alt="WARNING: REALITY dialog">
+    <div class="ov txt" id="warntxt"></div>
+    <button class="hot" id="okBtn" style="left:50px;top:126px;width:64px;height:29px" aria-label="OK"></button>
+ <div class="ov" id="laterCover" style="left:124px;top:124px;width:169px;height:33px;background:#ebece5;opacity:0"></div>
+    <button class="hot" id="later" style="left:126px;top:126px;width:165px;height:29px" aria-label="Лучше спросите позже"><span class="ov txt" id="laterLbl">Лучше спросите позже</span></button>
+  </div>
+  <div class="el drag" id="arrow" style="left:158px;top:845px"><img src="img/arrow.png" alt="Pixel arrow cursor"></div>
+  <div class="el drag" id="bubble2" style="left:390px;top:860px"><img src="img/bubble2.png" alt="встретимся в центре, поедим мороженого"><div class="ov txt" id="b2txt"></div></div>
+  <div class="el drag" id="hearts" style="left:424px;top:928px"><img src="img/hearts.png" alt="Five pixel hearts"></div>
+  <div class="el drag" id="heart" style="left:98px;top:76px"><img src="img/heart.png" alt="Heart speech bubble"></div>
+  <div class="el drag" id="hand" style="left:626px;top:168px"><img src="img/hand.png" alt="Pixel pointing hand"></div>
+</div></div>
+
+<script>
+const S = document.getElementById('stage'), $ = (i) => document.getElementById(i);
+let K = 1, Z = 50;
+function fit() { K = Math.min(1.3, (innerWidth - 16) / 736); document.documentElement.style.setProperty('--k', K); }
+fit(); addEventListener('resize', fit);
+
+// ---------- sound ----------
+let ac, master;
+function A() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .3; master.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, d = .1, type = 'square', when = 0, g = .15) {
+  try { const a = A(), o = a.createOscillator(), v = a.createGain(), t = a.currentTime + when; o.type = type; o.frequency.setValueAtTime(f, t); v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(v).connect(master); o.start(t); o.stop(t + d + .03); } catch (e) { /* no audio */ }
+}
+const blip = () => tone(880, .06);
+
+// ---------- helpers ----------
+const pos = (el) => ({ x: el.offsetLeft, y: el.offsetTop });
+function front(el) { el.style.zIndex = ++Z; }
+function replay(el, c) { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+function hearts(x, y, n = 8, c) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'); s.className = 'spark';
+    const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, r = 40 + Math.random() * 50;
+    s.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px;--c:${c || ['#e8323c', '#2a4fc4', '#111'][i % 3]}`;
+    S.append(s); setTimeout(() => s.remove(), 850);
+  }
+}
+function ring(x, y) { const r = document.createElement('i'); r.className = 'ring'; r.style.left = x - 15 + 'px'; r.style.top = y - 15 + 'px'; S.append(r); setTimeout(() => r.remove(), 550); }
+function typeInto(el, text, ms = 45) {
+  clearInterval(el._t); el.classList.add('on', 'typing'); el.textContent = ''; let i = 0;
+  el._t = setInterval(() => {
+    el.textContent = text.slice(0, ++i); if (text[i - 1] !== ' ') tone(1300 + Math.random() * 300, .02, 'square', 0, .05);
+    if (i >= text.length) { clearInterval(el._t); el.classList.remove('typing'); }
+  }, ms);
+}
+
+// ---------- drag (a tap still counts when the pointer barely moves) ----------
+let drag = null, moved = false;
+S.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  const w = e.target.closest('.drag'); if (w) front(w);
+  if (e.target.closest('button.hot,input,textarea,.w .x,.w .bd')) return;
+  if (!w || (w.classList.contains('w') && !e.target.closest('.tb'))) return;
+  moved = false; drag = { el: w, x: e.clientX, y: e.clientY, l: w.offsetLeft, t: w.offsetTop };
+  w.setPointerCapture(e.pointerId);
+});
+S.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = (e.clientX - drag.x) / K, dy = (e.clientY - drag.y) / K;
+  if (!moved && Math.hypot(dx, dy) < 4) return;
+  moved = true; drag.el.classList.add('held');
+  drag.el.style.left = Math.max(-80, Math.min(700, drag.l + dx)) + 'px';
+  drag.el.style.top = Math.max(-40, Math.min(1000, drag.t + dy)) + 'px';
+});
+S.addEventListener('pointerup', (e) => {
+  if (!drag) return; const { el } = drag; el.classList.remove('held'); drag = null;
+  if (!moved) el.dispatchEvent(new CustomEvent('tap', { detail: e }));
+});
+S.addEventListener('pointercancel', () => { if (drag) drag.el.classList.remove('held'); drag = null; });
+
+// ---------- close / restore ----------
+const closed = new Set();
+function close(el) {
+  if (el.dataset.dyn) { el.remove(); return; }
+  el.classList.add('gone'); closed.add(el); tone(300, .08); tone(200, .1, 'square', .07);
+  if (el.id === 'error') setTimeout(() => { if (closed.has(el)) { restore(el); replay(el, 'wig'); tone(160, .25, 'sawtooth'); } }, 4500);
+}
+function restore(el) { el.classList.remove('gone'); replay(el, 'pop-in'); front(el); closed.delete(el); }
+S.addEventListener('click', (e) => { const x = e.target.closest('[data-x]'); if (x) close(x.closest('.drag')); });
+
+// ---------- loading bar ----------
+let lp = 67;
+setInterval(() => { lp = lp >= 100 ? 0 : lp + 1; $('load').firstChild.style.width = lp + '%'; }, 60);
+
+// ---------- title / heart / hand / arrow ----------
+$('title').onclick = () => { $('title').classList.add('go'); setTimeout(() => $('title').classList.remove('go'), 700); tone(220, .2, 'sawtooth', 0, .12); tone(330, .2, 'sawtooth', .1, .1); };
+$('heart').addEventListener('tap', () => { replay($('heart'), 'boing'); const p = pos($('heart')); hearts(p.x + 40, p.y + 30, 10, '#e8323c'); tone(660, .08, 'triangle'); tone(990, .12, 'triangle', .08); });
+$('hand').addEventListener('tap', () => { const p = pos($('hand')); ring(p.x + 14, p.y + 6); blip(); });
+$('arrow').addEventListener('tap', () => { replay($('arrow'), 'boing'); const p = pos($('arrow')); ring(p.x + 6, p.y + 6); tone(1200, .03); });
+
+// ---------- main window ----------
+$('minBtn').onclick = () => { $('mainwin').classList.toggle('min'); blip(); };
+$('mainwin').addEventListener('tap', (e) => { if ($('mainwin').classList.contains('min')) { $('mainwin').classList.remove('min'); blip(); } });
+
+// ---------- VK ----------
+let vkCount = 1;
+$('vk').addEventListener('tap', () => {
+  const vk = $('vk');
+  if (!vk.classList.contains('read')) {
+    vk.classList.add('read'); $('vkbadge').classList.remove('show'); tone(990, .06, 'sine'); tone(1320, .1, 'sine', .07);
+    const p = pos(vk);
+    const w = openWin('Сообщения', '<p style="margin:0 0 10px">Новое сообщение:<br>«встретимся в центре?»</p><button class="b">Ответить</button>', Math.min(p.x + 90, 460), p.y + 10, 230);
+    w.querySelector('.b').onclick = () => { close(w); replay($('bubble2'), 'boing'); typeInto($('b2txt'), 'встретимся в центре,\nпоедим мороженого'); };
+    setTimeout(() => { vkCount += 1; $('vkbadge').textContent = vkCount; vk.classList.add('read'); $('vkbadge').classList.add('show'); vk.classList.remove('read'); vk.querySelector('.badgecover').style.opacity = 1; tone(1320, .08, 'sine'); }, 7000);
+  } else { replay(vk, 'wig'); }
+});
+
+// ---------- hourglass / sad note ----------
+let flips = 0;
+$('hourglass').addEventListener('tap', () => { flips += 1; $('hourglass').style.rotate = flips * 180 + 'deg'; tone(500, .05); tone(400, .05, 'square', .1); });
+$('sad').addEventListener('tap', () => { const h = $('sad').classList.toggle('happy'); replay($('sad'), 'wig'); h ? (tone(660, .08, 'triangle'), tone(880, .1, 'triangle', .08)) : tone(220, .15, 'triangle'); });
+
+// ---------- bubbles ----------
+$('bubble1').addEventListener('tap', () => typeInto($('b1txt'), 'всё это не просто так :)'));
+$('bubble2').addEventListener('tap', () => typeInto($('b2txt'), 'встретимся в центре,\nпоедим мороженого'));
+$('b2txt').style.whiteSpace = 'pre-line';
+
+// ---------- error ----------
+const ERR = ['хочется стабильности', 'стабильность загружается...', 'хочется стабильности'];
+let errI = 0;
+$('error').addEventListener('tap', () => { typeInto($('errtxt'), ERR[++errI % ERR.length], 35); });
+
+// ---------- warning: OK and the shy "later" button ----------
+let dodges = 0;
+const SPOTS = [[126, 126], [168, 126], [140, 128], [176, 127]];  // stays clear of OK; shrinks as it runs
+function dodge() {
+  if (dodges >= 3) return;
+  dodges += 1; const [l, t] = SPOTS[dodges % SPOTS.length];
+  const b = $('later'); b.style.left = l + 'px'; b.style.top = t + 'px'; b.style.scale = 1 - dodges * .14;
+  $('laterLbl').classList.add('on'); $('laterCover').style.opacity = 1; tone(300 + dodges * 120, .06);
+  if (dodges >= 3) { $('laterLbl').textContent = 'ладно, давайте'; b.style.scale = 1; }
+}
+$('later').addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') dodge(); });
+$('later').onclick = () => { if (dodges >= 3) yes(); else dodge(); };
+function yes() {
+  typeInto($('warntxt'), 'Ура! Тогда до встречи в центре :)', 40);
+  const p = pos($('warning')); hearts(p.x + 170, p.y + 90, 14);
+  tone(523, .1, 'triangle'); tone(659, .1, 'triangle', .1); tone(784, .2, 'triangle', .2);
+  setRating(5);
+}
+$('okBtn').onclick = yes;
+
+// ---------- hearts rating ----------
+const HX = [3, 31, 58, 86, 115];
+HX.forEach((x, i) => {
+  const b = document.createElement('button'); b.className = 'hot'; b.setAttribute('aria-label', 'Rate ' + (i + 1));
+  b.style.cssText = `left:${x}px;top:0;width:26px;height:28px`;
+  b.innerHTML = '<i class="ov hrt" style="left:0;top:2px"></i>';
+  b.onclick = () => { setRating(i + 1); hearts(pos($('hearts')).x + x + 12, pos($('hearts')).y + 6, 5, '#111'); };
+  $('hearts').append(b);
+});
+function setRating(n) {
+  $('hearts').querySelectorAll('.hrt').forEach((h, i) => { h.classList.toggle('f', i < n); h.classList.toggle('e', i >= n); });
+  tone(500 + n * 90, .08, 'triangle');
+}
+
+// ---------- folder: little explorer that also brings back closed windows ----------
+function openWin(title, html, x, y, w) {
+  const d = document.createElement('div'); d.className = 'el drag w pop-in'; d.dataset.dyn = '1';
+  d.style.cssText = `left:${x}px;top:${y}px;width:${w}px`;
+  d.innerHTML = `<div class="tb"><span></span><button class="x" data-x aria-label="Close">X</button></div><div class="bd">${html}</div>`;
+  d.querySelector('.tb span').textContent = title; S.append(d); front(d); blip(); return d;
+}
+const NAMES = { mainwin: 'poster_by_sabina_beys.png', error: 'ERROR.exe', warning: 'WARNING_reality.exe' };
+$('folder').addEventListener('tap', () => {
+  replay($('folder'), 'boing');
+  const items = ['mainwin', 'error', 'warning'].map((id) => `<button data-id="${id}"><i></i>${NAMES[id]}${closed.has($(id)) ? ' (закрыто)' : ''}</button>`).join('')
+    + '<button data-note><i></i>заметки.txt</button>';
+  const w = openWin('мои файлы', `<div class="files">${items}</div>`, 300, 560, 280);
+  w.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-id]');
+    if (b) { const el = $(b.dataset.id); if (closed.has(el)) restore(el); el.classList.remove('min'); front(el); replay(el, 'boing'); close(w); }
+    if (e.target.closest('[data-note]')) { close(w); openWin('заметки.txt', '<p style="margin:0">— встретиться в центре<br>— поесть мороженого<br>— меньше интернета,<br>&nbsp;&nbsp;больше тебя</p>', 330, 600, 240); }
+  });
+});
+</script>
+</body>
+</html>
