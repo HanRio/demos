@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System message collage</title>
+<meta name="claude:search" content="An interactive Y2K scrapbook page: a binder sheet collaged with retro computer dialogs, goldfish stickers, a blue TV, a calculator, a camera and heart balloons. Every piece works: drag stickers and windows, switch TV channels, use the calculator, take photos, pop balloons, type in the old PC and search for pieces. It looks like a 90s desktop-themed journal or sticker collage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Courier+Prime:wght@700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dcd8cf,#16171c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;font:13px/1.3 Tahoma,Verdana,sans-serif}
+#wrap{position:relative;width:calc(736px*var(--k,1));height:calc(1116px*var(--k,1))}
+#stage{position:absolute;left:0;top:0;width:736px;height:1116px;transform:scale(var(--k,1));transform-origin:0 0;
+  background:#ddd url(img/base.webp) 0 0/736px 1116px;box-shadow:0 12px 40px rgba(0,0,0,.28);overflow:hidden;
+  user-select:none;-webkit-user-select:none;color:#111}
+#stage.shake{animation:shake .45s}
+@keyframes shake{20%{translate:-6px 2px}40%{translate:5px -3px}60%{translate:-4px 1px}80%{translate:3px 0}}
+.el{position:absolute}
+.el>img{display:block;pointer-events:none;-webkit-user-drag:none}
+.drag{touch-action:none;cursor:grab}
+.drag.held{cursor:grabbing;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.hot{position:absolute;background:none;border:0;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.hot:focus-visible{outline:2px dashed #ff3d9a;outline-offset:1px}
+.gone{display:none!important}
+.pop-in{animation:popin .25s ease-out}
+@keyframes popin{from{scale:.6;opacity:0}}
+.ov{position:absolute;pointer-events:none}
+
+/* headings */
+#h1:hover img,#h2:hover img,#h2.go img{animation:glitch .35s steps(2) infinite}
+@keyframes glitch{0%{translate:0;filter:none}25%{translate:-2px 1px;filter:drop-shadow(2px 0 #ff2a6d) drop-shadow(-2px 0 #2ad4ff)}50%{translate:2px -1px}75%{translate:-1px 0;filter:drop-shadow(-2px 0 #ff2a6d)}}
+
+/* processing */
+#dots{left:150px;top:150px;width:24px;height:17px;font:700 15px/17px 'Courier Prime',monospace;color:#fff;letter-spacing:-1px}
+#typed{left:58px;top:177px;width:182px;height:58px;padding:3px 4px;font:700 12.4px/12.8px 'Courier Prime',monospace;color:#222;cursor:pointer;white-space:pre-wrap}
+#typed.on::after{content:'_';animation:blink .6s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* bubbles */
+#omg{left:93px;top:262px;width:68px;height:32px;background:#2e45ad;color:#fff;border-radius:16px;font:22px/32px Arial,sans-serif;text-align:center;border:1.5px solid #8ea0e8;box-shadow:inset 0 2px 3px rgba(255,255,255,.3)}
+#omg::after{content:'';position:absolute;right:-5px;bottom:-1px;border:7px solid transparent;border-left-color:#2e45ad;border-bottom-color:#2e45ad;rotate:10deg}
+#hello{left:520px;top:11px;width:104px;height:74px}
+#hello svg{position:absolute;inset:0}
+#hello b{position:absolute;left:0;right:0;top:12px;text-align:center;font:700 19px/24px Silkscreen,monospace;color:#111;letter-spacing:-.5px}
+#march{left:107px;top:542px;width:93px;height:31px}
+#march svg{position:absolute;inset:0}
+#march b{position:absolute;inset:0;text-align:center;font:400 30px/27px VT323,monospace;color:#111}
+#seg{left:134px;top:538px;width:166px;height:18px;background:#f1f2ea;border:2px solid #222;display:flex;gap:2px;padding:2px 2px 2px 70px}
+#seg i{flex:1;background:#d7d9cd}#seg i.f{background:#3d46a8}
+
+/* TV */
+#scr{left:352px;top:50px;width:253px;height:207px;border-radius:18px/24px;overflow:hidden;background:#cfd0c9;box-shadow:inset 0 0 18px rgba(0,0,0,.35)}
+#scr>div{position:absolute;inset:0}
+#scr.off>div{display:none}#scr.off{background:#0b0d12}
+#scr.dying::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:#fff;box-shadow:0 0 12px #fff;animation:die .5s forwards;z-index:3}
+@keyframes die{0%{transform:scaleX(1)}70%{transform:scaleX(.05)}100%{transform:scale(0);opacity:0}}
+.ch-fish{background:linear-gradient(#bfe6ff,#4aa0e0 70%,#2f6fb8)}
+.ch-fish img{position:absolute;width:110px;top:40px;animation:swim 7s linear infinite}
+@keyframes swim{0%{left:-120px;transform:scaleX(1)}49%{left:260px;transform:scaleX(1)}50%{left:260px;transform:scaleX(-1)}99%{left:-120px;transform:scaleX(-1)}100%{left:-120px;transform:scaleX(1)}}
+.ch-fish i{position:absolute;bottom:-10px;width:8px;height:8px;border:1.5px solid #fff;border-radius:50%;animation:bub 3s linear infinite}
+@keyframes bub{to{transform:translateY(-230px)}}
+.ch-hello{background:#ff9fc8;display:grid;place-items:center;overflow:hidden}
+.ch-hello b{font:700 46px Silkscreen,monospace;color:#fff;text-shadow:3px 3px 0 #2e45ad;white-space:nowrap;animation:mq 4s linear infinite}
+@keyframes mq{from{transform:translateX(260px)}to{transform:translateX(-260px)}}
+.ch-clock{background:#232a6e;color:#9ff;display:grid;place-content:center;text-align:center;font:64px/0.9 VT323,monospace}
+.ch-clock small{font-size:24px;color:#fff}
+.ch-av{background:linear-gradient(90deg,#c0c0c0 0 14.3%,#c0c000 0 28.6%,#00c0c0 0 42.9%,#00c000 0 57.2%,#c000c0 0 71.5%,#c00000 0 85.8%,#0000c0 0)}
+.ch-av b{position:absolute;left:12px;top:10px;font:28px VT323;color:#fff;text-shadow:2px 2px #000}
+.ch-radio{background:#0d1410;color:#5f6;font:44px/1 VT323,monospace;display:grid;place-content:center;text-align:center}
+.ch-radio small{font-size:20px;color:#9c9}
+.ch-radio .eq{display:flex;gap:4px;height:40px;align-items:end;justify-content:center;margin-top:8px}
+.ch-radio .eq i{width:8px;background:#5f6;animation:eq .5s ease-in-out infinite alternate}
+@keyframes eq{from{height:6px}to{height:38px}}
+#osd{position:absolute;right:14px;top:10px;font:26px VT323,monospace;color:#3f6;text-shadow:2px 2px #000;z-index:4;opacity:0;transition:opacity .3s}
+#osd.show{opacity:1}
+#needle{left:632px;top:80px;width:68px;height:2px;background:#ff4a1c;box-shadow:0 0 4px #ff4a1c;transition:top .35s}
+#swmark{left:349px;top:291px;width:0;height:0;border:5px solid transparent;border-top:7px solid #ffd23f;transition:left .25s}
+.heart{width:32px;height:32px}
+.heart svg{position:absolute;inset:0;opacity:0;transition:opacity .2s,scale .2s;scale:.6}
+.heart.on svg{opacity:1;scale:1}
+
+/* media hearts */
+.lamp{width:60px;height:56px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,140,.85),rgba(255,60,60,0) 70%);mix-blend-mode:screen;animation:lamp 1.6s steps(1) infinite}
+.lamp.b{animation-delay:-.8s;background:radial-gradient(circle,rgba(255,210,110,.9),rgba(255,140,40,0) 70%)}
+#media.paused .lamp{animation-play-state:paused}
+.lamp.dim{animation:none}
+@keyframes lamp{0%{opacity:1}50%{opacity:0}}
+#mediaDim{left:7px;top:25px;width:176px;height:105px;background:rgba(0,0,0,.42);opacity:0;transition:opacity .2s}
+#media.paused #mediaDim{opacity:1}
+
+#wait{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+#star{animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{50%{scale:1.6;rotate:45deg;opacity:.6}}
+
+/* calculator */
+#calcDisp{left:6px;top:18px;width:70px;height:17px;background:#cfdbe8;text-align:right;font:12px/17px Tahoma,sans-serif;padding-right:5px;color:#222;overflow:hidden}
+
+/* memo */
+#memo{position:absolute;left:56px;top:931px;width:232px;height:180px;border:0;background:transparent;resize:none;outline:none;
+  font:700 23px/48px Gaegu,cursive;color:#2e45ad;padding:0 6px;overflow:hidden}
+#memo::placeholder{color:rgba(46,69,173,.4)}
+
+/* windows made in code */
+.w98{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000;font:12px Tahoma,sans-serif;color:#000}
+.w98 .tb{background:linear-gradient(90deg,#1b2a8c,#5a7fd8);color:#fff;font-weight:700;padding:3px 4px 3px 6px;display:flex;align-items:center;gap:6px;cursor:grab;touch-action:none}
+.w98 .tb span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w98 .x{width:18px;height:16px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;font:700 11px/10px Tahoma;color:#000;padding:0;cursor:pointer}
+.w98 .bd{padding:8px}
+.w98 button.b{min-height:26px;padding:2px 12px;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;font:12px Tahoma;cursor:pointer}
+.w98 button.b:active{border-color:#404040 #fff #fff #404040}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff;border:2px inset #ddd;padding:8px}
+.files button{background:none;border:0;font:11px Tahoma;display:grid;justify-items:center;gap:3px;cursor:pointer;padding:4px 2px}
+.files button:hover span{background:#1b2a8c;color:#fff}
+.files .ic{width:30px;height:34px;border:1px solid #555;background:#fff;position:relative}
+.files .ic::after{content:attr(data-t);position:absolute;bottom:2px;left:0;right:0;font:700 8px Tahoma;color:#fff;background:var(--c);text-align:center}
+.w98 textarea{width:100%;height:120px;font:13px 'Courier Prime',monospace;border:2px inset #ddd;resize:none;outline:none}
+
+/* upload / notif overlays */
+.bar{background:#d3d6e2}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#c9629d 0 5px,#efb3d4 5px 6px);width:0}
+.ubar i{background:repeating-linear-gradient(90deg,#3c3f78 0 5px,transparent 5px 6px)}
+.lbl{display:grid;place-items:center;font:12px Tahoma,sans-serif;color:#111}
+
+/* camera + polaroid */
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9998}
+#flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+#film{right:2px;top:-14px;background:#111;color:#ffd23f;font:16px/16px VT323;padding:0 4px;border-radius:3px}
+.pol{background:#fbfaf6;padding:6px 6px 22px;box-shadow:0 4px 10px rgba(0,0,0,.3);width:92px}
+.pol div{height:76px;background:linear-gradient(#7fb6f0,#cfe6ff 60%,#8bd36a 60%);display:grid;place-items:center;overflow:hidden}
+.pol img{max-width:80px;max-height:70px;filter:sepia(.25) saturate(1.2)}
+.pol.dev div{animation:dev 2.5s ease-out}
+@keyframes dev{from{filter:brightness(0) contrast(.2)}}
+.pol b{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:700 13px Gaegu;color:#555}
+
+/* balloons, sticker taps */
+#balloons.fly{animation:fly 2.6s ease-in forwards}
+@keyframes fly{to{translate:20px -1200px;rotate:-12deg}}
+#balloons.back{animation:back 1.2s ease-out}
+@keyframes back{from{translate:0 300px;opacity:0}}
+.boing{animation:boing .5s}
+@keyframes boing{30%{scale:1.15 .88}60%{scale:.94 1.08}}
+.wig{animation:wig .5s}
+@keyframes wig{25%{rotate:-8deg}75%{rotate:8deg}}
+.ring{animation:ring .1s linear 12}
+@keyframes ring{50%{rotate:-12deg;translate:-1px}}
+.spark{position:absolute;width:14px;height:14px;background:#ffe14d;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spk .7s ease-out forwards;pointer-events:none}
+@keyframes spk{to{translate:var(--dx) var(--dy);scale:0;rotate:90deg}}
+.tip{position:absolute;background:#fff;border:2px solid #111;font:700 12px Silkscreen,monospace;padding:2px 6px;white-space:nowrap;pointer-events:none;animation:tip 1.6s forwards;z-index:9997}
+@keyframes tip{0%{opacity:0;translate:0 6px}15%,80%{opacity:1;translate:0}100%{opacity:0}}
+#cd .disc{position:absolute;left:7px;top:5px;width:72px;height:72px;border-radius:50%;background:url(img/cd.png) -7px -5px;pointer-events:none}
+#cd.spin .disc{animation:spin .9s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+
+/* PC terminal */
+#term{left:66px;top:20px;width:101px;height:78px;border-radius:6px;background:#0c140f;color:#6f6;font:13px/12px VT323,monospace;padding:4px 5px;overflow:hidden;display:none;text-shadow:0 0 4px #3f3}
+#term.on{display:block}
+#term p{margin:0;white-space:pre-wrap;word-break:break-all}
+#term input{width:100%;background:none;border:0;outline:none;color:#6f6;font:inherit;padding:0}
+
+/* search */
+#q{position:absolute;left:497px;top:1083px;width:104px;height:24px;border:0;outline:none;background:transparent;font:15px/24px sans-serif;color:#111;padding:0 2px}
+#q:focus,#q.has{background:#f4f6f2}
+.found{animation:found .9s 3}
+@keyframes found{50%{filter:drop-shadow(0 0 10px #ff3d9a) drop-shadow(0 0 4px #ff3d9a) brightness(1.15)}}
+.nope{animation:wig .4s}
+
+#wall{left:335px;top:472px;width:371px;height:432px;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='26' shape-rendering='crispEdges'%3E%3Cpath d='M6 1h3v8h2V7h3v2h2v2h2v2h2v7h-1v3H8v-2H6v-2H4v-2H2v-4h3v2h1z' fill='%23fff' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E") 7 1,pointer}
+#boot{position:absolute;inset:0;background:#000;color:#ccc;font:24px VT323,monospace;display:grid;place-content:center;text-align:center;z-index:9999}
+#boot i{display:block;width:220px;height:14px;border:2px solid #ccc;margin:12px auto 0}
+#boot i b{display:block;height:100%;width:0;background:#3d46a8;transition:width 1.8s linear}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+  <div class="el" id="wall"></div>
+  <button class="el hot" id="h1" style="left:45px;top:8px" aria-label="System message"><img src="img/h1.png" alt=""></button>
+  <button class="el hot" id="h2" style="left:368px;top:423px" aria-label="System error"><img src="img/h2.png" alt=""></button>
+
+  <div class="ov" id="dots" style="background:#3b3a7a"></div>
+  <button class="el hot" id="typed" aria-label="Retype the processing message"></button>
+  <button class="el hot" id="sched" style="left:210px;top:578px;width:100px;height:34px" aria-label="Scheduled restart"></button>
+
+  <!-- TV -->
+  <div class="el" id="scr" aria-live="polite"><div id="osd"></div></div>
+  <div class="el ov" id="needle"></div>
+  <div class="el ov" id="swmark"></div>
+  <button class="el hot heart" style="left:381px;top:352px" aria-label="Heart 1"><svg viewBox="0 0 32 32"><path d="M16 29 3 15C-1 10 3 3 9 4c3 0 5 2 7 5 2-3 4-5 7-5 6-1 10 6 6 11z" fill="#ff5fa8" stroke="#fff" stroke-width="2"/></svg></button>
+  <button class="el hot heart" style="left:461px;top:352px" aria-label="Heart 2"><svg viewBox="0 0 32 32"><path d="M16 29 3 15C-1 10 3 3 9 4c3 0 5 2 7 5 2-3 4-5 7-5 6-1 10 6 6 11z" fill="#ff5fa8" stroke="#fff" stroke-width="2"/></svg></button>
+  <button class="el hot heart" style="left:537px;top:352px" aria-label="Heart 3"><svg viewBox="0 0 32 32"><path d="M16 29 3 15C-1 10 3 3 9 4c3 0 5 2 7 5 2-3 4-5 7-5 6-1 10 6 6 11z" fill="#ff5fa8" stroke="#fff" stroke-width="2"/></svg></button>
+  <button class="el hot heart" style="left:614px;top:352px" aria-label="Heart 4"><svg viewBox="0 0 32 32"><path d="M16 29 3 15C-1 10 3 3 9 4c3 0 5 2 7 5 2-3 4-5 7-5 6-1 10 6 6 11z" fill="#ff5fa8" stroke="#fff" stroke-width="2"/></svg></button>
+
+  <!-- left column -->
+  <div class="el drag" id="media" style="left:16px;top:558px" data-name="hearts light"><img src="img/media.png" alt="Heart traffic light video">
+    <div class="ov lamp" style="left:56px;top:27px"></div><div class="ov lamp b" style="left:48px;top:83px"></div>
+    <div class="ov" id="mediaDim"></div>
+    <button class="hot" id="mediaBtn" style="left:7px;top:25px;width:176px;height:105px" aria-label="Pause or play the heart lights"></button>
+  </div>
+  <div class="el ov" id="seg"></div>
+  <button class="el hot" id="march" aria-label="Change month"><svg viewBox="0 0 93 31" shape-rendering="crispEdges"><path d="M4 2h85v2h2v23h-2v2H4v-2H2V4h2z" fill="#f4f4ee" stroke="#111" stroke-width="2.4"/></svg><b>march</b></button>
+  <div class="el drag" id="howday" style="left:58px;top:690px" data-name="how's your day"><img src="img/howday.png" alt="How's your day dialog">
+    <button class="hot" data-ok style="left:60px;top:44px;width:40px;height:14px" aria-label="OK"></button>
+    <button class="hot" data-x style="left:143px;top:6px;width:12px;height:11px" aria-label="Close"></button>
+  </div>
+  <img class="el ov" id="wait" src="img/wait.png" style="left:214px;top:720px" alt="">
+  <img class="el ov" id="star" src="img/star.png" style="left:128px;top:880px" alt="">
+  <div class="el drag" id="calc" style="left:146px;top:769px" data-name="calculator"><img src="img/calc.png" alt="Calculator">
+    <div class="ov" id="calcDisp">0</div>
+    <button class="hot" data-x style="left:68px;top:2px;width:11px;height:9px" aria-label="Close calculator"></button>
+  </div>
+  <div class="el drag fold" style="left:75px;top:796px" data-f="0" data-name="folder"><img src="img/f4.png" alt="Folder"></div>
+  <div class="el drag fold" style="left:75px;top:843px" data-f="1"><img src="img/f5.png" alt="Folder"></div>
+  <textarea id="memo" aria-label="Notes" placeholder="today..." spellcheck="false"></textarea>
+
+  <!-- wallpaper windows -->
+  <div class="el drag fold" style="left:358px;top:766px" data-f="2"><img src="img/f1.png" alt="Folder"></div>
+  <div class="el drag fold" style="left:358px;top:813px" data-f="3"><img src="img/f2.png" alt="Folder"></div>
+  <div class="el drag fold" style="left:358px;top:861px" data-f="4"><img src="img/f3.png" alt="Folder"></div>
+  <div class="el drag" id="notif" style="left:406px;top:560px" data-name="notification backup"><img src="img/notif.png" alt="Notification: backup successful">
+    <div class="ov lbl gone" id="notifTxt" style="left:14px;top:38px;width:194px;height:36px;background:#383ba5;color:#fff;font-weight:700;font-size:14px">Backing up...</div>
+    <div class="ov bar gone" id="notifBar" style="left:17px;top:82px;width:180px;height:13px"><i></i></div>
+    <button class="hot" id="notifGo" style="left:14px;top:36px;width:194px;height:62px" aria-label="Run backup again"></button>
+    <button class="hot" data-x style="left:183px;top:14px;width:15px;height:15px" aria-label="Close"></button>
+  </div>
+  <div class="el drag" id="upload" style="left:426px;top:728px" data-name="youtube upload"><img src="img/upload.png" alt="Uploading dialog">
+    <div class="ov lbl gone" id="upTxt" style="left:50px;top:29px;width:80px;height:22px;background:#a9aeae;font-size:16px"></div>
+    <div class="ov bar ubar" id="upBar" style="left:15px;top:57px;width:140px;height:6px;background:#a9aeae"><i style="width:20%"></i></div>
+    <button class="hot lbl" id="upPause" style="left:25px;top:73px;width:52px;height:14px" aria-label="Pause"></button>
+    <button class="hot lbl" id="upCancel" style="left:95px;top:73px;width:44px;height:14px" aria-label="Cancel"></button>
+    <button class="hot" data-x style="left:151px;top:6px;width:10px;height:9px" aria-label="Close"></button>
+  </div>
+
+  <!-- stickers -->
+  <div class="el drag" id="fish" style="left:85px;top:232px" data-name="goldfish"><img src="img/fish.png" alt="Goldfish sticker"></div>
+  <button class="el hot" id="omg" aria-label="Change bubble">OMG</button>
+  <div class="el drag" id="cd" style="left:279px;top:382px" data-name="cd music"><img src="img/cd.png" alt="Mini CD"><div class="disc"></div></div>
+  <div class="el drag" id="fishtv" style="left:345px;top:45px" data-name="goldfish"><img src="img/fishtv.png" alt="Big goldfish sticker"></div>
+  <button class="el hot" style="left:338px;top:272px;width:21px;height:44px" data-mode="radio" aria-label="Radio"></button>
+  <button class="el hot" style="left:359px;top:272px;width:20px;height:44px" data-mode="off" aria-label="Off"></button>
+  <button class="el hot" style="left:379px;top:272px;width:24px;height:44px" data-mode="tv" aria-label="TV"></button>
+  <button class="el hot" id="band" style="left:430px;top:286px;width:60px;height:48px" aria-label="AM or FM"></button>
+  <button class="el hot" id="vol" style="left:528px;top:278px;width:62px;height:42px" aria-label="Volume"></button>
+  <button class="el hot" id="av" style="left:603px;top:278px;width:30px;height:46px" aria-label="A/V input"></button>
+  <button class="el hot" id="dial" style="left:630px;top:30px;width:72px;height:240px" aria-label="Next channel"></button>
+  <button class="el hot" id="hello" aria-label="Change greeting"><svg viewBox="0 0 104 74" shape-rendering="crispEdges"><path d="M10 3h84v3h3v3h3v32h-3v3h-3v3H54l-6 6-5 5-6 5v-16H10v-3H7v-3H4V9h3V6h3z" fill="#f7f7f4" stroke="#111" stroke-width="3"/></svg><b>HELLO</b></button>
+  <div class="el drag" id="m" style="left:262px;top:0" data-name="m"><img src="img/m.png" alt="Letter M sticker"></div>
+  <div class="el drag" id="phone" style="left:56px;top:504px" data-name="phone telephone"><img src="img/phone.png" alt="Telephone"></div>
+
+  <div class="el drag" id="warn" style="left:287px;top:883px" data-name="warning memory"><img src="img/warn.png" alt="Low memory warning">
+    <div class="ov lbl gone" id="warnTxt" style="left:16px;top:50px;width:174px;height:44px;font:700 13px/15px Tahoma;text-align:center"></div>
+    <button class="hot" data-x style="left:172px;top:18px;width:18px;height:17px" aria-label="Close"></button>
+    <button class="hot" id="wCancel" style="left:26px;top:104px;width:152px;height:28px" aria-label="Cancel"></button>
+    <button class="hot" id="wDelete" style="left:26px;top:144px;width:152px;height:28px" aria-label="Delete"></button>
+    <button class="hot" id="wLater" style="left:26px;top:184px;width:152px;height:28px" aria-label="Check later"></button>
+  </div>
+  <div class="el drag" id="pc" style="left:486px;top:838px" data-name="computer pc"><img src="img/pc.png" alt="Old desktop computer">
+    <button class="hot" id="pcScreen" style="left:64px;top:17px;width:105px;height:83px" aria-label="Turn on the computer"></button>
+    <div class="ov" id="term" style="pointer-events:auto"><div id="tout"></div><input id="cmd" aria-label="Command" autocomplete="off" spellcheck="false"></div>
+    <button class="hot" id="kbd" style="left:6px;top:162px;width:218px;height:52px" aria-label="Keyboard"></button>
+  </div>
+  <div class="el drag" id="balloons" style="left:450px;top:940px" data-name="balloons heart"><img src="img/balloons.png" alt="Heart balloons"></div>
+  <div class="el drag" id="jp" style="left:675px;top:890px" data-name="sticker"><img src="img/jp.png" alt="Vertical Japanese sticker"></div>
+  <input id="q" aria-label="Search the page" autocomplete="off" spellcheck="false">
+  <button class="el hot" id="qGo" style="left:606px;top:1080px;width:36px;height:32px" aria-label="Search"></button>
+  <div class="el drag" id="camera" style="left:236px;top:847px" data-name="camera"><img src="img/camera.png" alt="Film camera"><span class="ov gone" id="film">27</span></div>
+
+  <div id="flash"></div>
+</div></div>
+
+<script>
+const S = document.getElementById('stage'), $ = (i) => document.getElementById(i);
+const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+let K = 1, Z = 50;
+
+// ---------- fit to screen ----------
+function fit() { K = Math.min(1.3, (innerWidth - 16) / 736); document.documentElement.style.setProperty('--k', K); }
+fit(); addEventListener('resize', fit);
+
+// ---------- sound ----------
+let ac, master, vol = 2;
+const VOLS = [0, .12, .3, .55];
+function A() {
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = VOLS[vol]; master.connect(ac.destination); }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(f, d = .12, type = 'square', when = 0, g = .2) {
+  try {
+    const a = A(), o = a.createOscillator(), v = a.createGain(), t = a.currentTime + when;
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.connect(v).connect(master); o.start(t); o.stop(t + d + .03);
+  } catch (e) { /* no audio */ }
+}
+function noise(d = .12, g = .5, hp = 800) {
+  try {
+    const a = A(), b = a.createBuffer(1, a.sampleRate * d, a.sampleRate), c = b.getChannelData(0);
+    for (let i = 0; i < c.length; i++) c[i] = (Math.random() * 2 - 1) * (1 - i / c.length);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), v = a.createGain();
+    f.type = 'highpass'; f.frequency.value = hp; v.gain.value = g; s.buffer = b;
+    s.connect(f).connect(v).connect(master); s.start();
+  } catch (e) { /* no audio */ }
+}
+const TUNE = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 988, 784, 659, 587];
+const RTUNE = [392, 494, 587, 494, 440, 523, 659, 523, 392, 330, 392, 494, 440, 392, 330, 294];
+let loopId = 0, loopOwner = '';
+function playLoop(owner, notes, type) {
+  stopLoop();
+  loopOwner = owner;
+  const run = () => notes.forEach((f, i) => { tone(f, .16, type, i * .18, .12); if (i % 4 === 0) tone(f / 4, .3, 'sine', i * .18, .15); });
+  run(); loopId = setInterval(run, notes.length * 180);
+}
+function stopLoop() { clearInterval(loopId); loopOwner = ''; }
+const beep = () => tone(880, .08);
+
+// ---------- helpers ----------
+function front(el) { el.style.zIndex = ++Z; }
+function tip(text, x, y) {
+  const t = document.createElement('div'); t.className = 'tip'; t.textContent = text;
+  t.style.left = x + 'px'; t.style.top = y + 'px'; S.append(t); setTimeout(() => t.remove(), 1700);
+}
+function sparkle(x, y, n = 7) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'); s.className = 'spark';
+    const a = Math.random() * 6.28, r = 30 + Math.random() * 30;
+    s.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * r}px;--dy:${Math.sin(a) * r}px;z-index:9990`;
+    S.append(s); setTimeout(() => s.remove(), 800);
+  }
+}
+function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+const pos = (el) => ({ x: el.offsetLeft, y: el.offsetTop });
+
+// ---------- drag (tap still works when the pointer barely moves) ----------
+let drag = null, moved = false;
+S.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  if (e.target.closest('button.hot,input,textarea,.w98 .x,.w98 .bd')) {
+    const w = e.target.closest('.drag'); if (w) front(w);
+    return;
+  }
+  const el = e.target.closest('.drag'); if (!el) return;
+  if (el.classList.contains('w98') && !e.target.closest('.tb')) return;
+  front(el); moved = false;
+  drag = { el, x: e.clientX, y: e.clientY, l: el.offsetLeft, t: el.offsetTop };
+  el.setPointerCapture(e.pointerId);
+});
+S.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = (e.clientX - drag.x) / K, dy = (e.clientY - drag.y) / K;
+  if (!moved && Math.hypot(dx, dy) < 4) return;
+  moved = true; drag.el.classList.add('held');
+  drag.el.style.left = Math.max(-60, Math.min(700, drag.l + dx)) + 'px';
+  drag.el.style.top = Math.max(-40, Math.min(1080, drag.t + dy)) + 'px';
+});
+S.addEventListener('pointerup', (e) => {
+  if (!drag) return;
+  const { el } = drag; el.classList.remove('held'); drag = null;
+  if (!moved) el.dispatchEvent(new CustomEvent('tap', { detail: e }));
+});
+S.addEventListener('pointercancel', () => { if (drag) drag.el.classList.remove('held'); drag = null; });
+
+// ---------- close / restore ----------
+const closed = new Set();
+function close(el) {
+  if (el.dataset.dyn) { el.remove(); return; }
+  el.classList.add('gone'); closed.add(el); noise(.08, .25, 2000);
+}
+function restore(el) { el.classList.remove('gone'); replay(el, 'pop-in'); front(el); closed.delete(el); }
+function restoreAll() { [...closed].forEach(restore); }
+S.addEventListener('click', (e) => {
+  const x = e.target.closest('[data-x]'); if (!x) return;
+  close(x.closest('.drag'));
+});
+
+// ---------- headings ----------
+$('h2').onclick = () => {
+  replay(S, 'shake'); $('h2').classList.add('go'); setTimeout(() => $('h2').classList.remove('go'), 600);
+  tone(160, .35, 'sawtooth', 0, .25); tone(120, .35, 'sawtooth', .12, .25);
+};
+$('h1').onclick = () => { tone(660, .06); tone(990, .08, 'square', .07); };
+
+// ---------- processing ----------
+const MSG = 'Tests New\nFull-Screen, Vertical\nScrolling Feed for Pin\nDiscovery.';
+let typeT = 0;
+function retype() {
+  const el = $('typed'); clearInterval(typeT); el.textContent = ''; el.classList.add('on');
+  el.style.background = '#e3e0d9';
+  let i = 0;
+  typeT = setInterval(() => {
+    el.textContent = MSG.slice(0, ++i); if (MSG[i - 1] !== ' ' && MSG[i - 1] !== '\n') tone(1400 + Math.random() * 300, .02, 'square', 0, .05);
+    if (i >= MSG.length) { clearInterval(typeT); setTimeout(() => el.classList.remove('on'), 1200); }
+  }, 55);
+}
+$('typed').onclick = retype;
+let dotN = 3; setInterval(() => { dotN = (dotN + 1) % 4; $('dots').textContent = '.'.repeat(dotN); }, 450);
+
+// ---------- bubbles ----------
+const OMGS = ['OMG', 'WOW', 'LOL', 'OMG'];
+let omgI = 0; $('omg').onclick = () => { $('omg').textContent = OMGS[++omgI % 3]; replay($('omg'), 'boing'); tone(700, .07, 'sine'); };
+const HELLOS = ['HELLO', 'HI!', 'BYE~', 'XOXO'];
+let helloI = 0; $('hello').onclick = () => { $('hello').querySelector('b').textContent = HELLOS[++helloI % 4]; replay($('hello'), 'boing'); tone(520, .06); tone(780, .08, 'square', .06); };
+
+// ---------- stickers ----------
+$('m').addEventListener('tap', () => { replay($('m'), 'boing'); const p = pos($('m')); sparkle(p.x + 70, p.y + 70); tone(1046, .1, 'triangle'); tone(1568, .15, 'triangle', .08); });
+$('fish').addEventListener('tap', () => { replay($('fish'), 'wig'); tone(300, .1, 'sine'); tone(420, .1, 'sine', .08); const p = pos($('fish')); tip('blub blub', p.x + 40, p.y + 60); });
+$('fishtv').addEventListener('tap', () => { replay($('fishtv'), 'wig'); tone(260, .12, 'sine'); const p = pos($('fishtv')); tip('blub!', p.x + 30, p.y + 120); });
+$('jp').addEventListener('tap', () => { replay($('jp'), 'wig'); tone(880, .05); tone(660, .05, 'square', .06); });
+$('cd').addEventListener('tap', () => {
+  const on = !$('cd').classList.toggle('spin');
+  if (on) stopLoop(); else { if (mode === 'radio') setMode('tv'); playLoop('cd', TUNE, 'triangle'); }
+});
+$('phone').addEventListener('tap', () => {
+  replay($('phone'), 'ring');
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 10; j++) { tone(1200, .045, 'square', i * .6 + j * .05, .1); tone(1500, .045, 'square', i * .6 + j * .05 + .025, .08); }
+  const p = pos($('phone')); tip('ring ring...', p.x + 40, p.y - 10);
+});
+$('balloons').addEventListener('tap', () => {
+  const b = $('balloons'); if (b.classList.contains('fly')) return;
+  noise(.06, .6, 300); tone(200, .08, 'sine');
+  b.classList.add('fly');
+  setTimeout(() => { b.classList.remove('fly'); replay(b, 'back'); }, 3200);
+});
+
+// ---------- TV ----------
+const scr = $('scr');
+const CH = ['fish', 'static', 'hello', 'clock'];
+let mode = 'tv', ch = -1, band = 'FM', staticRaf = 0, clockT = 0;
+function osd(t) { const o = $('osd'); o.textContent = t; o.classList.add('show'); clearTimeout(osd.t); osd.t = setTimeout(() => o.classList.remove('show'), 1400); }
+function clearScreen() {
+  cancelAnimationFrame(staticRaf); clearInterval(clockT);
+  [...scr.children].forEach((c) => { if (c.id !== 'osd') c.remove(); });
+}
+function paint(html, cls) { clearScreen(); const d = document.createElement('div'); d.className = cls; d.innerHTML = html; scr.prepend(d); return d; }
+function showChannel(name) {
+  if (name === 'photo') { clearScreen(); return; }
+  if (name === 'fish') {
+    paint('<img src="img/fish.png" alt="">' + Array.from({ length: 6 }, (_, i) => `<i style="left:${20 + i * 38}px;animation-delay:-${i * .5}s"></i>`).join(''), 'ch-fish');
+  } else if (name === 'static') {
+    const d = paint('<canvas width="128" height="104" style="width:100%;height:100%;image-rendering:pixelated"></canvas>', '');
+    const c = d.firstChild.getContext('2d'), img = c.createImageData(128, 104);
+    const draw = () => { for (let i = 0; i < img.data.length; i += 4) { const v = Math.random() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; } c.putImageData(img, 0, 0); staticRaf = requestAnimationFrame(draw); };
+    draw(); noise(.4, .25, 1500);
+  } else if (name === 'hello') {
+    paint('<b>' + HELLOS[helloI % 4] + ' &hearts;</b>', 'ch-hello');
+  } else if (name === 'clock') {
+    const d = paint('', 'ch-clock');
+    const tick = () => { const n = new Date(); d.innerHTML = n.toTimeString().slice(0, 8) + '<br><small>' + n.toDateString().toUpperCase() + '</small>'; };
+    tick(); clockT = setInterval(tick, 1000);
+  } else if (name === 'av') {
+    paint('<b>AV IN</b>', 'ch-av'); tone(1000, .5, 'sine', 0, .06);
+  }
+}
+function setNeedle(i) { $('needle').style.top = (70 + i * 46) + 'px'; }
+function setMode(m) {
+  if (m === mode) return;
+  const was = mode; mode = m;
+  $('swmark').style.left = { radio: '343px', off: '364px', tv: '386px' }[m];
+  if (loopOwner === 'radio') stopLoop();
+  if (m === 'off') {
+    scr.classList.add('dying'); tone(90, .25, 'sine');
+    setTimeout(() => { clearScreen(); scr.classList.remove('dying'); scr.classList.add('off'); }, 450);
+    return;
+  }
+  scr.classList.remove('off', 'dying');
+  if (m === 'radio') { showRadio(); playLoop('radio', RTUNE, 'square'); $('cd').classList.remove('spin'); }
+  else { noise(.15, .3); showChannel(ch < 0 ? 'fish' : CH[ch]); if (ch < 0) ch = 0; osd('CH ' + (ch + 1)); setNeedle(ch); }
+  if (was === 'off') tone(1800, .05, 'sine', 0, .05);
+}
+function showRadio() {
+  const f = band === 'FM' ? (88 + Math.random() * 20).toFixed(1) : String(530 + Math.floor(Math.random() * 100) * 10);
+  paint(`${band} ${f}<small>${band === 'FM' ? 'MHz' : 'kHz'}</small><div class="eq">${Array.from({ length: 9 }, (_, i) => `<i style="animation-delay:-${(i * .13).toFixed(2)}s"></i>`).join('')}</div>`, 'ch-radio');
+  setNeedle(Math.floor(Math.random() * 4));
+}
+document.querySelectorAll('[data-mode]').forEach((b) => b.onclick = () => { beep(); setMode(b.dataset.mode); });
+$('dial').onclick = () => {
+  if (mode === 'off') { setMode('tv'); return; }
+  if (mode === 'radio') { noise(.25, .25, 600); showRadio(); return; }
+  ch = (ch + 1) % CH.length; noise(.12, .3); showChannel(CH[ch]); setNeedle(ch); osd('CH ' + (ch + 1));
+};
+$('band').onclick = () => { band = band === 'FM' ? 'AM' : 'FM'; beep(); if (mode === 'radio') showRadio(); else tip(band, 450, 270); };
+$('vol').onclick = () => {
+  vol = (vol + 1) % 4; A(); master.gain.value = VOLS[vol]; tone(700, .08);
+  if (mode !== 'off') osd('VOL ' + '|'.repeat(vol * 3).padEnd(9, '.')); else tip('VOL ' + vol, 530, 265);
+};
+$('av').onclick = () => { if (mode === 'off') setMode('tv'); if (mode === 'radio') setMode('tv'); showChannel('av'); osd('AV'); };
+document.querySelectorAll('.heart').forEach((h) => h.onclick = () => {
+  const on = h.classList.toggle('on');
+  tone(on ? 880 : 440, .08, 'triangle'); tone(on ? 1320 : 330, .1, 'triangle', .06);
+  if (on) sparkle(h.offsetLeft + 16, h.offsetTop + 14, 5);
+});
+// photo of the screen is the starting look; first channel press tunes in
+mode = 'tv';
+
+// ---------- march + segment bar ----------
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+let mon = 2;
+function drawSeg() { $('seg').innerHTML = MONTHS.map((_, i) => `<i class="${i <= mon ? 'f' : ''}"></i>`).join(''); }
+drawSeg();
+$('march').onclick = () => {
+  mon = (mon + 1) % 12; const b = $('march').querySelector('b');
+  b.textContent = MONTHS[mon]; b.style.fontSize = MONTHS[mon].length > 6 ? '22px' : '30px';
+  drawSeg(); replay($('march'), 'boing'); tone(500 + mon * 40, .07);
+};
+
+// ---------- heart lights ----------
+$('mediaBtn').onclick = () => { $('media').classList.toggle('paused'); beep(); };
+
+// ---------- how's your day ----------
+$('howday').querySelector('[data-ok]').onclick = () => {
+  beep(); close($('howday'));
+  setTimeout(() => { if (closed.has($('howday'))) { restore($('howday')); tone(330, .2, 'square', 0, .12); } }, 6000);
+};
+
+// ---------- calculator ----------
+const CK = [['MC', 'MR', 'MS', 'M+', 'M-'], ['←', 'CE', 'C', '±', '√'], ['7', '8', '9', '/', '%'], ['4', '5', '6', '*', '1/x'], ['1', '2', '3', '-', '='], ['0', '', '.', '+', '']];
+const CX = [13, 27, 41, 56, 70], CY = [43, 55, 67, 79, 90, 102];
+CK.forEach((row, r) => row.forEach((k, c) => {
+  if (!k) return;
+  const b = document.createElement('button'); b.className = 'hot'; b.dataset.k = k; b.setAttribute('aria-label', k);
+  const w = k === '0' ? 28 : 13, h = k === '=' ? 23 : 11;
+  b.style.cssText = `left:${CX[c] - 6.5}px;top:${CY[r] - 5.5}px;width:${w}px;height:${h}px`;
+  $('calc').append(b);
+}));
+let cur = '0', acc = null, op = null, fresh = true, mem = 0;
+const fmt = (n) => !isFinite(n) ? 'Error' : String(Number(n.toPrecision(10))).slice(0, 12);
+const run = (a, b, o) => o === '+' ? a + b : o === '-' ? a - b : o === '*' ? a * b : o === '/' ? a / b : b;
+function key(k) {
+  const v = parseFloat(cur) || 0;
+  if (/^[0-9]$/.test(k)) { cur = fresh || cur === '0' ? k : (cur + k).slice(0, 12); fresh = false; }
+  else if (k === '.') { if (fresh) { cur = '0.'; fresh = false; } else if (!cur.includes('.')) cur += '.'; }
+  else if ('+-*/'.includes(k)) { if (op && !fresh) cur = fmt(run(acc, v, op)); acc = parseFloat(cur) || 0; op = k; fresh = true; }
+  else if (k === '=') { if (op) { cur = fmt(run(acc, v, op)); op = null; acc = null; } fresh = true; }
+  else if (k === 'C') { cur = '0'; acc = null; op = null; fresh = true; }
+  else if (k === 'CE') { cur = '0'; fresh = true; }
+  else if (k === '←') { cur = cur.length > 1 ? cur.slice(0, -1) : '0'; }
+  else if (k === '±') { cur = fmt(-v); }
+  else if (k === '√') { cur = fmt(Math.sqrt(v)); fresh = true; }
+  else if (k === '%') { cur = fmt(acc !== null ? acc * v / 100 : v / 100); fresh = true; }
+  else if (k === '1/x') { cur = fmt(1 / v); fresh = true; }
+  else if (k === 'MC') mem = 0; else if (k === 'MR') { cur = fmt(mem); fresh = true; }
+  else if (k === 'MS') mem = v; else if (k === 'M+') mem += v; else if (k === 'M-') mem -= v;
+  $('calcDisp').textContent = (mem ? 'M ' : '') + cur;
+  tone(1500, .025, 'square', 0, .06);
+}
+$('calc').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) key(b.dataset.k); });
+addEventListener('keydown', (e) => {
+  if (e.target.closest('input,textarea') || $('calc').classList.contains('gone')) return;
+  const m = { Enter: '=', Backspace: '←', Escape: 'C', Delete: 'CE' }[e.key] || e.key;
+  if (/^[0-9.+\-*/=%]$/.test(m) || ['=', '←', 'C', 'CE'].includes(m)) { key(m); e.preventDefault(); }
+});
+
+// ---------- folders and the little windows they open ----------
+const FOLDERS = [
+  { name: 'My Pictures', files: [['goldfish.bmp', 'BMP', '#d9480f'], ['hearts.bmp', 'BMP', '#d9480f'], ['balloons.bmp', 'BMP', '#d9480f']] },
+  { name: 'Diary', files: [['march.txt', 'TXT', '#2e45ad'], ['todo.txt', 'TXT', '#2e45ad']] },
+  { name: 'Music', files: [['track01.wav', 'WAV', '#2b8a3e'], ['track02.wav', 'WAV', '#2b8a3e']] },
+  { name: 'Downloads', files: [['setup.exe', 'EXE', '#555'], ['goldfish.bmp', 'BMP', '#d9480f']] },
+  { name: 'Backup', files: [['march.txt', 'TXT', '#2e45ad'], ['track01.wav', 'WAV', '#2b8a3e']] },
+];
+const TEXTS = { 'march.txt': 'march 3\nbought a new goldfish.\nnamed him OMG.\n\nmarch 14\nkeep calm, honey :)', 'todo.txt': '- back up files\n- finish upload\n- close some programs\n- buy film (27 left)' };
+const IMGS = { 'goldfish.bmp': 'img/fish.png', 'hearts.bmp': 'img/media.png', 'balloons.bmp': 'img/balloons.png' };
+function openWin(title, html, x, y, w) {
+  const d = document.createElement('div');
+  d.className = 'el drag w98 pop-in'; d.dataset.dyn = '1';
+  d.style.cssText = `left:${x}px;top:${y}px;width:${w}px`;
+  d.innerHTML = `<div class="tb"><span></span><button class="x" data-x aria-label="Close">x</button></div><div class="bd">${html}</div>`;
+  d.querySelector('.tb span').textContent = title;
+  S.append(d); front(d); tone(660, .05); return d;
+}
+function openFile(name, x, y) {
+  if (IMGS[name]) openWin(name, `<div style="background:#fff;border:2px inset #ddd;display:grid;place-items:center;height:130px"><img src="${IMGS[name]}" alt="${name}" style="max-width:150px;max-height:120px"></div>`, x, y, 180);
+  else if (TEXTS[name]) { const w = openWin(name + ' - Notepad', '<textarea spellcheck="false"></textarea>', x, y, 210); w.querySelector('textarea').value = TEXTS[name]; }
+  else if (name.endsWith('.wav')) { playLoop('file', name === 'track01.wav' ? TUNE : RTUNE, 'triangle'); const w = openWin(name, '<p style="margin:0 0 8px">Now playing...</p><button class="b">Stop</button>', x, y, 160); w.querySelector('.b').onclick = () => { stopLoop(); close(w); }; }
+  else { const w = openWin('Error', '<p style="margin:0 0 10px">This program is too 90s to run.</p><button class="b">OK</button>', x, y, 190); w.querySelector('.b').onclick = () => close(w); tone(220, .25, 'square'); }
+}
+document.querySelectorAll('.fold').forEach((f) => f.addEventListener('tap', () => {
+  const F = FOLDERS[+f.dataset.f], p = pos(f);
+  const x = Math.min(p.x + 30, 500), y = Math.min(p.y - 40, 900);
+  const w = openWin(F.name, '<div class="files">' + F.files.map(([n, t, c]) => `<button data-file="${n}"><span class="ic" data-t="${t}" style="--c:${c}"></span><span>${n}</span></button>`).join('') + '</div>', x, y, 220);
+  w.addEventListener('click', (e) => { const b = e.target.closest('[data-file]'); if (b) openFile(b.dataset.file, Math.min(x + 40, 540), Math.min(y + 50, 940)); });
+}));
+
+// ---------- scheduled restart ----------
+function restart() {
+  const b = document.createElement('div'); b.id = 'boot'; b.innerHTML = 'Restarting...<i><b></b></i>'; S.append(b);
+  stopLoop(); tone(523, .2, 'triangle'); tone(392, .2, 'triangle', .2); tone(262, .4, 'triangle', .4);
+  requestAnimationFrame(() => requestAnimationFrame(() => b.querySelector('b').style.width = '100%'));
+  setTimeout(() => {
+    b.remove(); restoreAll(); S.querySelectorAll('[data-dyn]').forEach((d) => d.remove());
+    tone(659, .15, 'triangle'); tone(880, .15, 'triangle', .15); tone(1319, .3, 'triangle', .3);
+  }, 2200);
+}
+$('sched').onclick = () => {
+  const w = openWin('Scheduled restart', '<p style="margin:0 0 10px">Your computer is scheduled to restart tonight at 10:00.</p><div style="display:flex;gap:6px;justify-content:flex-end"><button class="b" data-r>Restart now</button><button class="b" data-l>Later</button></div>', 120, 560, 230);
+  w.querySelector('[data-r]').onclick = () => { close(w); restart(); };
+  w.querySelector('[data-l]').onclick = () => close(w);
+};
+
+// ---------- notification backup ----------
+let backT = 0;
+$('notifGo').onclick = () => {
+  clearInterval(backT); $('notifTxt').classList.remove('gone'); $('notifBar').classList.remove('gone');
+  const fill = $('notifBar').firstChild; let p = 0; fill.style.width = '0%'; tone(600, .06);
+  backT = setInterval(() => {
+    p = Math.min(100, p + 2 + Math.random() * 4); fill.style.width = p + '%';
+    if (p >= 100) { clearInterval(backT); $('notifTxt').classList.add('gone'); tone(784, .1, 'triangle'); tone(1047, .2, 'triangle', .1); }
+  }, 90);
+};
+
+// ---------- upload ----------
+let up = 20, upState = 'run';
+const upFill = $('upBar').firstChild;
+function upLabel(btn, text, bg = '#bfc3c3') { btn.textContent = text; btn.style.background = text ? bg : 'none'; }
+function upStatus(t) { $('upTxt').textContent = t; $('upTxt').classList.toggle('gone', !t); }
+setInterval(() => {
+  if (upState !== 'run' || $('upload').classList.contains('gone')) return;
+  up = Math.min(100, up + .4 + Math.random() * 1.2); upFill.style.width = up + '%';
+  if (up >= 100) { upState = 'done'; upStatus('Done!'); upLabel($('upPause'), ''); upLabel($('upCancel'), 'OK'); tone(784, .1, 'triangle'); tone(1175, .2, 'triangle', .1); }
+}, 200);
+$('upPause').onclick = () => {
+  beep();
+  if (upState === 'run') { upState = 'pause'; upLabel($('upPause'), '▶ Resume'); upStatus('Paused'); }
+  else if (upState === 'pause') { upState = 'run'; upLabel($('upPause'), ''); upStatus(''); }
+};
+$('upCancel').onclick = () => {
+  beep();
+  if (upState === 'done') { close($('upload')); up = 20; upState = 'run'; upFill.style.width = '20%'; upStatus(''); upLabel($('upCancel'), ''); return; }
+  if (upState === 'cancel') { up = 0; upState = 'run'; upFill.style.width = '0%'; upStatus(''); upLabel($('upPause'), ''); upLabel($('upCancel'), ''); return; }
+  upState = 'cancel'; upStatus('Cancelled'); upLabel($('upPause'), ''); upLabel($('upCancel'), 'Retry'); tone(220, .2, 'square');
+};
+
+// ---------- low memory warning ----------
+let freed = 0;
+function warnMsg(t) { const w = $('warnTxt'); w.textContent = t; w.classList.remove('gone'); w.style.background = '#e9e9ec'; }
+function later(ms) { close($('warn')); setTimeout(() => { if (closed.has($('warn'))) { restore($('warn')); replay($('warn'), 'wig'); tone(330, .15, 'square'); tone(262, .2, 'square', .15); } }, ms); }
+$('wCancel').onclick = () => { beep(); later(10000); };
+$('wLater').onclick = () => { beep(); later(12000); };
+$('wDelete').onclick = () => {
+  const pool = [...S.querySelectorAll('.drag')].filter((d) => d.id !== 'warn' && !d.classList.contains('gone') && (d.dataset.dyn || ['notif', 'upload', 'howday', 'media', 'calc'].includes(d.id)));
+  if (!pool.length) { warnMsg('Nothing left to close.\nMemory is fine now.'); tone(523, .15, 'triangle'); return; }
+  const v = rnd(pool), p = pos(v); sparkle(p.x + 40, p.y + 30, 9); close(v);
+  freed += 8 + Math.floor(Math.random() * 24);
+  warnMsg(`Closed a program.\n${freed} MB freed.`);
+};
+
+// ---------- camera ----------
+let film = 27;
+const SHOTS = ['img/fish.png', 'img/fishtv.png', 'img/balloons.png', 'img/m.png', 'img/jp.png', 'img/phone.png'];
+$('camera').addEventListener('tap', () => {
+  if (film <= 0) { film = 27; $('film').textContent = film; tip('new film loaded', 260, 830); tone(300, .1); tone(400, .1, 'square', .12); return; }
+  replay($('flash'), 'go'); noise(.05, .7, 2500); setTimeout(() => noise(.04, .5, 1200), 70);
+  $("film").classList.remove("gone"); $("film").textContent = --film;
+  const p = document.createElement('div'); p.className = 'el drag pol dev pop-in'; p.dataset.dyn = '1';
+  const x = 120 + Math.random() * 420, y = 520 + Math.random() * 380;
+  p.style.cssText = `left:${x}px;top:${y}px;rotate:${(Math.random() * 16 - 8).toFixed(1)}deg`;
+  const d = new Date();
+  p.innerHTML = `<div><img src="${rnd(SHOTS)}" alt="Photo"></div><b>${MONTHS[mon].slice(0, 3)}. ${d.getDate()}</b>`;
+  p.title = 'Double-click to throw away';
+  p.addEventListener('dblclick', () => close(p));
+  S.append(p); front(p);
+  if (!film) tip('roll finished - tap to reload', 250, 830);
+});
+
+// ---------- old PC ----------
+let booted = false;
+const tout = $('tout');
+function say(t) { const p = document.createElement('p'); p.textContent = t; tout.append(p); while (tout.children.length > 5) tout.firstChild.remove(); }
+function boot() {
+  if (booted) { $('cmd').focus(); return; }
+  booted = true; $('term').classList.add('on'); tone(1000, .3, 'sine', 0, .05);
+  const lines = ['BIOS v1.0 OK', 'MEM 640K OK', 'Loading...', 'type help'];
+  lines.forEach((l, i) => setTimeout(() => { say(l); tone(1800, .02, 'square', 0, .04); if (i === lines.length - 1) $('cmd').focus(); }, 350 * (i + 1)));
+}
+$('pcScreen').onclick = boot;
+$('kbd').onclick = () => { boot(); tone(1600, .02, 'square', 0, .06); };
+$('pc').addEventListener('tap', boot);
+const CMDS = {
+  help: () => 'help time hello fish beep restore cls off',
+  time: () => new Date().toLocaleTimeString(),
+  hello: () => { setMode('tv'); ch = 2; showChannel('hello'); setNeedle(2); return 'HELLO! (see TV)'; },
+  fish: () => { swimFish(); return 'blub blub'; },
+  beep: () => { beep(); return 'BEEP'; },
+  restore: () => { const n = closed.size; restoreAll(); return n + ' window(s) back'; },
+  cls: () => { tout.innerHTML = ''; return ''; },
+  off: () => { booted = false; $('term').classList.remove('on'); tout.innerHTML = ''; return ''; },
+};
+$('cmd').addEventListener('keydown', (e) => {
+  e.stopPropagation(); tone(1600, .015, 'square', 0, .04);
+  if (e.key !== 'Enter') return;
+  const c = e.target.value.trim().toLowerCase(); e.target.value = '';
+  if (!c) return;
+  say('>' + c); const r = CMDS[c] ? CMDS[c]() : 'Bad command'; if (r) say(r);
+});
+function swimFish() {
+  const f = document.createElement('img'); f.src = 'img/fish.png'; f.alt = '';
+  f.className = 'el'; f.style.cssText = `width:90px;top:${200 + Math.random() * 600}px;left:-100px;z-index:9995;pointer-events:none;transform:scaleX(-1);transition:left 6s linear`;
+  S.append(f); requestAnimationFrame(() => requestAnimationFrame(() => f.style.left = '760px'));
+  setTimeout(() => f.remove(), 6300);
+}
+
+// ---------- search bar ----------
+const FIND = {
+  tv: 'scr', television: 'scr', '티비': 'scr', fish: 'fishtv', goldfish: 'fishtv', '금붕어': 'fishtv',
+  calc: 'calc', calculator: 'calc', '계산기': 'calc', camera: 'camera', '카메라': 'camera', phone: 'phone', '전화': 'phone',
+  cd: 'cd', music: 'cd', '음악': 'cd', balloon: 'balloons', balloons: 'balloons', '풍선': 'balloons',
+  backup: 'notif', notification: 'notif', '알림': 'notif', upload: 'upload', youtube: 'upload', '업로드': 'upload',
+  pc: 'pc', computer: 'pc', '컴퓨터': 'pc', memory: 'warn', warning: 'warn', '경고': 'warn',
+  day: 'howday', "how's your day": 'howday', heart: 'media', hearts: 'media', '하트': 'media', march: 'march', '달력': 'march',
+  memo: 'memo', note: 'memo', '메모': 'memo', m: 'm', hello: 'hello',
+};
+function search() {
+  const q = $('q').value.trim().toLowerCase(); if (!q) return;
+  if (q === 'all' || q === '전부' || q === 'restore') { const n = closed.size; restoreAll(); tip(n ? n + ' back!' : 'all here', 520, 1050); return; }
+  const id = FIND[q] || Object.keys(FIND).find((k) => k.startsWith(q) || q.startsWith(k)) && FIND[Object.keys(FIND).find((k) => k.startsWith(q) || q.startsWith(k))];
+  if (!id) { replay($('q'), 'nope'); tone(200, .15, 'square'); tip('not found', 520, 1050); return; }
+  const el = $(id); if (closed.has(el)) restore(el);
+  if (el.classList.contains('drag')) front(el);
+  replay(el, 'found'); tone(880, .08, 'triangle'); tone(1320, .12, 'triangle', .08);
+  if (id === 'memo') el.focus();
+}
+$('q').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') search(); });
+$('q').addEventListener('input', () => $('q').classList.toggle('has', !!$('q').value));
+$('qGo').onclick = search;
+
+// ---------- memo (kept in this browser only) ----------
+try { $('memo').value = localStorage.getItem('sysmsg-memo') || ''; } catch (e) { /* storage off */ }
+$('memo').addEventListener('input', () => { try { localStorage.setItem('sysmsg-memo', $('memo').value); } catch (e) { /* storage off */ } });
+$('memo').addEventListener('keydown', (e) => e.stopPropagation());
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
