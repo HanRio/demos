@@ -70,7 +70,7 @@ def do_pad():
     # sm col/row 0 is the partial cell before the grid origin
     sm=sm[1:10,1:15]; gx+=12.8; gy+=12.8
     al=np.zeros(sm.shape[:2],bool)
-    al[0,1:12]=1; al[1,1:13]=1; al[2:8,0:14]=1; al[8,1:4]=1; al[8,10:13]=1
+    al[0,1:12]=1; al[1,1:13]=1; al[2:8,0:14]=1; al[8,1:4]=1; al[8,10:13]=1; al[7,5:9]=0
     return save('pad',sm,al,gx+876,gy+706,12.8,30)
 if not only or 'pad' in only: M['pad']=do_pad(); json.dump(M,open('tools/meta.json','w'),indent=1)
 pink=lambda c:(c[...,0]>200)&(c[...,1]<185)&(c[...,2]>140)&(c[...,0]-c[...,1]>35)
@@ -84,3 +84,15 @@ def m_bub(c):
     core=(c.min(-1)>215)|pink(c)
     return fillmask(core,7,c.max(-1)<60,2,1)
 P('bubble',(855,972,962,1066),m_bub,(3,10))
+
+def m_fold(c):
+    hs=H(c); yel=(c[...,0]>190)&(c[...,1]>190)&(c[...,2]<130)
+    lg=(hs[...,1]<35)&(c.min(-1)>165)&(dist(c,BEIGE)>14)
+    sh=(hs[...,1]<35)&(c.max(-1)>110)&(c.max(-1)<205)
+    return fillmask(yel|lg,9,(c.max(-1)<70)|sh,3,1)
+P('folder',(818,1062,1080,1266),m_fold,thr=30)
+def m_rock(c):
+    hs=H(c); grey=(hs[...,1]<45)&(c.max(-1)>70)&(c.max(-1)<230)&(dist(c,BEIGE)>20)&(dist(c,BLUE)>60)
+    grn=(c[...,1]>c[...,0]+25)&(hs[...,1]>90)&(c[...,1]>110)
+    return fillmask(grey|grn|pink(c),4,c.max(-1)<80,3,2)
+P('rock',(74,1010,430,1300),m_rock,thr=26)

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LANDSCAPE.EXE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#f3f0e8;overflow-x:hidden}
+#wrap{width:calc(1080px*var(--k));height:calc(1350px*var(--k));margin:0 auto}
+#st{position:relative;width:1080px;height:1350px;transform:scale(var(--k));transform-origin:0 0;font-family:Silkscreen,monospace;user-select:none;-webkit-user-select:none}
+#st img{position:absolute;image-rendering:pixelated;-webkit-user-drag:none;touch-action:none}
+#frame{position:absolute;left:45px;top:228px;width:991px;height:1070px;background:#184ba3;border-radius:36px}
+#bar{position:absolute;left:325px;top:88px;width:424px;height:33px;border:3px solid #184ba3;border-radius:6px;background:#fff}
+#bar i{position:absolute;top:4px;width:17px;height:25px;background:#184ba3}
+.drag{cursor:grab}.drag:active{cursor:grabbing}
+.hit{position:absolute;cursor:pointer}
+.gone{opacity:0;pointer-events:none;transform:scale(.6)}
+#st img,#warnbox{transition:opacity .25s,transform .25s}
+#start.down,#hand.down{transform:translateY(8px)}
+.shake{animation:sh .35s}@keyframes sh{25%{translate:-8px}50%{translate:8px}75%{translate:-4px}}
+.pop{animation:pp .35s}@keyframes pp{50%{scale:1.25}}
+.fx{position:absolute;pointer-events:none;font-size:34px;color:#f2a5b8;animation:up 1s forwards;text-shadow:0 0 0 #000}
+@keyframes up{to{transform:translateY(-120px);opacity:0}}
+.ring{position:absolute;width:20px;height:20px;border:4px solid #fff;margin:-14px 0 0 -14px;pointer-events:none;animation:rg .5s forwards}
+@keyframes rg{to{transform:scale(3);opacity:0}}
+#msg{position:absolute;left:72px;top:343px;width:943px;height:927px;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;font-size:64px;text-shadow:6px 6px 0 #184ba3;opacity:0}
+#msg.on{opacity:1;animation:bl .4s steps(2) 4}@keyframes bl{50%{opacity:0}}
+#wtxt{position:absolute;left:43px;top:870px;width:340px;height:76px;background:#efeee9;color:#1e4fa0;font-size:24px;line-height:36px;text-align:center;display:none}
+#files{position:absolute;left:560px;top:880px;width:300px;background:#efeee9;border:6px solid #184ba3;border-radius:14px;font-size:20px;color:#184ba3;display:none;z-index:50}
+#files b{display:flex;justify-content:space-between;background:#184ba3;color:#fff;padding:6px 10px}
+#files div{padding:8px 12px;cursor:pointer}#files div:hover{background:#184ba3;color:#fff}
+#note{position:absolute;left:250px;top:560px;width:420px;background:#fff8c8;border:5px solid #222;padding:14px;font-size:20px;line-height:30px;display:none;z-index:60;color:#222}
+</style></head><body>
+<div id="wrap"><div id="st">
+<div id="bar"></div><div id="frame"></div>
+%%IMGS%%
+<div id="wtxt"></div>
+<div class="hit" id="hX" style="left:356px;top:840px;width:28px;height:28px"></div>
+<div class="hit" id="hYes" style="left:50px;top:955px;width:140px;height:40px"></div>
+<div class="hit" id="hNo" style="left:212px;top:955px;width:138px;height:40px"></div>
+<div id="msg">GAME START!</div>
+<div id="files"><b>MY FILES <span id="fx" style="cursor:pointer">X</span></b><div data-f="warn">warning.exe</div><div data-f="start">start.exe</div><div data-f="note">readme.txt</div></div>
+<div id="note"></div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),st=$('st');
+const fit=()=>document.documentElement.style.setProperty('--k',Math.min(1,(innerWidth-8)/1080));fit();addEventListener('resize',fit);
+// loading bar
+const bar=$('bar');let n=0;setInterval(()=>{n=(n+1)%21;bar.innerHTML='';for(let i=0;i<n;i++){const b=document.createElement('i');b.style.left=(4+i*21)+'px';bar.appendChild(b)}},260);
+// sound
+let ac;const beep=(f=660,d=.08)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.value=.05;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const pt=e=>{const r=st.getBoundingClientRect(),k=r.width/1080;return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]};
+const fx=(x,y,t='♥',c)=>{for(let i=0;i<5;i++){const d=document.createElement('div');d.className='fx';d.textContent=t;d.style.left=(x-15+Math.random()*60-30)+'px';d.style.top=(y-20)+'px';if(c)d.style.color=c;d.style.animationDelay=i*70+'ms';st.appendChild(d);setTimeout(()=>d.remove(),1400)}};
+const ring=(x,y)=>{const d=document.createElement('div');d.className='ring';d.style.left=x+'px';d.style.top=y+'px';st.appendChild(d);setTimeout(()=>d.remove(),600)};
+const retrig=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+// drag + tap
+let z=20;document.querySelectorAll('.drag').forEach(el=>{
+  el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.style.zIndex=++z;
+    const[sx,sy]=pt(e),ox=el.offsetLeft,oy=el.offsetTop,hd=$('hand'),hx=hd.offsetLeft,hy=hd.offsetTop;let moved=false;if(el.id==='start')hd.style.zIndex=++z;
+    const mv=ev=>{const[x,y]=pt(ev);if(Math.hypot(x-sx,y-sy)>4)moved=true;if(moved){el.style.left=ox+x-sx+'px';el.style.top=oy+y-sy+'px';if(el.id==='warn')moveWarn();if(el.id==='start'){hd.style.left=hx+x-sx+'px';hd.style.top=hy+y-sy+'px'}}};
+    const up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);if(!moved)el.dispatchEvent(new CustomEvent('tap',{detail:pt(ev)}))};
+    el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)})});
+const on=(id,f)=>$(id).addEventListener('tap',e=>f(...e.detail));
+// warning hit areas follow the dialog
+const W=$('warn'),W0=[W.offsetLeft,W.offsetTop],hits=['hX','hYes','hNo','wtxt'].map(i=>[$(i),$(i).offsetLeft,$(i).offsetTop]);
+function moveWarn(){const dx=W.offsetLeft-W0[0],dy=W.offsetTop-W0[1];hits.forEach(([h,x,y])=>{h.style.left=x+dx+'px';h.style.top=y+dy+'px';h.style.zIndex=W.style.zIndex})}
+const hideWarn=()=>{W.classList.add('gone');hits.forEach(([h])=>h.style.display=h.id==='wtxt'?'none':'none')};
+const showWarn=()=>{W.classList.remove('gone');$('wtxt').style.display='none';hits.forEach(([h])=>{if(h.id!=='wtxt')h.style.display=''});moveWarn()};
+$('hX').onclick=()=>{beep(330);hideWarn();setTimeout(showWarn,5000)};
+const say=t=>{const w=$('wtxt');w.textContent=t;w.style.display='block';w.style.zIndex=+W.style.zIndex+1||30};
+$('hYes').onclick=()=>{beep(220,.2);n=0;say('REWINDING...');retrig(W,'shake');setTimeout(()=>{say('WELCOME BACK ♥')},900)};
+$('hNo').onclick=()=>{beep(880);say("LET'S GO FORWARD!");setTimeout(hideWarn,1200);setTimeout(showWarn,6000)};
+on('warn',()=>{});
+// start
+const S=$('start'),Hd=$('hand');
+on('start',()=>{S.classList.add('down');Hd.classList.add('down');[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.1),i*110));
+  setTimeout(()=>{S.classList.remove('down');Hd.classList.remove('down')},180);n=20;retrig($('msg'),'on');setTimeout(()=>$('msg').classList.remove('on'),1700)});
+// gamepad
+on('pad',(x,y)=>{retrig($('pad'),'pop');beep(440+Math.random()*440);fx(x,y,'✚','#e8463a')});
+['pink1','pink2','bheart'].forEach(i=>on(i,(x,y)=>{retrig($(i),'pop');beep(990);fx(x,y,'♥',i==='bheart'?'#4a7ad0':'#f2a5b8')}));
+on('bubble',(x,y)=>{retrig($('bubble'),'pop');beep(1200,.05);fx(x,y-30)});
+on('spark',(x,y)=>{retrig($('spark'),'pop');beep(1500,.05);fx(x,y,'✦','#f7dd57')});
+on('cursors',(x,y)=>{ring(x,y);beep(800,.03)});
+on('rock',(x,y)=>{retrig($('rock'),'shake');beep(110,.15)});
+// folder
+on('folder',()=>{beep(520);const f=$('files');f.style.display='block';f.style.zIndex=++z});
+$('fx').onclick=()=>$('files').style.display='none';
+document.querySelectorAll('#files div').forEach(d=>d.onclick=()=>{const k=d.dataset.f;beep(700);
+  if(k==='warn')showWarn();if(k==='start')$('start').dispatchEvent(new CustomEvent('tap',{detail:[550,600]}));
+  if(k==='note'){const nt=$('note');nt.innerHTML='LANDSCAPE.EXE<br>- press START<br>- drag anything<br>- the folder remembers<br><u style="cursor:pointer">close</u>';nt.style.display='block';nt.style.zIndex=++z;nt.querySelector('u').onclick=()=>nt.style.display='none'}});
+// maximize
+$('red').addEventListener('click',()=>{beep(600);const d=document;if(d.fullscreenElement)d.exitFullscreen();else if(st.requestFullscreen)$('wrap').requestFullscreen().catch(()=>{})});
+</script></body></html>
