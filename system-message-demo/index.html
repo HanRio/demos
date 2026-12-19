@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>System message collage</title>
-<meta name="claude:search" content="An interactive Y2K scrapbook page: a binder sheet collaged with retro computer dialogs, goldfish stickers, a blue TV, a calculator, a camera and heart balloons. Every piece works: drag stickers and windows, switch TV channels, use the calculator, take photos, pop balloons, type in the old PC and search for pieces. It looks like a 90s desktop-themed journal or sticker collage.">
+<meta name="claude:search" content="An interactive Y2K scrapbook page: a binder sheet collaged with retro computer dialogs, sleepy monkey stickers, a blue TV, a calculator, a camera and heart balloons. Every piece works: drag stickers and windows, switch TV channels, use the calculator, take photos, pop balloons, type in the old PC and search for pieces. It looks like a 90s desktop-themed journal or sticker collage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Courier+Prime:wght@700&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -234,10 +234,10 @@ body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;fon
   </div>
 
   <!-- stickers -->
-  <div class="el drag" id="fish" style="left:85px;top:232px" data-name="goldfish"><img src="img/fish.png" alt="Goldfish sticker"></div>
+  <div class="el drag" id="fish" style="left:85px;top:290px" data-name="monkey"><img src="img/fish.png" alt="Monkey sticker"></div>
   <button class="el hot" id="omg" aria-label="Change bubble">OMG</button>
   <div class="el drag" id="cd" style="left:279px;top:382px" data-name="cd music"><img src="img/cd.png" alt="Mini CD"><div class="disc"></div></div>
-  <div class="el drag" id="fishtv" style="left:345px;top:45px" data-name="goldfish"><img src="img/fishtv.png" alt="Big goldfish sticker"></div>
+  <div class="el drag" id="fishtv" style="left:345px;top:78px" data-name="monkey"><img src="img/fishtv.png" alt="Big monkey sticker"></div>
   <button class="el hot" style="left:338px;top:272px;width:21px;height:44px" data-mode="radio" aria-label="Radio"></button>
   <button class="el hot" style="left:359px;top:272px;width:20px;height:44px" data-mode="off" aria-label="Off"></button>
   <button class="el hot" style="left:379px;top:272px;width:24px;height:44px" data-mode="tv" aria-label="TV"></button>
@@ -405,8 +405,8 @@ let helloI = 0; $('hello').onclick = () => { $('hello').querySelector('b').textC
 
 // ---------- stickers ----------
 $('m').addEventListener('tap', () => { replay($('m'), 'boing'); const p = pos($('m')); sparkle(p.x + 70, p.y + 70); tone(1046, .1, 'triangle'); tone(1568, .15, 'triangle', .08); });
-$('fish').addEventListener('tap', () => { replay($('fish'), 'wig'); tone(300, .1, 'sine'); tone(420, .1, 'sine', .08); const p = pos($('fish')); tip('blub blub', p.x + 40, p.y + 60); });
-$('fishtv').addEventListener('tap', () => { replay($('fishtv'), 'wig'); tone(260, .12, 'sine'); const p = pos($('fishtv')); tip('blub!', p.x + 30, p.y + 120); });
+$('fish').addEventListener('tap', () => { replay($('fish'), 'wig'); tone(300, .1, 'sine'); tone(420, .1, 'sine', .08); const p = pos($('fish')); tip('ook ook', p.x + 40, p.y + 40); });
+$('fishtv').addEventListener('tap', () => { replay($('fishtv'), 'wig'); tone(260, .12, 'sine'); const p = pos($('fishtv')); tip('*brushing*', p.x + 60, p.y + 110); });
 $('jp').addEventListener('tap', () => { replay($('jp'), 'wig'); tone(880, .05); tone(660, .05, 'square', .06); });
 $('cd').addEventListener('tap', () => {
   const on = !$('cd').classList.toggle('spin');
@@ -557,14 +557,14 @@ addEventListener('keydown', (e) => {
 
 // ---------- folders and the little windows they open ----------
 const FOLDERS = [
-  { name: 'My Pictures', files: [['goldfish.bmp', 'BMP', '#d9480f'], ['hearts.bmp', 'BMP', '#d9480f'], ['balloons.bmp', 'BMP', '#d9480f']] },
+  { name: 'My Pictures', files: [['monkey.bmp', 'BMP', '#d9480f'], ['hearts.bmp', 'BMP', '#d9480f'], ['balloons.bmp', 'BMP', '#d9480f']] },
   { name: 'Diary', files: [['march.txt', 'TXT', '#2e45ad'], ['todo.txt', 'TXT', '#2e45ad']] },
   { name: 'Music', files: [['track01.wav', 'WAV', '#2b8a3e'], ['track02.wav', 'WAV', '#2b8a3e']] },
-  { name: 'Downloads', files: [['setup.exe', 'EXE', '#555'], ['goldfish.bmp', 'BMP', '#d9480f']] },
+  { name: 'Downloads', files: [['setup.exe', 'EXE', '#555'], ['monkey.bmp', 'BMP', '#d9480f']] },
   { name: 'Backup', files: [['march.txt', 'TXT', '#2e45ad'], ['track01.wav', 'WAV', '#2b8a3e']] },
 ];
-const TEXTS = { 'march.txt': 'march 3\nbought a new goldfish.\nnamed him OMG.\n\nmarch 14\nkeep calm, honey :)', 'todo.txt': '- back up files\n- finish upload\n- close some programs\n- buy film (27 left)' };
-const IMGS = { 'goldfish.bmp': 'img/fish.png', 'hearts.bmp': 'img/media.png', 'balloons.bmp': 'img/balloons.png' };
+const TEXTS = { 'march.txt': 'march 3\nmet a sleepy monkey.\nnamed him OMG.\n\nmarch 14\nkeep calm, honey :)', 'todo.txt': '- back up files\n- finish upload\n- close some programs\n- buy film (27 left)' };
+const IMGS = { 'monkey.bmp': 'img/fish.png', 'hearts.bmp': 'img/media.png', 'balloons.bmp': 'img/balloons.png' };
 function openWin(title, html, x, y, w) {
   const d = document.createElement('div');
   d.className = 'el drag w98 pop-in'; d.dataset.dyn = '1';
@@ -681,10 +681,10 @@ $('pcScreen').onclick = boot;
 $('kbd').onclick = () => { boot(); tone(1600, .02, 'square', 0, .06); };
 $('pc').addEventListener('tap', boot);
 const CMDS = {
-  help: () => 'help time hello fish beep restore cls off',
+  help: () => 'help time hello monkey beep restore cls off',
   time: () => new Date().toLocaleTimeString(),
   hello: () => { setMode('tv'); ch = 2; showChannel('hello'); setNeedle(2); return 'HELLO! (see TV)'; },
-  fish: () => { swimFish(); return 'blub blub'; },
+  monkey: () => { swimFish(); return 'ook ook'; },
   beep: () => { beep(); return 'BEEP'; },
   restore: () => { const n = closed.size; restoreAll(); return n + ' window(s) back'; },
   cls: () => { tout.innerHTML = ''; return ''; },
@@ -706,7 +706,7 @@ function swimFish() {
 
 // ---------- search bar ----------
 const FIND = {
-  tv: 'scr', television: 'scr', '티비': 'scr', fish: 'fishtv', goldfish: 'fishtv', '금붕어': 'fishtv',
+  tv: 'scr', television: 'scr', '티비': 'scr', monkey: 'fishtv', fish: 'fishtv', '원숭이': 'fishtv', '금붕어': 'fishtv',
   calc: 'calc', calculator: 'calc', '계산기': 'calc', camera: 'camera', '카메라': 'camera', phone: 'phone', '전화': 'phone',
   cd: 'cd', music: 'cd', '음악': 'cd', balloon: 'balloons', balloons: 'balloons', '풍선': 'balloons',
   backup: 'notif', notification: 'notif', '알림': 'notif', upload: 'upload', youtube: 'upload', '업로드': 'upload',
