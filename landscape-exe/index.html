@@ -8,6 +8,7 @@ html,body{margin:0;background:#f3f0e8;overflow-x:hidden}
 #wrap{width:calc(1080px*var(--k));height:calc(1350px*var(--k));margin:0 auto}
 #st{position:relative;width:1080px;height:1350px;transform:scale(var(--k));transform-origin:0 0;font-family:Silkscreen,monospace;user-select:none;-webkit-user-select:none}
 #st img{position:absolute;image-rendering:pixelated;-webkit-user-drag:none;touch-action:none}
+#land{border-radius:0 0 22px 22px}
 #frame{position:absolute;left:45px;top:228px;width:991px;height:1070px;background:#184ba3;border-radius:36px}
 #bar{position:absolute;left:325px;top:88px;width:424px;height:33px;border:3px solid #184ba3;border-radius:6px;background:#fff}
 #bar i{position:absolute;top:4px;width:17px;height:25px;background:#184ba3}
@@ -41,7 +42,8 @@ html,body{margin:0;background:#f3f0e8;overflow-x:hidden}
 <img id="pink2" class="drag" src="img/pink2.png" alt="" style="left:443.0px;top:806.0px;width:42.0px">
 <img id="warn" class="drag" src="img/warn.png" alt="" style="left:11.0px;top:808.0px;width:401.0px">
 <img id="bheart" class="drag" src="img/bheart.png" alt="" style="left:360.0px;top:973.25px;width:110.0px">
-<img id="rock" class="drag" src="img/rock.png" alt="" style="left:77.0px;top:1013.0px;width:350.0px">
+<img id="rock" class="drag" src="img/rock.png" alt="" style="left:69.91px;top:1022.84px;width:246.24px">
+<img id="plant" class="drag" src="img/plant.png" alt="" style="left:258.2px;top:1122.4px;width:167.5px">
 <img id="bubble" class="drag" src="img/bubble.png" alt="" style="left:857.75px;top:976.0px;width:99.54px">
 <img id="folder" class="drag" src="img/folder.png" alt="" style="left:830.0px;top:1065.0px;width:247.0px">
 <img id="cursors" class="drag" src="img/cursors.png" alt="" style="left:14.0px;top:284.0px;width:196.0px">
@@ -96,7 +98,7 @@ on('pad',(x,y)=>{retrig($('pad'),'pop');beep(440+Math.random()*440);fx(x,y,'✚'
 on('bubble',(x,y)=>{retrig($('bubble'),'pop');beep(1200,.05);fx(x,y-30)});
 on('spark',(x,y)=>{retrig($('spark'),'pop');beep(1500,.05);fx(x,y,'✦','#f7dd57')});
 on('cursors',(x,y)=>{ring(x,y);beep(800,.03)});
-on('rock',(x,y)=>{retrig($('rock'),'shake');beep(110,.15)});
+on('rock',(x,y)=>{retrig($('rock'),'shake');beep(110,.15)});on('plant',(x,y)=>{retrig($('plant'),'pop');beep(1320,.05);fx(x,y,'✿','#e98fc0')});
 // folder
 on('folder',()=>{beep(520);const f=$('files');f.style.display='block';f.style.zIndex=++z});
 $('fx').onclick=()=>$('files').style.display='none';

@@ -92,7 +92,19 @@ def m_fold(c):
     return fillmask(yel|lg,9,(c.max(-1)<70)|sh,3,1)
 P('folder',(818,1062,1080,1266),m_fold,thr=30)
 def m_rock(c):
-    hs=H(c); grey=(hs[...,1]<45)&(c.max(-1)>70)&(c.max(-1)<230)&(dist(c,BEIGE)>20)&(dist(c,BLUE)>60)
+    hs=H(c); notblue=~((c[...,2]>c[...,0]+35)|(dist(c,BLUE)<70))
+    grey=(hs[...,1]<45)&(c.max(-1)>60)&(c.max(-1)<230)&(dist(c,BEIGE)>20)&notblue
     grn=(c[...,1]>c[...,0]+25)&(hs[...,1]>90)&(c[...,1]>110)
-    return fillmask(grey|grn|pink(c),4,c.max(-1)<80,3,2)
-P('rock',(74,1010,430,1300),m_rock,thr=26)
+    dk=(c.max(-1)<75)&notblue&((hs[...,1]<60)|(c[...,1]>c[...,0]+10))
+    m=fillmask(grey,3,dk&(hs[...,1]<60),1,1)&notblue
+    m[:12]=False
+    return m
+P('rock',(74,1010,430,1300),m_rock,(6.6,7.1),thr=20)
+
+def m_plant(c):
+    hs=H(c); grn=(c[...,1]>c[...,0]+20)&(hs[...,1]>70)&(c[...,1]>80)
+    dk=(c.max(-1)<90)&(c[...,1]>=c[...,0])&(c[...,2]<c[...,1]+10)
+    m=fillmask(grn|pink(c),6,dk,1,4)
+    bad=((c[...,2]>c[...,1]-5)|((c[...,0]>c[...,1]-25)&(c.max(-1)>70)))&~pink(c)
+    return m&~bad
+P('plant',(250,1105,428,1300),m_plant,(6.5,7.0),thr=20)

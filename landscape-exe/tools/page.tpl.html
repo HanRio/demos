@@ -8,6 +8,7 @@ html,body{margin:0;background:#f3f0e8;overflow-x:hidden}
 #wrap{width:calc(1080px*var(--k));height:calc(1350px*var(--k));margin:0 auto}
 #st{position:relative;width:1080px;height:1350px;transform:scale(var(--k));transform-origin:0 0;font-family:Silkscreen,monospace;user-select:none;-webkit-user-select:none}
 #st img{position:absolute;image-rendering:pixelated;-webkit-user-drag:none;touch-action:none}
+#land{border-radius:0 0 22px 22px}
 #frame{position:absolute;left:45px;top:228px;width:991px;height:1070px;background:#184ba3;border-radius:36px}
 #bar{position:absolute;left:325px;top:88px;width:424px;height:33px;border:3px solid #184ba3;border-radius:6px;background:#fff}
 #bar i{position:absolute;top:4px;width:17px;height:25px;background:#184ba3}
@@ -80,7 +81,7 @@ on('pad',(x,y)=>{retrig($('pad'),'pop');beep(440+Math.random()*440);fx(x,y,'✚'
 on('bubble',(x,y)=>{retrig($('bubble'),'pop');beep(1200,.05);fx(x,y-30)});
 on('spark',(x,y)=>{retrig($('spark'),'pop');beep(1500,.05);fx(x,y,'✦','#f7dd57')});
 on('cursors',(x,y)=>{ring(x,y);beep(800,.03)});
-on('rock',(x,y)=>{retrig($('rock'),'shake');beep(110,.15)});
+on('rock',(x,y)=>{retrig($('rock'),'shake');beep(110,.15)});on('plant',(x,y)=>{retrig($('plant'),'pop');beep(1320,.05);fx(x,y,'✿','#e98fc0')});
 // folder
 on('folder',()=>{beep(520);const f=$('files');f.style.display='block';f.style.zIndex=++z});
 $('fx').onclick=()=>$('files').style.display='none';
