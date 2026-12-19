@@ -3,10 +3,13 @@ import sys, numpy as np, cv2
 from PIL import Image, ImageFilter
 from rembg import remove, new_session
 SRC, OUT = sys.argv[1], sys.argv[2]
+WHICH = sys.argv[3] if len(sys.argv) > 3 else 'both'
+BAR = WHICH != 'small'  # the towel bar only exists in the first photo
 im = Image.open(SRC).convert('RGB')
 cut = remove(im, session=new_session('isnet-general-use'))
 soft = np.array(cut.split()[-1])
-soft[270:320, 600:] = 0  # towel bar behind the head
+if BAR: soft[270:320, 600:] = 0  # towel bar behind the head
+else: soft[:172, 176:] = 0  # tree trunk beside the bob haircut
 a = np.where(soft > 40, 255, 0).astype(np.uint8)
 a = cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((3,3), np.uint8))
 n, lab, st, _ = cv2.connectedComponentsWithStats(a)  # keep the biggest piece only
@@ -23,5 +26,5 @@ def sticker(name, box, color, pad):
     border = cv2.GaussianBlur(border, (3,3), 0)
     out = Image.new('RGBA', (W, H), color + (0,)); out.putalpha(Image.fromarray(border))
     out.alpha_composite(m, (pad, pad)); out.save(f'{OUT}/{name}.png'); print(name, out.size)
-sticker('fishtv', (267, 290), (255, 236, 120), 8)   # big one, yellow edge
-sticker('fish', (183, 228), (176, 214, 245), 8)      # small one, light blue edge
+if WHICH in ('both', 'big'): sticker('fishtv', (267, 290), (255, 236, 120), 8)   # big one, yellow edge
+if WHICH in ('both', 'small'): sticker('fish', (183, 228), (176, 214, 245), 8)  # small one, light blue edge
