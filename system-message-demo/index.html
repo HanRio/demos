@@ -35,22 +35,22 @@ body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;fon
 @keyframes glitch{0%{translate:0;filter:none}25%{translate:-2px 1px;filter:drop-shadow(2px 0 #ff2a6d) drop-shadow(-2px 0 #2ad4ff)}50%{translate:2px -1px}75%{translate:-1px 0;filter:drop-shadow(-2px 0 #ff2a6d)}}
 
 /* processing */
-#dots{left:150px;top:150px;width:24px;height:17px;font:700 15px/17px 'Courier Prime',monospace;color:#fff;letter-spacing:-1px}
+#dots{left:150px;top:150px;width:24px;height:17px;font:700 16px/17px 'Courier Prime',monospace;color:#f4f4ff;letter-spacing:0}
 #typed{left:58px;top:177px;width:182px;height:58px;padding:3px 4px;font:700 12.4px/12.8px 'Courier Prime',monospace;color:#222;cursor:pointer;white-space:pre-wrap}
 #typed.on::after{content:'_';animation:blink .6s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 
 /* bubbles */
-#omg{left:93px;top:262px;width:68px;height:32px;background:#2e45ad;color:#fff;border-radius:16px;font:22px/32px Arial,sans-serif;text-align:center;border:1.5px solid #8ea0e8;box-shadow:inset 0 2px 3px rgba(255,255,255,.3)}
-#omg::after{content:'';position:absolute;right:-5px;bottom:-1px;border:7px solid transparent;border-left-color:#2e45ad;border-bottom-color:#2e45ad;rotate:10deg}
+#omg{left:93px;top:262px;width:68px;height:32px;background:#3a52b8;color:#fff;border-radius:16px;font:22px/32px Arial,sans-serif;text-align:center;border:1.5px solid #8ea0e8;box-shadow:inset 0 2px 3px rgba(255,255,255,.3)}
+#omg::after{content:'';position:absolute;right:-5px;bottom:-1px;border:7px solid transparent;border-left-color:#3a52b8;border-bottom-color:#3a52b8;rotate:10deg}
 #hello{left:520px;top:11px;width:104px;height:74px}
 #hello svg{position:absolute;inset:0}
-#hello b{position:absolute;left:0;right:0;top:12px;text-align:center;font:700 19px/24px Silkscreen,monospace;color:#111;letter-spacing:-.5px}
+#hello b{position:absolute;left:0;right:6px;top:10px;text-align:center;font:700 18px/24px Silkscreen,monospace;color:#111;letter-spacing:0;transform:scaleY(1.35)}
 #march{left:107px;top:542px;width:93px;height:31px}
 #march svg{position:absolute;inset:0}
 #march b{position:absolute;inset:0;text-align:center;font:400 30px/27px VT323,monospace;color:#111}
-#seg{left:134px;top:538px;width:166px;height:18px;background:#f1f2ea;border:2px solid #222;display:flex;gap:2px;padding:2px 2px 2px 70px}
-#seg i{flex:1;background:#d7d9cd}#seg i.f{background:#3d46a8}
+#seg{left:134px;top:538px;width:166px;height:18px;background:#f1f2ea;border:2px solid #222;display:flex;gap:2px;padding:2px 2px 2px 64px}
+#seg i{flex:1;background:transparent}#seg i.f{background:#3d46a8}
 
 /* TV */
 #scr{left:352px;top:50px;width:253px;height:207px;border-radius:18px/24px;overflow:hidden;background:#cfd0c9;box-shadow:inset 0 0 18px rgba(0,0,0,.35)}
@@ -84,13 +84,10 @@ body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;fon
 .heart.on svg{opacity:1;scale:1}
 
 /* media hearts */
-.lamp{width:60px;height:56px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,140,.85),rgba(255,60,60,0) 70%);mix-blend-mode:screen;animation:lamp 1.6s steps(1) infinite}
+.lamp{width:60px;height:56px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,140,.85),rgba(255,60,60,0) 70%);mix-blend-mode:screen;opacity:0}
+#media.on .lamp{animation:lamp 1.6s steps(1) infinite}
 .lamp.b{animation-delay:-.8s;background:radial-gradient(circle,rgba(255,210,110,.9),rgba(255,140,40,0) 70%)}
-#media.paused .lamp{animation-play-state:paused}
-.lamp.dim{animation:none}
 @keyframes lamp{0%{opacity:1}50%{opacity:0}}
-#mediaDim{left:7px;top:25px;width:176px;height:105px;background:rgba(0,0,0,.42);opacity:0;transition:opacity .2s}
-#media.paused #mediaDim{opacity:1}
 
 #wait{animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
@@ -98,7 +95,7 @@ body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;fon
 @keyframes tw{50%{scale:1.6;rotate:45deg;opacity:.6}}
 
 /* calculator */
-#calcDisp{left:6px;top:18px;width:70px;height:17px;background:#cfdbe8;text-align:right;font:12px/17px Tahoma,sans-serif;padding-right:5px;color:#222;overflow:hidden}
+#calcDisp{left:6px;top:18px;width:70px;height:17px;background:transparent;text-align:right;font:12px/17px Tahoma,sans-serif;padding-right:5px;color:#222;overflow:hidden}
 
 /* memo */
 #memo{position:absolute;left:56px;top:931px;width:232px;height:180px;border:0;background:transparent;resize:none;outline:none;
@@ -190,8 +187,8 @@ body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;fon
 
   <!-- TV -->
   <div class="el" id="scr" aria-live="polite"><div id="osd"></div></div>
-  <div class="el ov" id="needle"></div>
-  <div class="el ov" id="swmark"></div>
+  <div class="el ov gone" id="needle"></div>
+  <div class="el ov gone" id="swmark"></div>
   <button class="el hot heart" style="left:381px;top:352px" aria-label="Heart 1"><svg viewBox="0 0 32 32"><path d="M16 29 3 15C-1 10 3 3 9 4c3 0 5 2 7 5 2-3 4-5 7-5 6-1 10 6 6 11z" fill="#ff5fa8" stroke="#fff" stroke-width="2"/></svg></button>
   <button class="el hot heart" style="left:461px;top:352px" aria-label="Heart 2"><svg viewBox="0 0 32 32"><path d="M16 29 3 15C-1 10 3 3 9 4c3 0 5 2 7 5 2-3 4-5 7-5 6-1 10 6 6 11z" fill="#ff5fa8" stroke="#fff" stroke-width="2"/></svg></button>
   <button class="el hot heart" style="left:537px;top:352px" aria-label="Heart 3"><svg viewBox="0 0 32 32"><path d="M16 29 3 15C-1 10 3 3 9 4c3 0 5 2 7 5 2-3 4-5 7-5 6-1 10 6 6 11z" fill="#ff5fa8" stroke="#fff" stroke-width="2"/></svg></button>
@@ -200,7 +197,6 @@ body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;fon
   <!-- left column -->
   <div class="el drag" id="media" style="left:16px;top:558px" data-name="hearts light"><img src="img/media.png" alt="Heart traffic light video">
     <div class="ov lamp" style="left:56px;top:27px"></div><div class="ov lamp b" style="left:48px;top:83px"></div>
-    <div class="ov" id="mediaDim"></div>
     <button class="hot" id="mediaBtn" style="left:7px;top:25px;width:176px;height:105px" aria-label="Pause or play the heart lights"></button>
   </div>
   <div class="el ov" id="seg"></div>
@@ -212,12 +208,12 @@ body{display:flex;justify-content:center;padding:16px 0 40px;overflow-x:clip;fon
   <img class="el ov" id="wait" src="img/wait.png" style="left:214px;top:720px" alt="">
   <img class="el ov" id="star" src="img/star.png" style="left:128px;top:880px" alt="">
   <div class="el drag" id="calc" style="left:146px;top:769px" data-name="calculator"><img src="img/calc.png" alt="Calculator">
-    <div class="ov" id="calcDisp">0</div>
+    <div class="ov" id="calcDisp"></div>
     <button class="hot" data-x style="left:68px;top:2px;width:11px;height:9px" aria-label="Close calculator"></button>
   </div>
   <div class="el drag fold" style="left:75px;top:796px" data-f="0" data-name="folder"><img src="img/f4.png" alt="Folder"></div>
   <div class="el drag fold" style="left:75px;top:843px" data-f="1"><img src="img/f5.png" alt="Folder"></div>
-  <textarea id="memo" aria-label="Notes" placeholder="today..." spellcheck="false"></textarea>
+  <textarea id="memo" aria-label="Notes" spellcheck="false"></textarea>
 
   <!-- wallpaper windows -->
   <div class="el drag fold" style="left:358px;top:766px" data-f="2"><img src="img/f1.png" alt="Folder"></div>
@@ -399,7 +395,7 @@ function retype() {
   }, 55);
 }
 $('typed').onclick = retype;
-let dotN = 3; setInterval(() => { dotN = (dotN + 1) % 4; $('dots').textContent = '.'.repeat(dotN); }, 450);
+let dotN = 3; setInterval(() => { dotN = dotN % 3 + 1; $('dots').textContent = '.'.repeat(dotN); }, 450);
 
 // ---------- bubbles ----------
 const OMGS = ['OMG', 'WOW', 'LOL', 'OMG'];
@@ -457,10 +453,11 @@ function showChannel(name) {
     paint('<b>AV IN</b>', 'ch-av'); tone(1000, .5, 'sine', 0, .06);
   }
 }
-function setNeedle(i) { $('needle').style.top = (70 + i * 46) + 'px'; }
+function setNeedle(i) { $('needle').classList.remove('gone'); $('needle').style.top = (70 + i * 46) + 'px'; }
 function setMode(m) {
   if (m === mode) return;
   const was = mode; mode = m;
+  $('swmark').classList.remove('gone');
   $('swmark').style.left = { radio: '343px', off: '364px', tv: '386px' }[m];
   if (loopOwner === 'radio') stopLoop();
   if (m === 'off') {
@@ -501,16 +498,18 @@ mode = 'tv';
 // ---------- march + segment bar ----------
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 let mon = 2;
-function drawSeg() { $('seg').innerHTML = MONTHS.map((_, i) => `<i class="${i <= mon ? 'f' : ''}"></i>`).join(''); }
+// 13 cells like the photo; 10 lit, refills like a loader when the month changes
+function drawSeg(n = 10) { $('seg').innerHTML = Array.from({ length: 13 }, (_, i) => `<i class="${i < n ? 'f' : ''}"></i>`).join(''); }
+function loadSeg() { let n = 0; clearInterval(loadSeg.t); loadSeg.t = setInterval(() => { drawSeg(++n); if (n >= 10) clearInterval(loadSeg.t); }, 70); }
 drawSeg();
 $('march').onclick = () => {
   mon = (mon + 1) % 12; const b = $('march').querySelector('b');
   b.textContent = MONTHS[mon]; b.style.fontSize = MONTHS[mon].length > 6 ? '22px' : '30px';
-  drawSeg(); replay($('march'), 'boing'); tone(500 + mon * 40, .07);
+  loadSeg(); replay($('march'), 'boing'); tone(500 + mon * 40, .07);
 };
 
 // ---------- heart lights ----------
-$('mediaBtn').onclick = () => { $('media').classList.toggle('paused'); beep(); };
+$('mediaBtn').onclick = () => { $('media').classList.toggle('on'); beep(); };
 
 // ---------- how's your day ----------
 $('howday').querySelector('[data-ok]').onclick = () => {
@@ -546,7 +545,7 @@ function key(k) {
   else if (k === '1/x') { cur = fmt(1 / v); fresh = true; }
   else if (k === 'MC') mem = 0; else if (k === 'MR') { cur = fmt(mem); fresh = true; }
   else if (k === 'MS') mem = v; else if (k === 'M+') mem += v; else if (k === 'M-') mem -= v;
-  $('calcDisp').textContent = (mem ? 'M ' : '') + cur;
+  $('calcDisp').textContent = (mem ? 'M ' : '') + cur; $('calcDisp').style.background = '#aec0d3';
   tone(1500, .025, 'square', 0, .06);
 }
 $('calc').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) key(b.dataset.k); });
