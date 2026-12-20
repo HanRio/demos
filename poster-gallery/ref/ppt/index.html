@@ -464,13 +464,13 @@ const track=$('#track'), slides=$$('.slide');
 let cur=0;
 
 // ---- navigation ----
-const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));{const d=track;d.scrollBy({left:slides[i].getBoundingClientRect().left-d.getBoundingClientRect().left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}};
 const setCur=i=>{cur=i;$('#num').textContent=`${i+1} / ${slides.length}`;$('#pg').style.width=((i+1)/slides.length*100)+'%';$('#prev').disabled=i===0;$('#next').disabled=i===slides.length-1;if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1))};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setCur(slides.indexOf(e.target))}),{root:track,threshold:.6});
 slides.forEach(s=>io.observe(s));
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
-const fromHash=()=>{const m=location.hash.match(/^#s(\d+)$/);if(m)slides[+m[1]-1]?.scrollIntoView({inline:'start',block:'nearest'})};
+const fromHash=()=>{const m=location.hash.match(/^#s(\d+)$/);if(m){const t=slides[+m[1]-1];if(t)track.scrollLeft+=t.getBoundingClientRect().left-track.getBoundingClientRect().left}};
 addEventListener('hashchange',fromHash);requestAnimationFrame(fromHash);
 setCur(0);
 
