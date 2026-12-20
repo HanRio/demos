@@ -34,7 +34,7 @@ $('lec').addEventListener('click',next);show();
 
 // 블럭이 화면 아래에서 15% 들어오면 한 번만 나타난다
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('main figure').forEach(f=>{f.classList.add('rv');io.observe(f)});
+document.querySelectorAll('.archive figure,.perk,.steps li,.board,.stamp,.faq details,.sec-t,.apply>*:not(.stk)').forEach(f=>{f.classList.add('rv');io.observe(f)});
 
 // 팝업: 창을 dialog로 옮기고(상태 유지), 자리에는 같은 높이 빈칸. 원래 자리→가운데로 커지는 FLIP
 const pop=document.getElementById('pop');let cur=null,ph=null;
@@ -43,7 +43,22 @@ function open(win){const r=win.getBoundingClientRect();ph=document.createElement
 async function close(){if(!cur)return;const win=cur;cur=null;const to=ph.getBoundingClientRect(),from=win.getBoundingClientRect();
   const a=win.animate([{transform:'none',transformOrigin:'0 0'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width})`,transformOrigin:'0 0'}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:320,easing:'ease-in'});
   await a.finished;ph.replaceWith(win);pop.close()}
-document.querySelectorAll('main .win').forEach(w=>{w.addEventListener('click',e=>{if(w.closest('#pop'))return;e.stopPropagation();e.preventDefault();open(w)},true);
+document.querySelectorAll('.archive .win').forEach(w=>{w.addEventListener('click',e=>{if(w.closest('#pop'))return;if(w.closest('figure.dim')){e.stopPropagation();e.preventDefault();return}e.stopPropagation();e.preventDefault();open(w)},true);
   w.querySelector('.r').addEventListener('click',e=>{if(w.closest('#pop')){e.stopPropagation();close()}})});
 pop.addEventListener('click',e=>{if(e.target===pop)close()});
 pop.addEventListener('cancel',e=>{e.preventDefault();close()});
+
+// D-day: 마감 시각은 #dday의 data-deadline 하나만 고치면 된다
+(()=>{const el=document.getElementById('dday'),foot=document.getElementById('ddayFoot');if(!el)return;
+  const end=new Date(el.dataset.deadline),days=Math.ceil((end-Date.now())/864e5);
+  const label=days>0?`D-${days}`:days===0?'D-DAY':'마감';
+  el.querySelector('b').textContent=label;
+  if(foot)foot.textContent=days>=0?`모집 마감 ${end.getMonth()+1}월 ${end.getDate()}일 · ${label}`:'이번 모집은 마감됐어요. 다음 기수에서 만나요!';})();
+// 아카이브 분야 칩: 안 맞는 작품은 흐리게(배치는 그대로)
+(()=>{const chips=[...document.querySelectorAll('.chip')];
+  chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;
+    chips.forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c)});
+    document.querySelectorAll('.archive figure').forEach(fig=>fig.classList.toggle('dim',f!=='all'&&fig.dataset.tag!==f));}));
+  chips.forEach(x=>x.setAttribute('aria-pressed',x.classList.contains('on')));})();
+// ponytail: 지원서 주소가 아직 없음. 받으면 data-apply 링크의 href만 바꾸면 된다
+document.querySelectorAll('[data-apply]').forEach(a=>{if(a.getAttribute('href')==='#')a.addEventListener('click',e=>{e.preventDefault();a.querySelector('i').textContent='🛠';a.firstChild.textContent='지원서 준비 중이에요 ';})});

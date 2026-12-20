@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>POSTERS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Bodoni+Moda:opsz,wght@6..96,500&family=Pinyon+Script&family=Archivo+Black&display=swap" rel="stylesheet">
+<title>AI CLUB — 신입 부원 모집 · 프로젝트 아카이브</title>
+<meta name="description" content="대학 생활에 바로 쓰는 AI를 같이 만드는 자기개발 동아리. 신입 부원 모집과 부원 프로젝트 아카이브.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Bodoni+Moda:opsz,wght@6..96,500&family=Pinyon+Script&family=Archivo+Black&family=Black+Han+Sans&family=Gaegu:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <filter id="fur" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
@@ -12,30 +13,86 @@
 <symbol id="heart" viewBox="0 0 100 92"><path filter="url(#fur)" d="M50 86C20 65 6 48 6 30 6 15 17 6 30 6c9 0 16 5 20 13 4-8 11-13 20-13 13 0 24 9 24 24 0 18-14 35-44 56Z" fill="url(#pk)"/></symbol>
 <symbol id="daisy" viewBox="0 0 100 100"><g fill="#fff" stroke="#c9ccd6" stroke-width="1.5"><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(0 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(30 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(60 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(90 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(120 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(150 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(180 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(210 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(240 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(270 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(300 50 50)"/><ellipse cx="50" cy="22" rx="10" ry="21" transform="rotate(330 50 50)"/></g><circle cx="50" cy="50" r="16" fill="#f4c542" stroke="#d29e1f" stroke-width="1.5"/><circle cx="44.5" cy="47" r="1.8"/><circle cx="55.5" cy="47" r="1.8"/><path d="M43 53q7 7 14 0" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </defs></svg>
-<header class="hero">
+<nav class="nav" aria-label="바로가기">
+<a class="logo" href="#top">AI CLUB<span>✦</span></a>
+<a href="#why">혜택</a><a href="#archive">아카이브</a><a href="#curriculum">커리큘럼</a><a href="#faq">FAQ</a>
+<a class="nav-cta" href="#apply">지원하기</a>
+</nav>
+<header class="hero" id="top">
 <p class="kick">AI 자기개발 동아리<br>신입 부원 모집</p>
 <h1 class="ttl"><span class="sf">AI CLUB</span><span class="sc">make it yours</span></h1>
+<p class="lead">강의 요약부터 발표 자료, 내 웹페이지까지<br><b>대학 생활에 바로 쓰는 AI</b>를 같이 만들어요</p>
+<div class="hero-cta">
+<a class="btn" href="#apply">지금 지원하기 <i aria-hidden="true">→</i></a>
+<p class="dday" id="dday" data-deadline="2027-03-08T23:59:00+09:00"><b>D-?</b><span>모집 마감까지</span></p>
+</div>
 <svg class="stk sun" viewBox="0 0 100 100" aria-hidden="true"><use href="#sun"/></svg>
 <svg class="stk s1" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
 <svg class="stk s2" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
 <span class="haha" aria-hidden="true">HAHA</span>
 </header>
+<div class="tape" aria-hidden="true"><div class="tape-in"><span>NOW RECRUITING ✦ 코딩 몰라도 OK ✦ AI 자기개발 동아리 ✦ 한 학기에 포트폴리오 하나 ✦ </span><span>NOW RECRUITING ✦ 코딩 몰라도 OK ✦ AI 자기개발 동아리 ✦ 한 학기에 포트폴리오 하나 ✦ </span></div></div>
 <main>
+<section class="why" id="why" aria-labelledby="whyT">
+<h2 class="sec-t" id="whyT"><span class="en">Why join?</span>들어오면 이런 게 남아요</h2>
+<ul class="perks">
+<li class="perk p1"><em>01</em><h3>과제 시간이 줄어요</h3><p>강의 요약, 발표 자료, 카드뉴스를 AI로 빠르게 만드는 법을 직접 해 보며 익혀요.</p></li>
+<li class="perk p2"><em>02</em><h3>포트폴리오 1개 완성</h3><p>한 학기 동안 내 웹페이지나 작품 하나를 끝까지 만들어서 아카이브에 올려요.</p></li>
+<li class="perk p3"><em>03</em><h3>코딩 몰라도 OK</h3><p>말로 설명해서 만드는 방법부터 시작해요. 필요한 건 노트북과 호기심이면 돼요.</p></li>
+<li class="perk p4"><em>04</em><h3>같이 만드는 사람들</h3><p>매주 모여 만든 걸 보여주고, 서로 막힌 곳을 풀어 줘요.</p></li>
+</ul>
+<ol class="steps" aria-label="지원 순서">
+<li><b>STEP 1</b>지원서 쓰기<small>3분이면 끝</small></li>
+<li><b>STEP 2</b>짧은 대화<small>편하게 이야기해요</small></li>
+<li><b>STEP 3</b>첫 모임<small>바로 하나 만들어 봐요</small></li>
+</ol>
+</section>
+<section class="arch-wrap" aria-labelledby="archT">
+<h2 class="sec-t" id="archT"><span class="en">Project archive</span>부원들이 만든 것</h2>
+<p class="sec-sub">창을 누르면 크게 열려서 직접 써 볼 수 있어요</p>
+<div class="chips" role="group" aria-label="분야 고르기">
+<button type="button" class="chip on" data-f="all">전체</button><button type="button" class="chip" data-f="study">공부</button><button type="button" class="chip" data-f="talk">발표</button><button type="button" class="chip" data-f="content">콘텐츠</button><button type="button" class="chip" data-f="web">웹</button>
+</div>
+<div class="archive" id="archive">
 <svg class="stk heart" viewBox="0 0 100 92" aria-hidden="true"><use href="#heart"/></svg>
 <svg class="stk daisy" viewBox="0 0 100 100" aria-hidden="true"><use href="#daisy"/></svg>
 <svg class="stk s3" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
 <svg class="stk s4" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
 <div class="col">
-<figure class="s"><div class="win"><p class="t">LECTURE.EXE</p><img class="r" src="img/red.png" alt=""><section class="lec" id="lec" aria-label="강의 녹음을 요약 노트와 퀴즈로 바꾸는 과정, 누를 때마다 다음 단계"><h3><span id="lecT"></span><small id="lecN"></small></h3><div class="body" id="lecB" aria-live="polite"></div><button class="next" id="lecNext" type="button">NEXT ▶</button></section><img class="mk back4 mk4" src="img/mk4.png" alt="창 옆에 기댄 안경 쓴 원숭이 인형"></div><figcaption><b>강의 요약 노트</b><span>녹음한 강의를 요약 노트와 퀴즈로 바꾸기</span></figcaption></figure>
+<figure class="s" data-tag="study"><div class="win"><p class="t">LECTURE.EXE</p><img class="r" src="img/red.png" alt=""><section class="lec" id="lec" aria-label="강의 녹음을 요약 노트와 퀴즈로 바꾸는 과정, 누를 때마다 다음 단계"><h3><span id="lecT"></span><small id="lecN"></small></h3><div class="body" id="lecB" aria-live="polite"></div><button class="next" id="lecNext" type="button">NEXT ▶</button></section><img class="mk back4 mk4" src="img/mk4.png" alt="창 옆에 기댄 안경 쓴 원숭이 인형"></div><figcaption><b>강의 요약 노트</b><span>녹음한 강의를 요약 노트와 퀴즈로 바꾸기</span></figcaption></figure>
 <hr class="rule">
-<figure class="m"><div class="win"><p class="t">WEBSITE.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk front mk3" src="img/mk3.png" alt="창을 가리키는 원숭이"></div><figcaption><b>웹사이트</b><span>말로 설명해서 내 페이지 만들기</span></figcaption></figure>
+<figure class="m" data-tag="web"><div class="win"><p class="t">WEBSITE.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk front mk3" src="img/mk3.png" alt="창을 가리키는 원숭이"></div><figcaption><b>웹사이트</b><span>말로 설명해서 내 페이지 만들기</span></figcaption></figure>
 </div>
 <div class="col">
-<figure class="l"><div class="win"><p class="t">SLIDES.EXE</p><img class="r" src="img/red.png" alt=""><div class="p screen"><iframe src="ref/ppt/index.html" title="PPT 레퍼런스: 마케팅원론 인터랙티브 슬라이드" loading="lazy"></iframe></div><img class="mk back mk2" src="img/mk2.png" alt="창 위로 고개를 내민 원숭이"></div><figcaption><b>PPT</b><span>발표 자료를 AI로 빠르게 만드는 법</span></figcaption></figure>
+<figure class="l" data-tag="talk"><div class="win"><p class="t">SLIDES.EXE</p><img class="r" src="img/red.png" alt=""><div class="p screen"><iframe src="ref/ppt/index.html" title="PPT 레퍼런스: 마케팅원론 인터랙티브 슬라이드" loading="lazy"></iframe></div><img class="mk back mk2" src="img/mk2.png" alt="창 위로 고개를 내민 원숭이"></div><figcaption><b>PPT</b><span>발표 자료를 AI로 빠르게 만드는 법</span></figcaption></figure>
 <hr class="rule">
-<figure class="m"><div class="win"><p class="t">CARDNEWS.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back mk1" src="img/mk1.png" alt="창 모서리 뒤에서 내다보는 원숭이"></div><figcaption><b>카드뉴스</b><span>한 주제를 여러 장 카드로 풀어내기</span></figcaption></figure>
+<figure class="m" data-tag="content"><div class="win"><p class="t">CARDNEWS.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back mk1" src="img/mk1.png" alt="창 모서리 뒤에서 내다보는 원숭이"></div><figcaption><b>카드뉴스</b><span>한 주제를 여러 장 카드로 풀어내기</span></figcaption></figure>
 </div>
+</section>
+<section class="curri" id="curriculum" aria-labelledby="curT">
+<h2 class="sec-t" id="curT"><span class="en">Curriculum</span>한 학기 이렇게 가요</h2>
+<div class="board">
+<ol class="weeks"><li><b>WEEK 01</b><span>? ? ?</span></li><li><b>WEEK 02</b><span>? ? ?</span></li><li><b>WEEK 03</b><span>? ? ?</span></li><li><b>WEEK 04</b><span>? ? ?</span></li><li><b>WEEK 05</b><span>? ? ?</span></li><li><b>WEEK 06</b><span>? ? ?</span></li><li><b>WEEK 07</b><span>? ? ?</span></li><li><b>WEEK 08</b><span>? ? ?</span></li></ol>
+<p class="stamp">곧 공개!</p>
+</div>
+</section>
+<section class="faq" id="faq" aria-labelledby="faqT">
+<h2 class="sec-t" id="faqT"><span class="en">FAQ</span>자주 묻는 것</h2>
+<details><summary>코딩을 하나도 몰라도 되나요?</summary><p>네. 말로 설명해서 만드는 방법부터 시작해요. 아카이브에 있는 작품들도 그렇게 만들었어요.</p></details>
+<details><summary>뭘 준비해야 하나요?</summary><p>노트북 하나면 돼요. 쓰는 도구는 첫 모임에서 같이 설치해요.</p></details>
+<details><summary>모임은 언제, 얼마나 자주 해요?</summary><p>일정이 정해지면 여기에 바로 올릴게요.</p></details>
+<details><summary>지원 결과는 어떻게 알려 주나요?</summary><p>지원서에 남긴 연락처로 알려 드려요.</p></details>
+</section>
+<section class="apply" id="apply" aria-labelledby="apT">
+<svg class="stk heart h2" viewBox="0 0 100 92" aria-hidden="true"><use href="#heart"/></svg>
+<svg class="stk daisy d2" viewBox="0 0 100 100" aria-hidden="true"><use href="#daisy"/></svg>
+<p class="ap-kick">YOU'RE MY</p>
+<h2 class="ap-t" id="apT"><span class="sc">Favourite</span><span class="ko">다음 부원</span></h2>
+<a class="btn big" href="#" data-apply>지원서 쓰러 가기 <i aria-hidden="true">→</i></a>
+<p class="ap-note" id="ddayFoot"></p>
+</section>
 </main>
+<footer class="foot"><p>AI CLUB ✦ AI 자기개발 동아리</p><p class="credit">하늘 사진: Unsplash</p></footer>
 <dialog id="pop" aria-label="크게 보기"></dialog>
 <script src="app.js"></script>
 </body></html>
