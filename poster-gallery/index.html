@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POSTERS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0e8;--ink:#184ba3;--gap:clamp(20px,5vw,72px)}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:clamp(40px,8vw,120px) var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.col{display:flex;flex-direction:column;gap:clamp(48px,8vw,110px)}
+.col:nth-child(2){padding-top:clamp(80px,16vw,220px)}
+figure{margin:0}
+.s{width:68%}.m{width:84%}.l{width:100%}
+/* LANDSCAPE.EXE 창: 포스터 좌표(991×1070)를 비율로 옮김 */
+.win{position:relative;aspect-ratio:991/1070;background:var(--ink);border-radius:3.6%/3.4%}
+.win img{position:absolute;image-rendering:pixelated}
+.win .t{left:3.23%;top:3.96%;width:35.32%}
+.win .r{left:90.72%;top:1.96%;width:7.37%}
+.win .p{left:2.27%;top:10.23%;width:95.86%;border-radius:0 0 2.2% 2.2%/0 0 2.4% 2.4%}
+figcaption{margin-top:18px;line-height:1.6}
+figcaption b{display:block;font:400 clamp(14px,1.6vw,18px)/1.4 Silkscreen,monospace}
+figcaption span{font:15px/1.6 system-ui,sans-serif;opacity:.75}
+@media (max-width:640px){main{grid-template-columns:1fr}.col:nth-child(2){padding-top:0}.s,.m{width:100%}}
+</style></head><body>
+<main>
+<div class="col">
+<figure class="s"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
+<figure class="m"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
+</div>
+<div class="col">
+<figure class="l"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터<br>Aseprite로 한 칸씩 되살린 그림</span></figcaption></figure>
+<figure class="m"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
+</div>
+</main>
+</body></html>
