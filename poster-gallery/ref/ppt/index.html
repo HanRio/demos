@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마케팅원론 1~2주차 인터랙티브 슬라이드</title>
+<meta name="claude:search" content="마케팅원론 1~2주차 강의 노트를 옆으로 넘겨 보는 인터랙티브 발표 슬라이드. 마케팅의 정의, 핵심 개념, 관리 철학, 고객가치 계산기, 사명과 SMART 목표를 다루고, 개념 분류 퀴즈와 목표 점검기, 복습 카드를 직접 눌러 볼 수 있다. 밝은 파랑과 형광 연두, 검정의 굵은 그래픽 스타일.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#2667ff;--lime:#d9ff8f;--blk:#0b0b0b;--paper:light-dark(#fff,#141414);--ink:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#ececec,#262626);--mute:light-dark(#5a5a5a,#a8a8a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blk);color:var(--ink);font:16px/1.55 'Noto Sans KR',system-ui,sans-serif;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,.disp{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+
+/* frame */
+.deck{display:flex;flex-direction:column;height:100dvh}
+.track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:0 0 40px;position:relative;background:var(--paper)}
+.in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.b-blue{background:var(--blue);color:#fff}.b-black{background:var(--blk);color:#fff}.b-paper{background:var(--paper)}
+nav.bar{display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,28px);background:var(--blk);color:#fff}
+.bar .prog{flex:1;height:6px;background:#2b2b2b;border-radius:3px;overflow:hidden}
+.bar .prog i{display:block;height:100%;background:var(--lime);width:0;transition:width .3s}
+.bar .num{font-variant-numeric:tabular-nums;min-width:56px;text-align:center;font-weight:700}
+.nb{width:44px;height:44px;border-radius:50%;border:0;background:var(--lime);color:#000;font-size:20px;font-weight:900}
+.nb:disabled{opacity:.3;cursor:default}
+
+/* banner title */
+.ban{display:inline-block;background:#fff;color:#000;padding:22px 90px 18px clamp(16px,4vw,48px);margin:40px 0 28px;clip-path:polygon(0 0,calc(100% - 44px) 0,100% 50%,calc(100% - 44px) 100%,0 100%);font-size:clamp(30px,4.6vw,52px)}
+.ban.blue{background:var(--blue);color:#fff}
+.lead{font-size:clamp(17px,2vw,21px);font-weight:700;margin-bottom:24px;max-width:62ch}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.card{border-radius:18px;padding:22px;background:#fff;color:#000}
+.card.lime{background:var(--lime)}.card.blk{background:var(--blk);color:#fff}.card.soft{background:var(--soft);color:var(--ink)}
+.card h3{font-size:22px;margin-bottom:8px}
+.tag{display:inline-block;background:var(--blk);color:var(--lime);font-weight:700;font-size:13px;padding:3px 10px;margin-bottom:10px}
+.hint{font-size:14px;opacity:.8;margin-top:10px}
+.pill{border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.pill.l{background:var(--lime);color:#000}.pill.w{background:#fff;color:#000}.pill.k{background:var(--blk);color:#fff}
+.pill[aria-pressed=true]{background:var(--blk);color:var(--lime)}
+.b-black .pill[aria-pressed=true]{background:var(--lime);color:#000}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,26%);min-height:100%;padding:0}
+.cover .l{padding:28px clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.cover .r{background:var(--lime);display:flex;justify-content:center;overflow:hidden}
+.wave{width:min(240px,90%);height:100%}
+.lbl{display:inline-block;background:#fff;color:#000;font-weight:900;letter-spacing:.04em;padding:4px 14px;font-size:20px}
+.meta{display:flex;gap:28px;flex-wrap:wrap;color:#000;font-size:16px}.meta b{margin-right:8px}
+.hl{display:inline-block;background:var(--lime);color:#000;padding:8px 22px 4px;font-size:clamp(44px,8.5vw,104px);margin-top:10px}
+
+/* toc */
+.tochead{display:grid;grid-template-columns:minmax(0,min(330px,40%)) 1fr;height:130px}
+.tochead div:first-child{background:var(--blue);color:#fff;display:flex;align-items:center;padding-left:clamp(16px,4vw,48px)}
+.tochead div:last-child{background:var(--blk)}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 40px;margin-top:36px}
+.toc button{display:flex;gap:20px;align-items:center;text-align:left;background:none;border:0;padding:12px;border-radius:14px}
+.toc button:hover{background:var(--soft)}
+.burst{flex:none;width:84px;height:84px;display:grid;place-items:center;background:var(--lime);color:#000;font-weight:900;font-size:26px;clip-path:polygon(50% 0,58% 12%,72% 5%,74% 19%,89% 17%,85% 31%,99% 36%,89% 47%,99% 58%,86% 64%,90% 79%,75% 78%,71% 93%,58% 86%,50% 100%,42% 86%,29% 93%,25% 78%,10% 79%,14% 64%,1% 58%,11% 47%,1% 36%,15% 31%,11% 17%,26% 19%,28% 5%,42% 12%)}
+.toc h3{font-size:26px}.toc p{color:var(--mute);font-size:15px}
+
+/* table */
+table{width:100%;border-collapse:collapse;background:#fff;color:#000;font-size:16px}
+th{background:var(--blk);color:#fff;padding:12px;text-align:left}
+td{padding:12px;border-top:1px solid #000;vertical-align:top}
+.dim{color:#9a9a9a}
+
+/* concept flow */
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-radius:999px;overflow:hidden;margin:18px 0}
+.flow button{border:0;background:var(--lime);color:var(--blue);font-weight:900;padding:14px 4px;min-height:58px;font-size:17px}
+.flow button:nth-child(even){background:#fff}
+.flow button[aria-pressed=true]{background:var(--blue);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.nums span{font-size:clamp(28px,4vw,52px);color:var(--lime);font-weight:400;font-family:'Black Han Sans',sans-serif}
+.detail{border:2px solid var(--lime);border-radius:18px;padding:20px 24px;min-height:120px}
+.detail h3{color:var(--lime);font-size:28px;margin-bottom:6px}
+@media(max-width:700px){.flow{grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px}.nums{display:none}}
+
+/* quiz */
+.q{display:grid;gap:12px}
+.qi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#161616;border-radius:14px;padding:12px 16px}
+.qi .t{flex:1 1 200px;font-weight:700}
+.qi .r{min-width:9em;font-weight:700}
+.ok{color:var(--lime)}.no{color:#ff9d8a}
+
+/* myopia */
+.flip{display:grid;place-items:center;min-height:150px;width:100%;border:0;border-radius:0;font-family:'Black Han Sans',sans-serif;font-size:clamp(34px,6vw,64px);background:#fff;color:#000}
+.flip.on{background:var(--lime)}
+
+/* staircase */
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;min-height:380px}
+.st{border:0;text-align:left;padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:0;color:#000;background:var(--soft)}
+.st .n{font-size:34px;font-family:'Black Han Sans',sans-serif}
+.st b{font-size:18px}
+.st .d{font-size:14px}
+.st .ex{font-size:13px;font-weight:700;margin-top:auto}
+.st.c3{background:#000;color:#fff}.st.c4{background:var(--blue);color:#fff}.st.c5{background:var(--lime)}
+.st.c1,.st.c2{color:var(--ink)}
+@media(max-width:800px){.stairs{grid-template-columns:1fr;min-height:0}.st{height:auto!important}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.opt h3{font-size:24px}
+label.s{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:12px;font-size:15px;font-weight:700}
+label.s output{font-variant-numeric:tabular-nums}
+input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--blue);height:32px}
+.vbar{height:46px;border-radius:10px;background:var(--soft);position:relative;overflow:hidden;margin-top:14px}
+.vbar i{position:absolute;top:0;bottom:0;left:50%;background:var(--blue)}
+.vbar span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:#000;font-variant-numeric:tabular-nums}
+.verdict{font-size:clamp(20px,2.4vw,26px);font-weight:900}
+.formula{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.formula span{padding:10px 18px;font-family:'Black Han Sans',sans-serif;font-size:clamp(22px,3vw,34px)}
+.formula .op{padding:0;color:#fff}
+
+/* check list */
+.chk{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--soft);cursor:pointer;font-weight:700}
+.chk input{width:26px;height:26px;accent-color:var(--blue);flex:none}
+.done{font-family:'Black Han Sans',sans-serif;font-size:30px;margin-top:10px}
+
+/* tiers */
+.tier{display:grid;grid-template-columns:130px 1fr;background:#fff;color:#000;border:0;text-align:left;padding:0;width:100%}
+.tier .k{background:#000;color:#fff;display:grid;place-items:center;font-weight:900;padding:12px;text-align:center}
+.tier.fn .k{background:var(--lime);color:#000}
+.tier .v{padding:14px 18px}
+.tier .v b{font-size:19px;display:block}
+.tier .more{font-size:15px;margin-top:6px}
+
+/* flip cards */
+.fc{border:0;border-radius:18px;padding:20px;text-align:left;background:#0b0b0b;color:#fff;min-height:150px;display:flex;flex-direction:column;gap:10px}
+.fc .co{font-weight:900;font-size:19px}
+.fc .s{font-size:20px;font-weight:700}
+.fc.on{background:var(--lime)}
+.fc .h{font-size:13px;color:#bbb;margin-top:auto}
+.fc.on{color:#000}.fc.on .h{color:#444}
+
+/* ladder */
+.lad{display:grid;gap:10px}
+.lv{display:grid;grid-template-columns:140px 1fr;background:var(--soft);transition:opacity .35s,transform .35s}
+.lv .k{display:grid;place-items:center;font-weight:900;padding:12px;text-align:center}
+.lv .v{padding:14px 18px;font-weight:700}
+.lv.hid{opacity:0;transform:translateY(8px);pointer-events:none}
+
+/* smart */
+.lt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lt div{border-radius:14px;background:#fff;color:#000;padding:14px;text-align:center}
+.lt .L{font-family:'Black Han Sans',sans-serif;font-size:40px;color:var(--blue);line-height:1}
+.lt .on{background:var(--lime)}
+.lt .on .L{color:#000}
+.lt small{display:block;font-size:13px}
+textarea{width:100%;font:16px/1.5 'Noto Sans KR',sans-serif;border-radius:12px;border:0;padding:14px;min-height:90px;background:#fff;color:#000}
+@media(max-width:600px){.lt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* flashcards */
+.qa{border:0;text-align:left;border-radius:16px;padding:18px 20px;background:var(--soft);color:var(--ink);display:flex;flex-direction:column;gap:8px;width:100%}
+.qa .qq{font-weight:900;font-size:18px}
+.qa .an{display:none;color:var(--mute)}
+.qa[aria-expanded=true]{background:var(--lime);color:#000}
+.qa[aria-expanded=true] .an{display:block;color:#222}
+.qa .qn{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:900;width:max-content}
+
+/* closing */
+.end{display:grid;grid-template-columns:clamp(40px,9vw,120px) 1fr clamp(40px,9vw,120px);min-height:100%}
+.tri{background:var(--lime);display:grid;grid-template-rows:repeat(4,1fr)}
+.tri i{background:linear-gradient(to top right,#000 50%,transparent 50%)}
+.tri i:nth-child(even){background:linear-gradient(to top right,var(--blue) 50%,transparent 50%)}
+.tri.rt i{background:linear-gradient(to top left,#000 50%,transparent 50%)}
+.tri.rt i:nth-child(even){background:linear-gradient(to top left,var(--blue) 50%,transparent 50%)}
+.end .c{padding:40px clamp(14px,3vw,40px);display:flex;flex-direction:column;align-items:center;gap:20px}
+.end .chk{background:#fff;color:#000;width:min(640px,100%)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+<main class="track" id="track" aria-live="polite">
+
+<!-- 1 cover -->
+<section class="slide b-blue" aria-label="표지">
+ <div class="cover">
+  <div class="l">
+   <div class="row" style="justify-content:space-between;gap:16px">
+    <span class="lbl">LECTURE NOTE</span>
+    <div class="meta"><span><b>발표자</b>이한강</span><span><b>날짜</b>2026. 12. 20.</span></div>
+   </div>
+   <div>
+    <p style="color:#000;font-weight:900;font-size:clamp(16px,2vw,22px)">명지대학교 「마케팅원론」 · 1~2주차 강의 노트</p>
+    <h1><span class="hl">마케팅원론</span><br><span class="hl">고객가치와 전략</span></h1>
+    <p style="margin-top:22px;font-size:16px">→ 키보드 방향키나 아래 버튼으로 넘겨요. 파란 버튼과 카드는 눌러 볼 수 있어요.</p>
+   </div>
+  </div>
+  <div class="r"><svg class="wave" viewBox="0 0 200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <path d="M100 0 A100 100 0 0 0 0 100 L100 100Z" fill="#2667ff"/><path d="M100 0 A100 100 0 0 1 200 100 L100 100Z" fill="#000"/>
+   <path d="M100 200 A100 100 0 0 1 0 100 L100 100Z" fill="#000"/><path d="M100 200 A100 100 0 0 0 200 100 L100 100Z" fill="#2667ff"/>
+   <path d="M100 200 A100 100 0 0 0 0 300 L100 300Z" fill="#2667ff"/><path d="M100 200 A100 100 0 0 1 200 300 L100 300Z" fill="#000"/>
+   <path d="M100 400 A100 100 0 0 1 0 300 L100 300Z" fill="#000"/><path d="M100 400 A100 100 0 0 0 200 300 L100 300Z" fill="#2667ff"/>
+   <path d="M100 400 A100 100 0 0 0 0 500 L100 500Z" fill="#2667ff"/><path d="M100 400 A100 100 0 0 1 200 500 L100 500Z" fill="#000"/>
+   <path d="M100 600 A100 100 0 0 1 0 500 L100 500Z" fill="#000"/><path d="M100 600 A100 100 0 0 0 200 500 L100 500Z" fill="#2667ff"/>
+  </svg></div>
+ </div>
+</section>
+
+<!-- 2 toc -->
+<section class="slide b-paper" aria-label="목차">
+ <div class="tochead"><div><h2 style="font-size:clamp(40px,6vw,64px)">목차</h2></div><div></div></div>
+ <div class="in"><div class="toc" id="toc"></div><p class="hint" style="color:var(--mute)">항목을 누르면 그 장으로 바로 가요.</p></div>
+</section>
+
+<!-- 3 overview -->
+<section class="slide b-blue" aria-label="수업 개요">
+ <h2 class="ban">수업 개요</h2>
+ <div class="in grid g2">
+  <div class="card lime">
+   <h3>이 수업에서는</h3>
+   <p>1주차에는 <b>'마케팅이 무엇인가'</b>를, 2주차에는 <b>'마케팅이 회사 전체 전략 안에서 어디에 놓이는가'</b>를 다룹니다.</p>
+   <table style="margin-top:18px;background:transparent"><tr><td><b>기준</b></td><td>명지대 「마케팅원론」 강의계획서</td></tr><tr><td><b>교재</b></td><td>안광호·하영원 『마케팅원론』 7판</td></tr></table>
+  </div>
+  <div class="grid">
+   <div class="card"><span class="tag" style="background:var(--blue);color:#fff">1주</span><h3>마케팅 개념, 고객가치, 교환</h3><p><b style="color:var(--blue)">목표</b> 마케팅을 한 문장으로 정의하고 판매와 구분한다</p></div>
+   <div class="card"><span class="tag" style="color:#fff">2주</span><h3>경영전략과 마케팅전략, 사명, 목표</h3><p><b style="color:var(--blue)">목표</b> 한 회사의 사명·사업영역·목표를 직접 써 본다</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 definition -->
+<section class="slide b-blue" aria-label="마케팅의 정의" data-toc="마케팅의 정의|판매와 마케팅은 무엇이 다른가">
+ <h2 class="ban">마케팅의 정의</h2>
+ <div class="in">
+  <p class="lead">마케팅은 '파는 기술'이 아니라, 고객에게 가치를 만들어 주고 그 대가로 회사도 가치를 얻는 과정이다.</p>
+  <div class="grid g2">
+   <div class="card"><span class="tag" style="background:var(--blue);color:#fff">Kotler</span><p style="font-size:18px">고객을 위한 가치를 창출하고 강한 고객관계를 구축해, 그 대가로 고객에게서 가치를 얻는 과정</p></div>
+   <div class="card lime"><span class="tag">미국마케팅협회 AMA</span><p style="font-size:18px">고객·파트너·사회에 가치 있는 제공물을 만들고, 알리고, 전달하고, 교환하는 활동과 과정</p></div>
+  </div>
+  <div class="card blk" style="margin-top:18px">
+   <p class="disp" style="color:var(--lime);font-size:clamp(22px,3vw,32px)">“마케팅의 목표는 판매를 불필요하게 만드는 것이다.”</p>
+   <p style="margin-top:8px">피터 드러커 — <span id="drk" hidden>고객을 충분히 이해하면 제품이 스스로 팔린다는 뜻입니다.</span><button class="pill l" data-show="drk" style="padding:4px 14px;min-height:36px">무슨 뜻일까?</button></p>
+  </div>
+ </div>
+</section>
+
+<!-- 5 selling vs marketing -->
+<section class="slide b-blue" aria-label="판매와 마케팅의 차이">
+ <h2 class="ban">판매와 마케팅의 차이</h2>
+ <div class="in grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+  <div>
+   <div class="row" style="margin-bottom:12px" role="group" aria-label="관점 고르기">
+    <button class="pill w" data-view="sell" aria-pressed="false">판매 관점만</button>
+    <button class="pill w" data-view="both" aria-pressed="true">둘 다 보기</button>
+    <button class="pill w" data-view="mkt" aria-pressed="false">마케팅 관점만</button>
+   </div>
+   <table id="svm"><thead><tr><th>구분</th><th class="cs">판매 (Selling)</th><th class="cm">마케팅 (Marketing)</th></tr></thead><tbody>
+    <tr><td><b>출발점</b></td><td class="cs dim">공장, 이미 만든 제품</td><td class="cm"><b>시장, 고객의 욕구</b></td></tr>
+    <tr><td><b>질문</b></td><td class="cs dim">이걸 어떻게 팔까?</td><td class="cm"><b>고객이 무엇을 원하나?</b></td></tr>
+    <tr><td><b>수단</b></td><td class="cs dim">광고, 영업 압박</td><td class="cm"><b>제품·가격·유통·촉진(4P) 전체</b></td></tr>
+    <tr><td><b>목표</b></td><td class="cs dim">판매량을 통한 이익</td><td class="cm"><b>고객만족과 장기 관계를 통한 이익</b></td></tr>
+   </tbody></table>
+  </div>
+  <div class="card lime">
+   <h3>예시: 동네 카페</h3>
+   <div class="card" style="margin-top:12px"><p style="font-weight:700;color:#555">판매 관점</p><p style="font-size:19px;font-weight:900">“이미 볶은 원두를 어떻게 다 팔까?”</p></div>
+   <div class="card" style="margin-top:12px"><p style="font-weight:700;color:var(--blue)">마케팅 관점</p><p style="font-size:19px;font-weight:900">“이 동네 직장인은 아침에 무엇을 원할까?”</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 core concepts -->
+<section class="slide b-black" aria-label="마케팅 핵심 개념" data-toc="마케팅 핵심 개념|필요에서 시장까지, 분류 퀴즈">
+ <h2 class="ban">마케팅 핵심 개념</h2>
+ <div class="in">
+  <p class="lead">앞 개념이 다음 개념의 바탕이 되는 하나의 흐름이에요. 단계를 눌러 보세요.</p>
+  <div class="nums" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+  <div class="flow" id="flow" role="group" aria-label="핵심 개념 단계"></div>
+  <div class="detail" id="cdet"></div>
+ </div>
+</section>
+
+<!-- 7 concept quiz -->
+<section class="slide b-black" aria-label="필요 욕구 수요 퀴즈">
+ <h2 class="ban">퀴즈: 필요, 욕구, 수요</h2>
+ <div class="in">
+  <p class="lead">각 문장이 필요·욕구·수요 중 무엇인지 골라 보세요.</p>
+  <div class="q" id="quiz"></div>
+  <p class="verdict" id="qscore" style="margin-top:18px;color:var(--lime)"></p>
+ </div>
+</section>
+
+<!-- 8 myopia -->
+<section class="slide b-blue" aria-label="마케팅 근시안">
+ <h2 class="ban">마케팅 근시안</h2>
+ <div class="in">
+  <p class="lead">회사가 자기 '제품'에만 집중하고 고객의 '필요'를 놓치는 실수</p>
+  <div class="grid g2">
+   <div><button class="flip" id="drill" aria-pressed="false">드릴</button><p style="text-align:center;font-weight:700;margin-top:8px" id="drillcap">고객이 사는 것처럼 보이는 것 · 눌러 보세요</p></div>
+   <div class="grid">
+    <div class="card"><p><b style="color:var(--blue)">제품만 보면</b>&nbsp; 더 좋은 드릴을 만든다</p></div>
+    <div class="card blk"><p><b style="color:var(--lime)">필요를 보면</b>&nbsp; 구멍을 더 쉽게 내는 대체 기술의 위협까지 보인다</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 philosophies -->
+<section class="slide b-paper" aria-label="관리 철학의 변화" data-toc="관리 철학의 변화|생산 개념에서 사회적 마케팅까지">
+ <h2 class="ban blue">마케팅 관리 철학의 변화</h2>
+ <div class="in">
+  <p class="lead">관심이 만들기 → 팔기 → 고객 → 사회 순서로 바깥쪽으로 넓어져 왔어요.</p>
+  <div class="stairs" id="stairs"></div>
+  <div class="card lime" style="margin-top:20px">
+   <span class="tag">시험 포인트</span>
+   <p style="font-weight:700">판매 개념은 어느 방향일까요?</p>
+   <div class="row" style="margin-top:10px"><button class="pill k" data-ans="in">안에서 밖으로</button><button class="pill k" data-ans="out">밖에서 안으로</button></div>
+   <p id="dirres" style="margin-top:10px;font-weight:700"></p>
+  </div>
+ </div>
+</section>
+
+<!-- 10 customer value calculator -->
+<section class="slide b-blue" aria-label="고객가치 계산기" data-toc="고객가치와 교환|가치 계산기, 교환 조건, CLV">
+ <h2 class="ban">고객가치 계산기</h2>
+ <div class="in">
+  <div class="formula"><span style="background:#000;color:var(--lime)">고객가치</span><span class="op">=</span><span style="background:var(--lime);color:#000">총 고객혜택</span><span class="op">−</span><span style="background:#fff;color:#000">총 고객비용</span></div>
+  <p class="lead" style="margin-bottom:14px">우유 한 팩, 마트와 편의점 중 어디가 나을까요? 내 시간 1분의 가치를 바꿔 보세요.</p>
+  <div class="card" style="margin-bottom:18px">
+   <label class="s" for="tv">내 시간 1분의 가치 <output id="tvo"></output><input type="range" id="tv" min="0" max="200" step="10" value="100"></label>
+   <div class="row" style="margin-top:8px"><button class="pill l" data-tv="100">바쁜 직장인 (100원)</button><button class="pill l" data-tv="10">여유로운 주말 (10원)</button></div>
+  </div>
+  <div class="calc" id="calc"></div>
+  <p class="verdict" id="verdict" style="margin-top:18px"></p>
+  <p class="hint">혜택에는 기능·서비스·브랜드·경험이, 비용에는 가격·시간·노력·심리적 부담이 들어가요. 여기서는 가격과 시간만 원으로 바꿔 계산했어요.</p>
+ </div>
+</section>
+
+<!-- 11 exchange -->
+<section class="slide b-paper" aria-label="교환과 관계">
+ <h2 class="ban blue">교환에서 관계로</h2>
+ <div class="in grid g2">
+  <div>
+   <h3 style="font-size:24px;margin-bottom:12px">교환이 성립하는 5가지 조건</h3>
+   <p style="color:var(--mute);margin-bottom:12px">중고 거래 하나를 떠올리고, 맞는 조건에 체크해 보세요.</p>
+   <div class="grid" id="exch" style="gap:8px"></div>
+   <p class="done" id="exres" style="color:var(--blue)"></p>
+  </div>
+  <div class="card blk">
+   <div class="row" style="gap:14px"><div><p style="color:#9a9a9a;font-weight:700">거래 마케팅</p><p class="disp" style="font-size:28px">한 번 판다</p></div><p class="disp" style="font-size:32px;color:var(--lime)">→</p><div><p style="color:var(--lime);font-weight:700">관계 마케팅</p><p class="disp" style="font-size:28px">계속 사게 만든다</p></div></div>
+   <p style="margin-top:16px">새 고객을 얻는 비용이 기존 고객을 지키는 비용보다 훨씬 크기 때문이에요.</p>
+   <p class="disp" style="display:inline-block;background:var(--lime);color:#000;font-size:48px;padding:8px 22px;margin-top:22px">CLV</p>
+   <p style="font-weight:900;font-size:20px;margin-top:10px">고객생애가치</p>
+   <p>고객 한 명이 평생 가져다줄 이익. 관계 마케팅은 이 값을 관리해요.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 12 strategy -->
+<section class="slide b-blue" aria-label="경영전략과 마케팅전략" data-toc="전략 속의 마케팅|전략 수준 3단계와 계획 수립 4단계">
+ <h2 class="ban">경영전략과 마케팅전략</h2>
+ <div class="in grid g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))">
+  <div class="grid" id="tiers" style="gap:10px"></div>
+  <div class="card lime">
+   <h3>전략적 계획 수립 4단계</h3>
+   <ol style="padding-left:22px;margin:10px 0;display:grid;gap:8px">
+    <li><b>기업 사명 정의</b> <span style="background:var(--blue);color:#fff;font-size:12px;padding:1px 8px;border-radius:99px">2주차</span><br><span style="color:#444">우리는 왜 존재하는가</span></li>
+    <li><b>기업 목표 설정</b> <span style="background:var(--blue);color:#fff;font-size:12px;padding:1px 8px;border-radius:99px">2주차</span><br><span style="color:#444">사명을 측정 가능한 목표로 바꾼다</span></li>
+    <li><b>사업 포트폴리오 설계</b><br><span style="color:#444">어떤 사업에 돈을 더 쓰고 줄일지 정한다</span></li>
+    <li><b>기능별 전략 수립</b><br><span style="color:#444">마케팅 등 각 부서의 실행 계획</span></li>
+   </ol>
+   <p style="font-weight:700">마케팅은 4단계의 실행자이면서, 고객 정보를 위로 올려 1~3단계 결정에도 영향을 줘요.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 13 mission -->
+<section class="slide b-paper" aria-label="기업 사명과 사업영역" data-toc="사명과 목표|사업영역 정의와 SMART 목표 점검기">
+ <h2 class="ban blue">기업 사명과 사업영역</h2>
+ <div class="in">
+  <p class="lead">좋은 사명은 '무엇을 만드는가'가 아니라 '고객의 어떤 필요를 채우는가'로 사업을 정의한다.</p>
+  <div class="grid g5">
+   <div class="card soft"><b>1 시장 지향적</b><p>제품이 아니라 고객 필요로 쓴다</p></div>
+   <div class="card soft"><b>2 현실적</b><p>회사가 실제로 해낼 수 있는 범위</p></div>
+   <div class="card soft"><b>3 구체적</b><p>직원이 의사결정할 때 기준이 된다</p></div>
+   <div class="card soft"><b>4 차별적</b><p>경쟁사와 구분되는 강점에 기반</p></div>
+   <div class="card soft"><b>5 동기부여적</b><p>매출 목표가 아니라 존재 이유</p></div>
+  </div>
+  <h3 style="font-size:22px;margin:26px 0 12px">제품 지향 → 시장 지향, 카드를 눌러 뒤집어 보세요</h3>
+  <div class="grid g3" id="fcs"></div>
+  <p class="hint" style="color:var(--mute)">철도회사가 스스로를 '기차 회사'로 정의하면 항공·자동차를 경쟁자로 보지 못해요. 사명 단계에서 생기는 마케팅 근시안이에요.</p>
+ </div>
+</section>
+
+<!-- 14 domain + goals -->
+<section class="slide b-blue" aria-label="기업목표 설정">
+ <h2 class="ban">사업영역과 목표 계층</h2>
+ <div class="in">
+  <div class="grid g3" style="margin-bottom:22px">
+   <div class="card"><span class="tag" style="background:var(--blue);color:#fff">누구를</span><p><b>고객 집단</b> · 20~30대 1인 가구</p></div>
+   <div class="card"><span class="tag" style="background:var(--blue);color:#fff">무엇을</span><p><b>고객 필요</b> · 간편하고 건강한 한 끼</p></div>
+   <div class="card"><span class="tag" style="background:var(--blue);color:#fff">어떻게</span><p><b>기술·방식</b> · 새벽배송 밀키트</p></div>
+  </div>
+  <p class="lead">사명이 '방향'이라면 목표는 '언제까지 얼마나'예요. 위에서 아래로 쪼개 내려가요.</p>
+  <div class="lad" id="lad"></div>
+  <div class="row" style="margin-top:14px"><button class="pill l" id="ladnext">다음 단계 보기</button><button class="pill w" id="ladall">모두 보기</button><span class="hint" style="margin:0">예시: 가상의 밀키트 회사</span></div>
+ </div>
+</section>
+
+<!-- 15 smart -->
+<section class="slide b-black" aria-label="SMART 목표 점검기">
+ <h2 class="ban">SMART 목표 점검기</h2>
+ <div class="in">
+  <p class="lead">목표를 한 줄 써 보세요. 숫자와 기한은 자동으로 확인하고, 나머지는 직접 체크해요.</p>
+  <textarea id="goal" aria-label="목표 문장">내년에 더 잘하자</textarea>
+  <div class="row" style="margin:10px 0 18px"><span class="hint" style="margin:0">예시 넣기:</span><button class="pill w" data-goal="내년에 더 잘하자">나쁜 예</button><button class="pill l" data-goal="2027년 12월까지 온라인 매출을 20% 늘린다">좋은 예</button></div>
+  <div class="lt" id="lt"></div>
+  <div class="row" style="margin-top:14px" id="manual"></div>
+  <p class="verdict" id="sres" style="margin-top:16px;color:var(--lime)"></p>
+ </div>
+</section>
+
+<!-- 16 review -->
+<section class="slide b-paper" aria-label="정리와 복습 문제">
+ <h2 class="ban blue">정리와 복습 문제</h2>
+ <div class="in">
+  <div class="card blk" style="margin-bottom:18px"><p style="font-size:18px"><b style="color:var(--lime)">한 줄 요약</b>&nbsp; 마케팅은 고객가치에서 출발하고, 기업의 사명·목표 아래에서 실행된다.</p></div>
+  <p style="color:var(--mute);margin-bottom:10px">먼저 답을 떠올린 뒤 카드를 눌러 확인하세요.</p>
+  <div class="grid g2" id="qas"></div>
+ </div>
+</section>
+
+<!-- 17 homework -->
+<section class="slide b-blue" aria-label="과제">
+ <div class="end">
+  <div class="tri"><i></i><i></i><i></i><i></i></div>
+  <div class="c">
+   <h2 class="hl" style="font-size:clamp(48px,7vw,84px)">과제</h2>
+   <label class="chk"><input type="checkbox" id="hw1"> 자주 쓰는 브랜드 하나를 골라 사명을 찾아보고, 제품 지향인지 시장 지향인지 판단하기</label>
+   <label class="chk"><input type="checkbox" id="hw2"> 그 브랜드의 내년 마케팅 목표를 SMART 형식으로 하나 써 보기</label>
+   <p>다 했으면 체크해 두세요. 이 브라우저에만 저장돼요.</p>
+  </div>
+  <div class="tri rt"><i></i><i></i><i></i><i></i></div>
+ </div>
+</section>
+
+</main>
+<nav class="bar" aria-label="슬라이드 이동">
+ <button class="nb" id="prev" aria-label="이전 슬라이드">←</button>
+ <div class="prog" aria-hidden="true"><i id="pg"></i></div>
+ <span class="num" id="num">1 / 17</span>
+ <button class="nb" id="next" aria-label="다음 슬라이드">→</button>
+</nav>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const track=$('#track'), slides=$$('.slide');
+let cur=0;
+
+// ---- navigation ----
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+const setCur=i=>{cur=i;$('#num').textContent=`${i+1} / ${slides.length}`;$('#pg').style.width=((i+1)/slides.length*100)+'%';$('#prev').disabled=i===0;$('#next').disabled=i===slides.length-1;if(location.hash!=='#s'+(i+1))history.replaceState(null,'','#s'+(i+1))};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setCur(slides.indexOf(e.target))}),{root:track,threshold:.6});
+slides.forEach(s=>io.observe(s));
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+const fromHash=()=>{const m=location.hash.match(/^#s(\d+)$/);if(m)slides[+m[1]-1]?.scrollIntoView({inline:'start',block:'nearest'})};
+addEventListener('hashchange',fromHash);requestAnimationFrame(fromHash);
+setCur(0);
+
+// ---- toc ----
+const tocItems=slides.map((s,i)=>[i,s.dataset.toc]).filter(x=>x[1]);
+$('#toc').innerHTML=tocItems.map(([i,t],k)=>{const[a,b]=t.split('|');return`<button data-go="${i}"><span class="burst">${String(k+1).padStart(2,'0')}</span><span><h3>${a}</h3><p>${b}</p></span></button>`}).join('');
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+
+// ---- small reveal ----
+$$('[data-show]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.show).hidden=false;b.remove()});
+
+// ---- selling vs marketing ----
+$$('[data-view]').forEach(b=>b.onclick=()=>{$$('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.view;$$('#svm .cs').forEach(c=>c.style.display=v==='mkt'?'none':'');$$('#svm .cm').forEach(c=>c.style.display=v==='sell'?'none':'')});
+
+// ---- concept flow ----
+const C=[['필요','Needs','무언가 결핍된 상태. 만들어낼 수 없고 원래 존재한다','배고픔, 소속감'],['욕구','Wants','필요를 채우는 구체적 수단에 대한 바람. 문화·개인에 따라 다르다','배고플 때 한국인은 국밥, 미국인은 햄버거'],['수요','Demands','구매력이 뒷받침된 욕구','외제차를 원하고 살 돈도 있음'],['제공물','Offering','필요·욕구를 채우려고 내놓는 제품·서비스·경험·정보의 조합','스마트폰 + 앱스토어 + A/S'],['가치·만족','Value','고객이 느끼는 혜택과 비용의 차이, 그리고 기대 대비 실제 성과','기대보다 빠른 배송 → 만족'],['교환·관계','Exchange','원하는 것을 얻고 대가를 주는 행위. 반복되면 관계가 된다','단골 고객, 멤버십'],['시장','Market','실제 또는 잠재 구매자의 집합','국내 20대 러닝화 구매자']];
+$('#flow').innerHTML=C.map((c,i)=>`<button data-c="${i}" aria-pressed="false">${c[0]}</button>`).join('');
+const showC=i=>{$$('#flow button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const c=C[i];$('#cdet').innerHTML=`<h3>${i+1}. ${c[0]} <span style="font-size:18px;color:#bbb">${c[1]}</span></h3><p style="font-size:18px">${c[2]}</p><p style="margin-top:8px;color:var(--lime);font-weight:700">예) ${c[3]}</p>`};
+$('#flow').onclick=e=>{const b=e.target.closest('[data-c]');if(b)showC(+b.dataset.c)};
+showC(0);
+
+// ---- quiz ----
+const Q=[['목이 마르다','필요'],['목마를 때 탄산수가 마시고 싶다','욕구'],['탄산수가 마시고 싶고, 지갑에 2천 원이 있다','수요'],['친구들과 어울리고 싶다','필요'],['명품 가방을 갖고 싶지만 살 돈은 없다','욕구'],['새 노트북이 필요해 300만 원을 모아 두었다','수요']];
+const ans={};
+const drawQ=()=>{$('#quiz').innerHTML=Q.map(([t,a],i)=>{const g=ans[i];return`<div class="qi"><span class="t">${t}</span><span class="row">${['필요','욕구','수요'].map(o=>`<button class="pill w" data-q="${i}" data-o="${o}" aria-pressed="${g===o}">${o}</button>`).join('')}</span><span class="r ${g?(g===a?'ok':'no'):''}">${g?(g===a?'정답!':'다시 생각해 봐요'):''}</span></div>`}).join('');const n=Object.keys(ans).length,ok=Q.filter((q,i)=>ans[i]===q[1]).length;$('#qscore').textContent=n?`${Q.length}문제 중 ${ok}개 정답`+(ok===Q.length?' · 완벽해요!':''):''};
+$('#quiz').onclick=e=>{const b=e.target.closest('[data-q]');if(b){ans[b.dataset.q]=b.dataset.o;drawQ()}};
+drawQ();
+
+// ---- myopia ----
+$('#drill').onclick=function(){const on=this.classList.toggle('on');this.textContent=on?'벽에 뚫린 구멍':'드릴';this.setAttribute('aria-pressed',on);$('#drillcap').textContent=on?'고객이 실제로 원하는 것':'고객이 사는 것처럼 보이는 것 · 눌러 보세요'};
+
+// ---- stairs ----
+const P=[['생산 개념','싸고 많이 만들면 팔린다. 공급이 부족한 시대의 사고방식','초기 포드 모델 T'],['제품 개념','품질이 최고면 팔린다. 원치 않는 기능까지 넣는 함정',''],['판매 개념','공격적으로 광고·영업해야 팔린다. 재구매가 약하다','보험 방문판매'],['마케팅 개념','고객의 필요를 경쟁사보다 잘 채워야 팔린다. 출발점은 고객',''],['사회적 마케팅 개념','고객 만족 + 회사 이익 + 사회 전체의 장기 복지','친환경 포장, ESG 경영']];
+$('#stairs').innerHTML=P.map((p,i)=>`<div class="st c${i+1}" style="height:${220+i*40}px"><span class="n">${i+1}</span><b>${p[0]}</b><span class="d">${p[1]}</span>${p[2]?`<span class="ex">예) ${p[2]}</span>`:''}</div>`).join('');
+$$('[data-ans]').forEach(b=>b.onclick=()=>{$('#dirres').innerHTML=b.dataset.ans==='in'?'정답! 판매 개념은 <b>안에서 밖으로</b>(공장 → 고객), 마케팅 개념은 <b>밖에서 안으로</b>(고객 → 회사)예요.':'아쉬워요. 밖에서 안으로(고객 → 회사)는 <b>마케팅 개념</b>이에요. 판매 개념은 안에서 밖으로예요.'});
+
+// ---- value calculator ----
+const O=[{id:'m',name:'동네 마트',ben:3000,price:2500,min:15},{id:'c',name:'편의점',ben:3000,price:2800,min:5}];
+const won=n=>(n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ko-KR')+'원';
+$('#calc').innerHTML=O.map(o=>`<div class="card opt"><h3>${o.name}</h3>
+<label class="s" for="${o.id}b">느끼는 혜택 <output id="${o.id}bo"></output><input type="range" id="${o.id}b" min="1000" max="5000" step="100" value="${o.ben}"></label>
+<label class="s" for="${o.id}p">가격 <output id="${o.id}po"></output><input type="range" id="${o.id}p" min="1000" max="5000" step="100" value="${o.price}"></label>
+<label class="s" for="${o.id}t">오가는 시간(분) <output id="${o.id}to"></output><input type="range" id="${o.id}t" min="0" max="30" step="1" value="${o.min}"></label>
+<div class="vbar"><i id="${o.id}bar"></i><span id="${o.id}v"></span></div></div>`).join('');
+const calc=()=>{const tv=+$('#tv').value;$('#tvo').textContent=won(tv);const vs=O.map(o=>{const b=+$('#'+o.id+'b').value,p=+$('#'+o.id+'p').value,t=+$('#'+o.id+'t').value;$('#'+o.id+'bo').textContent=won(b);$('#'+o.id+'po').textContent=won(p);$('#'+o.id+'to').textContent=t+'분';const v=b-p-t*tv;const w=Math.min(50,Math.abs(v)/40);const bar=$('#'+o.id+'bar');bar.style.width=w+'%';bar.style.left=v>=0?'50%':(50-w)+'%';bar.style.background=v>=0?'var(--blue)':'#ff9d8a';$('#'+o.id+'v').textContent='고객가치 '+won(v);return v});
+const d=vs[0]-vs[1];$('#verdict').textContent=Math.abs(d)<1?'두 곳의 고객가치가 같아요.':`${d>0?O[0].name:O[1].name}의 고객가치가 ${won(Math.abs(d))} 더 커요.`};
+$$('.slide input[type=range]').forEach(r=>r.addEventListener('input',calc));
+$$('[data-tv]').forEach(b=>b.onclick=()=>{$('#tv').value=b.dataset.tv;calc()});
+calc();
+
+// ---- exchange checklist ----
+const X=['최소 두 당사자가 있다','각자 상대에게 가치 있는 것을 가졌다','각자 의사소통하고 물건을 전달할 수 있다','각자 제안을 받아들이거나 거절할 자유가 있다','각자 상대와 거래하는 것이 바람직하다고 믿는다'];
+$('#exch').innerHTML=X.map((x,i)=>`<label class="chk"><input type="checkbox" id="ex${i}"> ${i+1}. ${x}</label>`).join('');
+const exc=()=>{const n=X.filter((x,i)=>$('#ex'+i).checked).length;$('#exres').textContent=n===5?'교환 성립!':n?`${5-n}개 조건이 더 필요해요`:''};
+$('#exch').addEventListener('change',exc);
+
+// ---- tiers ----
+const T=[['기업 수준','어떤 사업을 할 것인가?','최고경영층','라면·음료·건강식품 사업을 한다'],['사업부 수준','그 사업에서 어떻게 이길 것인가?','사업부장','건강식품은 프리미엄으로 차별화한다'],['기능 수준','각 부서는 무엇을 할 것인가?','마케팅·생산·재무 부서','마케팅은 30대 직장인을 겨냥해 온라인 구독으로 판다']];
+$('#tiers').innerHTML=T.map((t,i)=>`<button class="tier${i===2?' fn':''}" aria-expanded="false" data-t="${i}"><span class="k">${t[0]}</span><span class="v"><b>${t[1]}</b><span class="more" hidden><span style="color:var(--blue);font-weight:700">누가</span> ${t[2]}<br><span style="color:var(--blue);font-weight:700">예시</span> ${t[3]}</span><span class="more hint" style="margin:4px 0 0">눌러서 예시 보기</span></span></button>`).join('')+'<p class="hint" style="color:#fff">예시는 가상의 식품회사 · 마케팅은 기능 수준에서 위의 방향을 고객 접점에서 실행해요.</p>';
+$('#tiers').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);const m=b.querySelectorAll('.more');m[0].hidden=!o;m[1].hidden=o};
+
+// ---- flip cards ----
+const F=[['철도회사','우리는 기차를 운행한다','우리는 사람과 화물을 이동시킨다'],['화장품회사','우리는 화장품을 판다','우리는 아름다워지고 싶은 마음을 채운다'],['음악 스트리밍','우리는 음원을 재생한다','우리는 일상의 순간에 맞는 음악을 찾아준다'],['자동차회사 · 복습 Q4','우리는 자동차를 만든다','우리는 사람들이 안전하고 자유롭게 이동하도록 돕는다']];
+$('#fcs').innerHTML=F.map((f,i)=>`<button class="fc" data-f="${i}" aria-pressed="false"><span class="co">${f[0]}</span><span class="s">${f[1]}</span><span class="h">제품 지향 · 눌러서 뒤집기</span></button>`).join('');
+$('#fcs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=F[b.dataset.f],on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.querySelector('.s').textContent=on?f[2]:f[1];b.querySelector('.h').textContent=on?'시장 지향 · 다시 누르면 돌아가요':'제품 지향 · 눌러서 뒤집기'};
+
+// ---- goal ladder ----
+const L=[['사명','1인 가구에게 간편하고 건강한 한 끼를 제공한다','#000','#fff'],['기업 목표','2027년 매출 20% 성장','#2667ff','#fff'],['마케팅 목표','재구매율을 30%에서 40%로 올린다','#2667ff','#fff'],['마케팅 전략','구독 할인과 맞춤 메뉴 추천을 도입한다','#d9ff8f','#000'],['실행 과제','3월까지 구독 페이지 출시, 첫 구독 고객에게 쿠폰 지급','#d9ff8f','#000']];
+$('#lad').innerHTML=L.map((l,i)=>`<div class="lv${i?' hid':''}" style="margin-left:${i*3}%;background:#fff;color:#000"><span class="k" style="background:${l[2]};color:${l[3]}">${l[0]}</span><span class="v">${l[1]}</span></div>`).join('');
+let shown=1;const lad=()=>{$$('#lad .lv').forEach((x,i)=>x.classList.toggle('hid',i>=shown));$('#ladnext').disabled=shown>=L.length};
+$('#ladnext').onclick=()=>{shown=Math.min(L.length,shown+1);lad()};$('#ladall').onclick=()=>{shown=L.length;lad()};
+
+// ---- SMART ----
+const S=[['S','Specific','구체적','매출을 늘린다 → 온라인 매출을 늘린다'],['M','Measurable','측정 가능','많이 → 20%'],['A','Achievable','달성 가능','시장 1위 → 업계 평균 성장률 이상'],['R','Relevant','사명과 관련','무관한 신사업 → 사명에 맞는 사업'],['T','Time-bound','기한','언젠가 → 2027년 12월까지']];
+const man={S:false,A:false,R:false};
+$('#manual').innerHTML=['S','A','R'].map(k=>{const s=S.find(x=>x[0]===k);return`<label class="chk" style="background:#1d1d1d;color:#fff"><input type="checkbox" id="sm${k}"> ${k} · ${s[2]}인가요?</label>`}).join('');
+const smart=()=>{const g=$('#goal').value;const auto={M:/\d|퍼센트|배/.test(g),T:/\d{4}\s*년|\d+\s*월|분기|까지|이내|주\s*안|개월/.test(g)};['S','A','R'].forEach(k=>man[k]=$('#sm'+k).checked);const ok={...man,...auto};
+$('#lt').innerHTML=S.map(s=>`<div class="${ok[s[0]]?'on':''}"><span class="L">${s[0]}</span><b style="display:block;margin-top:6px">${s[2]}</b><small>${s[3]}</small><small style="margin-top:6px;font-weight:700">${s[0]==='M'||s[0]==='T'?(ok[s[0]]?'자동 확인 ✓':'자동 확인 ✗'):(ok[s[0]]?'체크함 ✓':'직접 체크')}</small></div>`).join('');
+const n=Object.values(ok).filter(Boolean).length;$('#sres').textContent=n===5?'5개 모두 충족! 좋은 목표예요.':`5개 중 ${n}개 충족 · ${S.filter(s=>!ok[s[0]]).map(s=>s[2]).join(', ')}을(를) 보완해 보세요.`};
+$('#goal').addEventListener('input',smart);$('#manual').addEventListener('change',smart);
+$$('[data-goal]').forEach(b=>b.onclick=()=>{$('#goal').value=b.dataset.goal;const good=b.classList.contains('l');['S','A','R'].forEach(k=>$('#sm'+k).checked=good);smart()});
+smart();
+
+// ---- flashcards ----
+const QA=[['필요(Needs)와 욕구(Wants)의 차이는?','필요는 원래 존재하는 결핍 상태고, 욕구는 그것을 채울 구체적 수단에 대한 바람이다. 마케터는 필요를 만들 수 없고 욕구에 영향을 준다.'],['판매 개념과 마케팅 개념의 출발점은 각각?','판매 개념은 공장(이미 만든 제품), 마케팅 개념은 시장(고객의 필요)이다.'],['가격이 더 비싼 제품의 고객가치가 더 클 수 있는 이유는?','고객비용에는 가격 외에 시간·노력·심리적 부담이 포함되고, 혜택도 더 클 수 있기 때문이다.'],["'우리는 자동차를 만든다'를 시장 지향 사명으로 바꾸면?","예: '우리는 사람들이 안전하고 자유롭게 이동하도록 돕는다.' 제품이 아니라 고객 필요(이동)를 말하면 정답이다."],["'내년에 더 잘하자'가 나쁜 목표인 이유는?",'SMART 중 구체성, 측정 가능성, 기한이 없다.']];
+$('#qas').innerHTML=QA.map((q,i)=>`<button class="qa" aria-expanded="false"><span class="qn">Q${i+1}</span><span class="qq">${q[0]}</span><span class="an">${q[1]}</span></button>`).join('');
+$('#qas').onclick=e=>{const b=e.target.closest('.qa');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')};
+
+// ---- homework (this browser only) ----
+['hw1','hw2'].forEach(id=>{const el=$('#'+id);try{el.checked=localStorage.getItem('mk12-'+id)==='1'}catch(e){}el.addEventListener('change',()=>{try{localStorage.setItem('mk12-'+id,el.checked?'1':'0')}catch(e){}})});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
