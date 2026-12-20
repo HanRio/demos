@@ -1,6 +1,8 @@
 // ponytail: 창 폭에 맞춰 iframe 배율만 바꾼다
 // 창 속 페이지는 data-w(기본 1100) 폭으로 그린 뒤 창에 맞게 줄인다
-const fitScreens=()=>document.querySelectorAll('.screen').forEach(d=>{const f=d.querySelector('iframe'),w=+f.dataset.w||1100;f.style.width=w+'px';f.style.height=w*935/950+'px';f.style.transform=`scale(${d.clientWidth/w})`});
+const fitScreens=()=>document.querySelectorAll('.screen').forEach(d=>{const f=d.querySelector('iframe'),cw=d.clientWidth;if(!cw)return;
+  // 폰에서는 폰 폭(430)으로 그려서 글자가 거의 원래 크기로 보이게
+  const w=innerWidth<=720?430:(+f.dataset.w||1100);f.style.width=w+'px';f.style.height=w*d.clientHeight/cw+'px';f.style.transform=`scale(${cw/w})`});
 const ro=new ResizeObserver(fitScreens);document.querySelectorAll('.screen').forEach(d=>ro.observe(d));fitScreens();
 
 

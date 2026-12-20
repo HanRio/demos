@@ -207,3 +207,5 @@ main>section{scroll-margin-top:84px}
 .hero-cta{position:relative}.hero .arw{width:clamp(56px,7vw,90px);left:calc(50% - clamp(220px,22vw,270px));top:-46px;transform:rotate(200deg)}
 @media (max-width:720px){.hero-cta{position:relative}.hero .arw{width:clamp(56px,7vw,90px);left:calc(50% - clamp(220px,22vw,270px));top:-46px;transform:rotate(200deg)}}
 .ttl .sc{-webkit-text-stroke:0;text-shadow:2px 2px 0 var(--ink),0 0 12px rgba(24,75,163,.5)}
+/* 폰 팝업: 창을 세로로 길게, 제목줄 높이는 폭 기준(cqw)으로 고정 */
+@media (max-width:720px){#pop .win{width:94vw;height:82dvh;aspect-ratio:auto}#pop .win .t{top:3.45cqw}#pop .win .r{top:2.12cqw}#pop .win .screen{top:11.05cqw;bottom:2.27cqw;aspect-ratio:auto}}
