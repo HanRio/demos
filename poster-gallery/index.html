@@ -14,9 +14,11 @@ main{overflow-x:clip}
 /* 원숭이: 창 크기에 맞춰 % 로 자리 잡음. .back은 창 뒤에서 위로 고개를 내밀고, .front는 창 앞에 걸친다 */
 .mk{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(24,75,163,.18))}
 .mk.back{z-index:-1;transform:translateY(-100%)}
+.mk.back4{z-index:-1}
 .mk.front{z-index:1}
 .mk2{width:58%;left:20%;top:9%}
 .mk1{width:42%;right:-12%;top:9%}
+.mk4{width:50%;left:86%;top:30%}
 .mk3{width:56%;left:74%;top:58%}
 .s{width:68%}.m{width:84%}.l{width:100%}
 /* LANDSCAPE.EXE 창: 포스터 좌표(991×1070)를 비율로 옮김 */
@@ -32,7 +34,7 @@ figcaption span{font:15px/1.6 system-ui,sans-serif;opacity:.75}
 </style></head><body>
 <main>
 <div class="col">
-<figure class="s"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
+<figure class="s"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back4 mk4" src="img/mk4.png" alt="창 옆에 기댄 안경 쓴 원숭이 인형"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
 <figure class="m"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk front mk3" src="img/mk3.png" alt="창을 가리키는 원숭이"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
 </div>
 <div class="col">
