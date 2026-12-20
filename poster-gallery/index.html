@@ -24,7 +24,8 @@ main{overflow-x:clip}
 /* LANDSCAPE.EXE 창: 포스터 좌표(991×1070)를 비율로 옮김 */
 .win{position:relative;aspect-ratio:991/1070;background:var(--ink);border-radius:3.6%/3.4%}
 .win img{position:absolute;image-rendering:pixelated}
-.win .t{left:3.23%;top:3.96%;width:35.32%}
+.win{container-type:inline-size}
+.win .t{position:absolute;left:3.2%;top:3.2%;margin:0;font:400 3.3cqw/1 Silkscreen,monospace;color:#fff;letter-spacing:.02em}
 .win .r{left:90.72%;top:1.96%;width:7.37%}
 .win .p{left:2.27%;top:10.23%;width:95.86%;border-radius:0 0 2.2% 2.2%/0 0 2.4% 2.4%}
 figcaption{margin-top:18px;line-height:1.6}
@@ -34,12 +35,12 @@ figcaption span{font:15px/1.6 system-ui,sans-serif;opacity:.75}
 </style></head><body>
 <main>
 <div class="col">
-<figure class="s"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back4 mk4" src="img/mk4.png" alt="창 옆에 기댄 안경 쓴 원숭이 인형"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
-<figure class="m"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk front mk3" src="img/mk3.png" alt="창을 가리키는 원숭이"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
+<figure class="s"><div class="win"><p class="t">LECTURE.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back4 mk4" src="img/mk4.png" alt="창 옆에 기댄 안경 쓴 원숭이 인형"></div><figcaption><b>강의 요약 노트</b><span>녹음한 강의를 요약 노트와 퀴즈로 바꾸기</span></figcaption></figure>
+<figure class="m"><div class="win"><p class="t">WEBSITE.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk front mk3" src="img/mk3.png" alt="창을 가리키는 원숭이"></div><figcaption><b>웹사이트</b><span>말로 설명해서 내 페이지 만들기</span></figcaption></figure>
 </div>
 <div class="col">
-<figure class="l"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back mk2" src="img/mk2.png" alt="창 위로 고개를 내민 원숭이"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터<br>Aseprite로 한 칸씩 되살린 그림</span></figcaption></figure>
-<figure class="m"><div class="win"><img class="t" src="img/title.png" alt=""><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back mk1" src="img/mk1.png" alt="창 모서리 뒤에서 내다보는 원숭이"></div><figcaption><b>LANDSCAPE.EXE</b><span>도트 포스터</span></figcaption></figure>
+<figure class="l"><div class="win"><p class="t">SLIDES.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back mk2" src="img/mk2.png" alt="창 위로 고개를 내민 원숭이"></div><figcaption><b>PPT</b><span>발표 자료를 AI로 빠르게 만드는 법</span></figcaption></figure>
+<figure class="m"><div class="win"><p class="t">CARDNEWS.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back mk1" src="img/mk1.png" alt="창 모서리 뒤에서 내다보는 원숭이"></div><figcaption><b>카드뉴스</b><span>한 주제를 여러 장 카드로 풀어내기</span></figcaption></figure>
 </div>
 </main>
 </body></html>
