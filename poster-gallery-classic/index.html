@@ -55,6 +55,17 @@ figcaption span{font:15px/1.6 system-ui,sans-serif;opacity:.75}
 @media (max-width:640px){main{grid-template-columns:1fr}main::before{display:none}.col .rule{margin:0}figure:has(.mk.back){margin-top:36vw}.col:nth-child(2){border-top:1px solid var(--line)}.col:nth-child(2){padding-top:0}.s,.m{width:100%}}
 /* 폰 팝업: 창을 세로로 길게, 제목줄 높이는 폭 기준(cqw)으로 고정 */
 @media (max-width:720px){#pop .win{width:94vw;height:82dvh;aspect-ratio:auto}#pop .win .t{top:3.45cqw}#pop .win .r{top:2.12cqw}#pop .win .screen{top:11.05cqw;bottom:2.27cqw;aspect-ratio:auto}}
+
+/* ===== 폰 다듬기 (아이폰 12 mini 375px ~ 320px) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+@media (max-width:720px){
+ /* 원숭이는 화면 안에서만 */
+ .mk1{width:38%;right:0}
+ .mk3{width:46%;left:auto;right:-2%;top:60%}
+ .mk4{width:28%;left:auto;right:5%;top:auto;bottom:calc(100% - 10px)}
+ figure:has(.mk4){margin-top:46vw}
+}
 </style></head><body>
 <main>
 <div class="col">

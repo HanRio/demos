@@ -44,7 +44,7 @@ const stickers=[...document.querySelectorAll('.stk,.haha')];
 // 스티커 드래그(마우스) / 톡 치면 통(터치)
 stickers.forEach(el=>{
   const boing=()=>{el.classList.remove('boing');void el.offsetWidth;el.classList.add('boing')};
-  if(!fine){el.style.pointerEvents='auto';el.addEventListener('click',boing);return}
+  if(!fine)return;
   let sx,sy,ox,oy;
   el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('grab');
     sx=e.clientX;sy=e.clientY;ox=parseFloat(el.style.getPropertyValue('--dx'))||0;oy=parseFloat(el.style.getPropertyValue('--dy'))||0});
@@ -54,7 +54,7 @@ stickers.forEach(el=>{
   el.addEventListener('pointerup',drop);el.addEventListener('pointercancel',drop);
 });
 // 스크롤 시차: 스티커마다 다른 속도로 살짝 뜬다
-if(!calm){const speed=stickers.map((_,i)=>[.06,-.05,.1,-.08,.04][i%5]);let ticking=false;
+if(!calm&&fine){const speed=stickers.map((_,i)=>[.06,-.05,.1,-.08,.04][i%5]);let ticking=false;
   const para=()=>{ticking=false;stickers.forEach((el,i)=>{const r=el.getBoundingClientRect(),mid=r.top+r.height/2-innerHeight/2;el.style.setProperty('--py',(-mid*speed[i]).toFixed(1)+'px')})};
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(para)}},{passive:true});para();}
 // 커서 반짝이(마우스만)
