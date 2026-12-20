@@ -239,3 +239,5 @@ body{-webkit-tap-highlight-color:transparent}
  .perk h3{padding-right:58px}
 }
 @media (max-width:350px){.chip{padding:8px 9px;font-size:13px}}
+.sec-t,.lead,.perk h3,.perk p,figcaption span{word-break:keep-all}
+@media (max-width:720px){.mk4{transform:scaleX(-1);right:calc(-1 * clamp(20px,5vw,72px))}}
