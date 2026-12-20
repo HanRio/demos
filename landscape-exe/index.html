@@ -5,7 +5,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#f3f0e8;overflow-x:hidden}
-#wrap{width:calc(1080px*var(--k));height:calc(1350px*var(--k));margin:0 auto}
+body{min-height:100dvh;display:grid;place-items:center;touch-action:manipulation}
+#wrap{width:calc(1080px*var(--k));height:calc(1350px*var(--k));margin:0 auto;overflow:hidden}
+#files,#note{transform:scale(var(--t,1))}#files{transform-origin:0 0}#note{transform-origin:50% 0}
 #st{position:relative;width:1080px;height:1350px;transform:scale(var(--k));transform-origin:0 0;font-family:Silkscreen,monospace;user-select:none;-webkit-user-select:none}
 #st img{position:absolute;image-rendering:pixelated;-webkit-user-drag:none;touch-action:none}
 #land{border-radius:0 0 22px 22px}
@@ -61,7 +63,7 @@ html,body{margin:0;background:#f3f0e8;overflow-x:hidden}
 </div></div>
 <script>
 const $=id=>document.getElementById(id),st=$('st');
-const fit=()=>document.documentElement.style.setProperty('--k',Math.min(1,(innerWidth-8)/1080));fit();addEventListener('resize',fit);
+const fit=()=>{const k=Math.min(1,(innerWidth-8)/1080,(innerHeight-8)/1350),r=document.documentElement.style;r.setProperty('--k',k);r.setProperty('--t',Math.max(1,.5/k));};fit();addEventListener('resize',fit);
 // loading bar
 const bar=$('bar');let n=0;setInterval(()=>{n=(n+1)%21;bar.innerHTML='';for(let i=0;i<n;i++){const b=document.createElement('i');b.style.left=(4+i*21)+'px';bar.appendChild(b)}},260);
 // sound
