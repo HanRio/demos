@@ -4,13 +4,18 @@
 <title>POSTERS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f0e8;--ink:#184ba3;--gap:clamp(20px,5vw,72px)}
+:root{--bg:#f3f0e8;--ink:#184ba3;--line:rgba(24,75,163,.28);--gap:clamp(20px,5vw,72px)}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 main{max-width:1100px;margin:0 auto;padding:clamp(40px,8vw,120px) var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .col{display:flex;flex-direction:column;gap:clamp(48px,8vw,110px)}
 .col:nth-child(2){padding-top:clamp(80px,16vw,220px)}
 figure{margin:0;position:relative;z-index:0}
-main{overflow-x:clip}
+main{overflow-x:clip;position:relative}
+/* 격자: 가운데 세로줄 + 칸마다 가로줄, 가로줄은 세로줄까지 닿게 */
+main::before{content:"";position:absolute;left:50%;top:clamp(40px,8vw,120px);bottom:clamp(40px,8vw,120px);border-left:1px solid var(--line)}
+.rule{border:0;border-top:1px solid var(--line);margin:0;align-self:stretch}
+.col:first-child .rule{margin-right:calc(var(--gap)/-2)}
+.col:nth-child(2) .rule{margin-left:calc(var(--gap)/-2)}
 /* 원숭이: 창 크기에 맞춰 % 로 자리 잡음. .back은 창 뒤에서 위로 고개를 내밀고, .front는 창 앞에 걸친다 */
 .mk{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(24,75,163,.18))}
 .mk.back{z-index:-1;transform:translateY(-100%)}
@@ -56,15 +61,17 @@ main{overflow-x:clip}
 figcaption{margin-top:18px;line-height:1.6}
 figcaption b{display:block;font:400 clamp(14px,1.6vw,18px)/1.4 Silkscreen,monospace}
 figcaption span{font:15px/1.6 system-ui,sans-serif;opacity:.75}
-@media (max-width:640px){main{grid-template-columns:1fr}.col:nth-child(2){padding-top:0}.s,.m{width:100%}}
+@media (max-width:640px){main{grid-template-columns:1fr}main::before{display:none}.col .rule{margin:0}.col:nth-child(2){padding-top:0}.s,.m{width:100%}}
 </style></head><body>
 <main>
 <div class="col">
 <figure class="s"><div class="win"><p class="t">LECTURE.EXE</p><img class="r" src="img/red.png" alt=""><section class="lec" id="lec" aria-label="강의 녹음을 요약 노트와 퀴즈로 바꾸는 과정, 누를 때마다 다음 단계"><h3><span id="lecT"></span><small id="lecN"></small></h3><div class="body" id="lecB" aria-live="polite"></div><button class="next" id="lecNext" type="button">NEXT ▶</button></section><img class="mk back4 mk4" src="img/mk4.png" alt="창 옆에 기댄 안경 쓴 원숭이 인형"></div><figcaption><b>강의 요약 노트</b><span>녹음한 강의를 요약 노트와 퀴즈로 바꾸기</span></figcaption></figure>
+<hr class="rule">
 <figure class="m"><div class="win"><p class="t">WEBSITE.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk front mk3" src="img/mk3.png" alt="창을 가리키는 원숭이"></div><figcaption><b>웹사이트</b><span>말로 설명해서 내 페이지 만들기</span></figcaption></figure>
 </div>
 <div class="col">
 <figure class="l"><div class="win"><p class="t">SLIDES.EXE</p><img class="r" src="img/red.png" alt=""><div class="p screen"><iframe src="ref/ppt/index.html" title="PPT 레퍼런스: 마케팅원론 인터랙티브 슬라이드" loading="lazy"></iframe></div><img class="mk back mk2" src="img/mk2.png" alt="창 위로 고개를 내민 원숭이"></div><figcaption><b>PPT</b><span>발표 자료를 AI로 빠르게 만드는 법</span></figcaption></figure>
+<hr class="rule">
 <figure class="m"><div class="win"><p class="t">CARDNEWS.EXE</p><img class="r" src="img/red.png" alt=""><img class="p" src="img/land.png" alt="도트 풍경"><img class="mk back mk1" src="img/mk1.png" alt="창 모서리 뒤에서 내다보는 원숭이"></div><figcaption><b>카드뉴스</b><span>한 주제를 여러 장 카드로 풀어내기</span></figcaption></figure>
 </div>
 </main>
