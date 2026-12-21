@@ -77,14 +77,12 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 
-const BLEED = 22; // 캔이 카드 위아래로 삐져나오는 높이(px), style.css의 .stage와 같아요
-const RADIUS = 22;
 
 function makeStage(host, skyName) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.autoClear = false;
   const sky = makeSky(skyName);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); // 큰 카드라 셰이더 부담을 줄여요
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   host.appendChild(renderer.domElement);
 
@@ -99,18 +97,20 @@ function makeStage(host, skyName) {
   scene.add(pivot);
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 10);
-  camera.position.set(0, 0.25, 2.6);
+  camera.position.set(0, 0.22, 3.1); // 캔이 카드 안에 여유 있게 들어오는 거리
   camera.lookAt(0, 0, 0);
 
+  const stage = { renderer, scene, camera, pivot, sky, host, visible: true, radius: 0 };
   const resize = () => {
-    const { width, height } = host.getBoundingClientRect();
+    const { clientWidth: width, clientHeight: height } = host; // 등장 애니메이션의 scale 영향 없이
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    stage.radius = parseFloat(getComputedStyle(host.parentElement).borderRadius) || 0;
   };
   new ResizeObserver(resize).observe(host);
   resize();
-  return { renderer, scene, camera, pivot, sky, host, visible: true };
+  return stage;
 }
 
 // 어떤 방법으로 만든 캔이든 높이 1, 가운데 정렬로 맞춰 갈아 끼워요.
@@ -176,7 +176,7 @@ export async function start({ cans }) {
       }
       const dpr = s.renderer.getPixelRatio();
       s.renderer.getDrawingBufferSize(size);
-      s.sky.update({ width: size.x, height: size.y, bleed: BLEED * dpr, radius: RADIUS * dpr,
+      s.sky.update({ width: size.x, height: size.y, bleed: 0, radius: s.radius * dpr,
         time: still ? 0 : t / 1000, mouse });
       s.renderer.clear();
       s.renderer.render(s.sky.scene, s.sky.camera);

@@ -12,7 +12,7 @@ const hex = (h) => {
 export const SKIES = {
   morning: { src: 'video/morning.mp4', crop: [0.6, 0, 1.12], sun: [0.15, 1.2], shadow: '#8a8fab', mid: '#dcc6c4', high: '#fff4e8',
     gradeMix: 0.5, sat: 0.95, contrast: 0.9, haze: '#fbe9dd', hazeAmt: 0.2, rays: 0.3, mist: 0.35, flare: 0.15, glint: 0.5 },
-  noon: { src: 'video/noon.mp4', crop: [0.5, 0, 1.12], sun: [0.85, 1.25], shadow: '#0f4c6b', mid: '#5cc3cf', high: '#fffaf0',
+  noon: { src: 'video/noon.mp4', crop: [0.42, 0, 1.12], sun: [0.85, 1.25], shadow: '#0f4c6b', mid: '#5cc3cf', high: '#fffaf0',
     gradeMix: 0.18, sat: 1.15, contrast: 1.08, haze: '#dff4ff', hazeAmt: 0.04, rays: 0.35, mist: 0.0, flare: 0.4, glint: 1.0 },
   afternoon: { src: 'video/afternoon.mp4', crop: [0.5, 1, 1.12], sun: [1.05, 0.95], shadow: '#3f4f66', mid: '#b7c1cc', high: '#fff1d6',
     gradeMix: 0.3, sat: 1.05, contrast: 1.05, haze: '#efe6da', hazeAmt: 0.1, rays: 0.7, mist: 0.15, flare: 0.3, glint: 0.2 },
@@ -45,7 +45,7 @@ vec3 video(vec2 uv) {
   float span = (cs.y / cs.x) * uVidAspect / uCrop.z;
   float u = (uv.x - 0.5) / uCrop.z + 0.5;
   u = mix(u, 1.0 - u, uCrop.y);
-  float v = uCrop.x + sin(uTime * 0.045 + uSun.x * 5.0) * 0.08 + (uv.y - 0.5) * span;
+  float v = uCrop.x + sin(uTime * 0.045 + uSun.x * 5.0) * 0.05 + (uv.y - 0.5) * span;
   return texture2D(uVideo, clamp(vec2(u, v), 0.001, 0.999)).rgb;
 }
 
