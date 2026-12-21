@@ -19,7 +19,7 @@ body {
 .brand p { font-size: 13px; margin-top: 6px; opacity: .7; }
 
 /* 카드 안 크기는 카드 줄 폭(cqw)에 비례해서, 넓은 화면에선 사진처럼 커져요 */
-#cards { width: min(1100px, 100%); display: grid; gap: clamp(18px, 3.5vw, 44px); container-type: inline-size; }
+#cards { width: min(900px, 100%); display: grid; gap: clamp(18px, 3.5vw, 44px); container-type: inline-size; }
 
 .card {
   position: relative; aspect-ratio: 2.4 / 1; border-radius: clamp(20px, 3.6cqw, 40px);
@@ -56,7 +56,7 @@ body {
 .sky-sunset .info, .sky-sunset .temp { text-shadow: 0 1px 8px rgb(80 40 0 / .45); }
 
 footer {
-  width: min(1100px, 100%); margin-top: clamp(24px, 4vh, 44px);
+  width: min(900px, 100%); margin-top: clamp(24px, 4vh, 44px);
   display: flex; align-items: center; gap: 14px;
   font-family: 'Italianno', cursive; font-size: clamp(30px, 3vw, 44px); color: #fff;
   text-shadow: 0 1px 2px rgb(120 90 0 / .25);
@@ -74,7 +74,7 @@ footer hr { flex: 1; border: 0; border-top: 1.5px solid #fff; }
 .switch button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--butter-2); border-color: var(--ink); }
 
-@media (max-width: 600px) { .card { aspect-ratio: auto; height: 180px; } } /* 폰에선 높이 고정 */
+@media (max-width: 600px) { .card { aspect-ratio: auto; height: 180px; } .info .desc { max-width: 8.5em; } } /* 폰에선 높이 고정 */
 
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; opacity: 1; transform: none; }

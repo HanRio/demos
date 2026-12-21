@@ -97,7 +97,7 @@ function makeStage(host, skyName) {
   scene.add(pivot);
 
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 10);
-  camera.position.set(0, 0.22, 3.1); // 캔이 카드 안에 여유 있게 들어오는 거리
+  camera.position.set(0, 0.18, 2.4); // 캔이 카드 높이의 약 85%를 채우는 거리
   camera.lookAt(0, 0, 0);
 
   const stage = { renderer, scene, camera, pivot, sky, host, visible: true, radius: 0 };
@@ -105,6 +105,7 @@ function makeStage(host, skyName) {
     const { clientWidth: width, clientHeight: height } = host; // 등장 애니메이션의 scale 영향 없이
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
+    camera.position.z = width / height < 2.2 ? 2.9 : 2.4; // 폰처럼 좁은 카드에선 캔을 조금 작게, 글자와 안 겹치게
     camera.updateProjectionMatrix();
     stage.radius = parseFloat(getComputedStyle(host.parentElement).borderRadius) || 0;
   };
