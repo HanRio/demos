@@ -151,7 +151,7 @@ void main() {
 function makeVideo(src) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const v = Object.assign(document.createElement('video'), {
-    src, muted: true, loop: true, playsInline: true, autoplay: !still, crossOrigin: 'anonymous', preload: 'auto',
+    src: new URL(src, import.meta.url).href, muted: true, loop: true, playsInline: true, autoplay: !still, crossOrigin: 'anonymous', preload: 'auto',
   });
   const state = { ready: false };
   v.addEventListener('loadeddata', () => {

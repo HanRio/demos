@@ -45,13 +45,13 @@ function cylinderUV(geo) {
 // 처음 Sculta로 바꿀 때 한 번만 불러와요.
 let loaded = null;
 export async function loadScultaCan() {
-  loaded ??= new GLTFLoader().loadAsync('can.glb').then((gltf) => ({
+  loaded ??= new GLTFLoader().loadAsync(new URL('./can.glb', import.meta.url).href).then((gltf) => ({
     gltf, bodyGeo: cylinderUV(gltf.scene.getObjectByName('body').geometry),
   }));
   const { gltf, bodyGeo } = await loaded;
   return (tex) => {
     const can = gltf.scene.clone(true);
-    const alu = aluMaterial();
+    const alu = aluMaterial({ withDrops: false });
     can.traverse((o) => {
       if (!o.isMesh) return;
       if (o.name === 'body') { o.geometry = bodyGeo; o.material = labelMaterial(tex); }
