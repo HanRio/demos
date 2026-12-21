@@ -43,11 +43,60 @@ export function makeLabelTexture(f) {
   return tex;
 }
 
-export const labelMaterial = (tex) =>
-  new THREE.MeshStandardMaterial({ map: tex, metalness: 0.25, roughness: 0.35 });
+// 차가운 캔에 맺힌 물방울: 노멀맵(볼록한 모양) + 러프니스맵(물방울만 반들반들)을 캔버스로 한 번 만들어요.
+let wet = null;
+function wetMaps() {
+  if (wet) return wet;
+  const W = 1024, H = 512;
+  const n = new Uint8ClampedArray(W * H * 4);
+  const r = new Uint8ClampedArray(W * H * 4);
+  for (let i = 0; i < W * H; i++) {
+    n.set([128, 128, 255, 255], i * 4);
+    r.set([255, 255, 255, 255], i * 4);
+  }
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const drop = (cx, cy, rad, stretch = 1) => {
+    const ry = rad * stretch;
+    for (let dy = -Math.ceil(ry); dy <= ry; dy++) {
+      const y = Math.round(cy + dy);
+      if (y < 0 || y >= H) continue;
+      for (let dx = -Math.ceil(rad); dx <= rad; dx++) {
+        const ux = dx / rad, uy = dy / ry, d = ux * ux + uy * uy;
+        if (d > 1) continue;
+        const i = (y * W + ((Math.round(cx + dx) % W) + W) % W) * 4;
+        n.set([ux * 127 + 128, uy * 127 + 128, Math.sqrt(1 - d) * 255], i); // 행이 커질수록 위(v↑)
+        r.set([30, 30, 30], i);
+      }
+    }
+  };
+  for (let k = 0; k < 750; k++) drop(rnd() * W, rnd() * H, 0.8 + rnd() * 1.6);          // 잔 물방울
+  for (let k = 0; k < 110; k++) drop(rnd() * W, rnd() * H, 2.5 + rnd() * 3.5, 1.15 + rnd() * 0.3); // 큰 물방울
+  for (let k = 0; k < 9; k++) {                                                           // 흘러내린 자국
+    const x = rnd() * W; const y = H * (0.5 + rnd() * 0.5); const len = 40 + rnd() * 120;
+    for (let t = 0; t < len; t += 3) drop(x + Math.sin(t * 0.05) * 2, y - t, 1.6 - t / len);
+    drop(x, y - len, 4, 1.3);
+  }
+  const tex = (data) => {
+    const t = new THREE.DataTexture(data, W, H);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.needsUpdate = true;
+    return t;
+  };
+  wet = { normal: tex(n), rough: tex(r) };
+  return wet;
+}
 
-export const aluMaterial = () =>
-  new THREE.MeshStandardMaterial({ color: 0xd3d5d9, metalness: 1, roughness: 0.28 });
+export const labelMaterial = (tex) => new THREE.MeshPhysicalMaterial({
+  map: tex, metalness: 0, roughness: 0.62, clearcoat: 0.2, clearcoatRoughness: 0.4, envMapIntensity: 0.6,
+  normalMap: wetMaps().normal, normalScale: new THREE.Vector2(1.2, 1.2), roughnessMap: wetMaps().rough,
+});
+
+// withDrops: UV가 있는 몸체(three.js 캔)만 물방울을 얹어요. Sculta 금속 부품은 UV가 없어서 매끈하게.
+export const aluMaterial = ({ withDrops = true } = {}) => new THREE.MeshPhysicalMaterial({
+  color: 0xd9dbdf, metalness: 1, roughness: 0.3, clearcoat: 0.2,
+  ...(withDrops && { normalMap: wetMaps().normal, normalScale: new THREE.Vector2(0.8, 0.8), roughnessMap: wetMaps().rough }),
+});
 
 function card(f, i) {
   return `
@@ -78,6 +127,15 @@ function countUp(el) {
 }
 
 
+// 사진처럼: 왼쪽 위 창가의 따뜻한 햇빛 + 오른쪽 뒤 은은한 테두리빛
+export function addCanLights(scene) {
+  const key = new THREE.DirectionalLight(0xfff0d8, 2.2);
+  key.position.set(-3, 4, 3);
+  const rim = new THREE.DirectionalLight(0xdfe8ff, 1.1);
+  rim.position.set(3, 1, -2.5);
+  scene.add(key, rim);
+}
+
 function makeStage(host, skyName) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.autoClear = false;
@@ -88,9 +146,7 @@ function makeStage(host, skyName) {
 
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(2, 3, 4);
-  scene.add(sun);
+  addCanLights(scene);
 
   const pivot = new THREE.Group();
   pivot.rotation.z = -0.12;
