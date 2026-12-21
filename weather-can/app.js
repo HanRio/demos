@@ -1,0 +1,151 @@
+// 두 페이지(three.html, sculta.html)가 같이 쓰는 화면 + 3D 무대.
+// 다른 건 캔을 만드는 방법(makeCan) 하나뿐이라 비교가 공정해요.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+export const FLAVORS = [
+  { id: 'citrus', name: 'Green Tangerine', ko: '청귤 에이드', desc: '아침 공기처럼 새콤한 첫 모금.',
+    time: '08:00 AM', temp: 22, hi: 24, lo: 17, sky: 'morning', label: '#c9e86b', ink: '#1f4d2b', accent: '#ff9f1c' },
+  { id: 'peach', name: 'Peach Soda', ko: '복숭아 소다', desc: '한낮의 햇볕을 닮은 달큰한 탄산.',
+    time: '12:30 PM', temp: 31, hi: 33, lo: 25, sky: 'noon', label: '#ffb3a7', ink: '#8a1c3b', accent: '#ffe066' },
+  { id: 'omija', name: 'Omija Sparkling', ko: '오미자 스파클링', desc: '다섯 가지 맛이 톡 터지는 오후.',
+    time: '03:00 PM', temp: 28, hi: 30, lo: 22, sky: 'afternoon', label: '#e63946', ink: '#fff3e6', accent: '#ffd6a5' },
+  { id: 'barley', name: 'Barley Cold Brew', ko: '보리 콜드브루', desc: '노을 질 무렵의 고소한 한 잔.',
+    time: '06:40 PM', temp: 24, hi: 27, lo: 19, sky: 'sunset', label: '#f1e3c6', ink: '#5a3714', accent: '#d98e32' },
+];
+
+// 캔 라벨: 1024x512 캔버스를 몸통에 한 바퀴 감아요. 같은 그림을 두 번 그려 어느 쪽에서 봐도 보이게.
+export function makeLabelTexture(f) {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = f.label; g.fillRect(0, 0, 1024, 512);
+  for (const ox of [0, 512]) {
+    g.save(); g.translate(ox, 0);
+    g.fillStyle = f.accent;
+    g.beginPath(); g.arc(256, 150, 62, 0, Math.PI * 2); g.fill();
+    g.fillStyle = f.ink; g.textAlign = 'center';
+    g.font = '700 30px "Space Grotesk", sans-serif';
+    g.fillText('S O R A', 256, 62);
+    const words = f.name.toUpperCase().split(' ');
+    g.font = '800 64px "Space Grotesk", sans-serif';
+    const lines = words.length > 2 ? [words[0], words.slice(1).join(' ')] : words;
+    lines.forEach((w, i) => g.fillText(w, 256, 290 + i * 70, 470));
+    g.font = '600 22px "Space Grotesk", sans-serif';
+    g.fillText('SPARKLING · 355ml', 256, 462);
+    g.restore();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+export const labelMaterial = (tex) =>
+  new THREE.MeshStandardMaterial({ map: tex, metalness: 0.25, roughness: 0.35 });
+
+export const aluMaterial = () =>
+  new THREE.MeshStandardMaterial({ color: 0xd3d5d9, metalness: 1, roughness: 0.28 });
+
+function card(f, i) {
+  return `
+  <article class="card sky-${f.sky}" style="--i:${i}" data-id="${f.id}">
+    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="info">
+      <h2>${f.name}</h2>
+      <p class="ko">${f.ko}</p>
+      <p class="desc">${f.desc}</p>
+      <p class="time">${f.time}</p>
+    </div>
+    <div class="can" aria-label="${f.ko} 캔 3D"></div>
+    <div class="temp">
+      <b data-temp="${f.temp}">0°</b>
+      <span>H: ${f.hi}° &nbsp;L: ${f.lo}°</span>
+    </div>
+  </article>`;
+}
+
+function countUp(el) {
+  const to = Number(el.dataset.temp);
+  const t0 = performance.now();
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / 1100);
+    el.textContent = Math.round(to * (1 - (1 - k) ** 3)) + '°';
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function makeStage(host, can) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  sun.position.set(2, 3, 4);
+  scene.add(sun);
+
+  // 어떤 방법으로 만든 캔이든 높이 1, 가운데 정렬로 맞춰요.
+  const box = new THREE.Box3().setFromObject(can);
+  const size = box.getSize(new THREE.Vector3());
+  can.position.sub(box.getCenter(new THREE.Vector3()));
+  const pivot = new THREE.Group();
+  pivot.add(can);
+  pivot.scale.setScalar(1 / size.y);
+  pivot.rotation.z = -0.12;
+  scene.add(pivot);
+
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 10);
+  camera.position.set(0, 0.25, 2.6);
+  camera.lookAt(0, 0, 0);
+
+  const resize = () => {
+    const { width, height } = host.getBoundingClientRect();
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(host);
+  resize();
+  return { renderer, scene, camera, pivot };
+}
+
+export async function start({ makeCan }) {
+  await document.fonts.load('800 64px "Space Grotesk"').catch(() => {});
+  const list = document.querySelector('#cards');
+  list.innerHTML = FLAVORS.map(card).join('');
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      countUp(e.target.querySelector('[data-temp]'));
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.4 });
+  list.querySelectorAll('.card').forEach((el) => io.observe(el));
+
+  const stages = await Promise.all(FLAVORS.map(async (f) => {
+    const host = list.querySelector(`[data-id="${f.id}"] .can`);
+    return makeStage(host, await makeCan(makeLabelTexture(f)));
+  }));
+
+  let mx = 0;
+  addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick = (t) => {
+    stages.forEach((s, i) => {
+      if (!still) {
+        s.pivot.rotation.y = t * 0.0006 + i * 1.3 + mx * 1.2;
+        s.pivot.position.y = Math.sin(t * 0.0015 + i) * 0.03;
+      }
+      s.renderer.render(s.scene, s.camera);
+    });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
