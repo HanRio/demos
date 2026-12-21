@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SORA — Drink the sky</title>
+<meta name="description" content="하늘을 닮은 네 가지 탄산, SORA. 가상의 음료 브랜드 포트폴리오.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Instrument+Serif:ital@0;1&family=Italianno&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../weather-can/style.css">
+<link rel="stylesheet" href="sora.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="top">
+  <a class="logo" href="#top" aria-label="SORA 처음으로">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M14 34a18 18 0 0 1 36 0"/><path d="M8 42h48M16 50h32M24 58h16"/>
+    </svg>
+    SORA
+  </a>
+  <div class="links">
+    <a href="#lineup">Lineup</a>
+    <a href="#sky">Today's sky</a>
+    <a href="#details">Details</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <p class="kicker">SORA · Sparkling sky drink</p>
+    <h1>Drink<br><em>the sky.</em></h1>
+    <p class="lede">하늘을 닮은 네 가지 탄산.<br>오늘의 날씨에 맞춰, 한 캔 골라 마셔요.</p>
+    <div class="chips" role="group" aria-label="첫 화면 캔 맛 고르기"></div>
+  </div>
+  <div class="hero-stage">
+    <div class="hero-can" aria-label="돌아가는 SORA 캔 3D"></div>
+  </div>
+  <a class="scroll-cue" href="#lineup">Scroll<span aria-hidden="true"></span></a>
+</header>
+
+<section class="lineup" id="lineup">
+  <div class="section-head reveal">
+    <p class="kicker">01 — Lineup</p>
+    <h2>Four skies,<br><em>four flavors.</em></h2>
+  </div>
+  <div class="rows"></div>
+</section>
+
+<section class="sky" id="sky">
+  <div class="section-head reveal">
+    <p class="kicker">02 — Today's sky</p>
+    <h2>Pick a can<br><em>by the weather.</em></h2>
+    <p class="sub">아침 바다, 한낮의 파도, 오후의 구름, 노을 진 수평선.<br>지금 하늘에 어울리는 한 캔을 골라 보세요.</p>
+  </div>
+  <main id="cards"></main>
+</section>
+
+<section class="details" id="details">
+  <div class="section-head reveal">
+    <p class="kicker">03 — Details</p>
+    <h2>Cold, crisp,<br><em>a little sunlit.</em></h2>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track"></div></div>
+  <dl class="facts reveal">
+    <div><dt>355<small>ml</small></dt><dd>한 손에 쥐는 슬림 캔</dd></div>
+    <div><dt>4</dt><dd>아침부터 노을까지, 네 가지 하늘</dd></div>
+    <div><dt>06:40<small>pm</small></dt><dd>가장 맛있는 시간은 해 질 녘</dd></div>
+  </dl>
+</section>
+
+<section class="finale" id="finale">
+  <div class="finale-cans" aria-label="SORA 캔 네 개 3D"></div>
+  <p class="script">Sora <span>—</span> Seoul</p>
+  <p class="soon">곧 만나요. <em>Coming summer 2027.</em></p>
+  <div class="switch" role="group" aria-label="캔을 만든 방법">
+    <span>3D 캔 만든 방법</span>
+    <button type="button" data-can="three" aria-pressed="true">three.js 코드</button>
+    <button type="button" data-can="sculta" aria-pressed="false">Sculta 모델링</button>
+  </div>
+  <p class="credit">가상의 브랜드로 만든 포트폴리오예요. 제품 사진은 AI(Gemini)로 만들었고, 하늘·바다 영상은 Pexels 무료 영상이에요.</p>
+</section>
+
+<script type="module" src="sora.js"></script>
+</body>
+</html>
