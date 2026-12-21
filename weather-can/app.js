@@ -2,6 +2,7 @@
 // 다른 건 캔을 만드는 방법(makeCan) 하나뿐이라 비교가 공정해요.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { makeSky } from './sky.js';
 
 export const FLAVORS = [
   { id: 'citrus', name: 'Green Tangerine', ko: '청귤 에이드', desc: '아침 공기처럼 새콤한 첫 모금.',
@@ -51,14 +52,13 @@ export const aluMaterial = () =>
 function card(f, i) {
   return `
   <article class="card sky-${f.sky}" style="--i:${i}" data-id="${f.id}">
-    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="info">
       <h2>${f.name}</h2>
       <p class="ko">${f.ko}</p>
       <p class="desc">${f.desc}</p>
       <p class="time">${f.time}</p>
     </div>
-    <div class="can" aria-label="${f.ko} 캔 3D"></div>
+    <div class="stage" aria-label="${f.ko} 캔과 ${f.time} 하늘"></div>
     <div class="temp">
       <b data-temp="${f.temp}">0°</b>
       <span>H: ${f.hi}° &nbsp;L: ${f.lo}°</span>
@@ -77,8 +77,13 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 
-function makeStage(host, can) {
+const BLEED = 22; // 캔이 카드 위아래로 삐져나오는 높이(px), style.css의 .stage와 같아요
+const RADIUS = 22;
+
+function makeStage(host, can, skyName) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.autoClear = false;
+  const sky = makeSky(skyName);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   host.appendChild(renderer.domElement);
@@ -111,7 +116,7 @@ function makeStage(host, can) {
   };
   new ResizeObserver(resize).observe(host);
   resize();
-  return { renderer, scene, camera, pivot };
+  return { renderer, scene, camera, pivot, sky, host, visible: true };
 }
 
 export async function start({ makeCan }) {
@@ -130,19 +135,35 @@ export async function start({ makeCan }) {
   list.querySelectorAll('.card').forEach((el) => io.observe(el));
 
   const stages = await Promise.all(FLAVORS.map(async (f) => {
-    const host = list.querySelector(`[data-id="${f.id}"] .can`);
-    return makeStage(host, await makeCan(makeLabelTexture(f)));
+    const host = list.querySelector(`[data-id="${f.id}"] .stage`);
+    return makeStage(host, await makeCan(makeLabelTexture(f)), f.sky);
   }));
 
-  let mx = 0;
-  addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; });
+  // 화면 밖 카드는 그리지 않아요.
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) stages.find((s) => s.host === e.target).visible = e.isIntersecting;
+  });
+  stages.forEach((s) => seen.observe(s.host));
+
+  const target = new THREE.Vector2();
+  const mouse = new THREE.Vector2();
+  addEventListener('pointermove', (e) => target.set(e.clientX / innerWidth - 0.5, 0.5 - e.clientY / innerHeight));
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const size = new THREE.Vector2();
   const tick = (t) => {
+    mouse.lerp(target, 0.05);
     stages.forEach((s, i) => {
+      if (!s.visible) return;
       if (!still) {
-        s.pivot.rotation.y = t * 0.0006 + i * 1.3 + mx * 1.2;
+        s.pivot.rotation.y = t * 0.0006 + i * 1.3 + mouse.x * 1.2;
         s.pivot.position.y = Math.sin(t * 0.0015 + i) * 0.03;
       }
+      const dpr = s.renderer.getPixelRatio();
+      s.renderer.getDrawingBufferSize(size);
+      s.sky.update({ width: size.x, height: size.y, bleed: BLEED * dpr, radius: RADIUS * dpr,
+        time: still ? 0 : t / 1000, mouse });
+      s.renderer.clear();
+      s.renderer.render(s.sky.scene, s.sky.camera);
       s.renderer.render(s.scene, s.camera);
     });
     requestAnimationFrame(tick);
