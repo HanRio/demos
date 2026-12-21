@@ -1,0 +1,91 @@
+:root {
+  --butter: #f6d867;
+  --butter-2: #fae59a;
+  --ink: #2b2410;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--butter) 0%, var(--butter-2) 100%);
+  color: var(--ink);
+  font-family: 'Space Grotesk', 'Pretendard', system-ui, sans-serif;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 48px 20px 40px;
+}
+
+.brand { text-align: center; margin-bottom: 28px; }
+.brand svg { width: 64px; height: 64px; display: block; margin: 0 auto 6px; }
+.brand h1 { font-size: 15px; letter-spacing: .5em; font-weight: 600; padding-left: .5em; }
+.brand p { font-size: 13px; margin-top: 6px; opacity: .7; }
+
+#cards { width: min(440px, 100%); display: grid; gap: 34px; }
+
+.card {
+  position: relative; height: 172px; border-radius: 22px; overflow: visible;
+  color: #fff; isolation: isolate;
+  opacity: 0; transform: translateY(40px) scale(.96);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.2, .9, .25, 1.15);
+  transition-delay: calc(var(--i) * 120ms);
+}
+.card.in { opacity: 1; transform: none; }
+.card::before { /* 하늘 */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -2;
+  background: var(--sky);
+  box-shadow: 0 10px 24px rgb(120 90 0 / .18);
+}
+.sky-morning   { --sky: linear-gradient(170deg, #7fb2e8 0%, #b9d6f2 55%, #e8eef4 100%); }
+.sky-noon      { --sky: linear-gradient(175deg, #2f7fe0 0%, #6fb0f5 60%, #bfe0ff 100%); }
+.sky-afternoon { --sky: linear-gradient(175deg, #4d8fd6 0%, #8fbde6 60%, #cfe3ee 100%); }
+.sky-sunset    { --sky: linear-gradient(175deg, #5a3b1c 0%, #c98a2e 45%, #ffd27a 75%, #fff1c4 100%); }
+
+.clouds { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; z-index: -1; }
+.clouds i {
+  position: absolute; width: 220px; height: 70px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 60%, #fff 0 28px, transparent 29px),
+    radial-gradient(circle at 52% 40%, #fff 0 38px, transparent 39px),
+    radial-gradient(circle at 74% 62%, #fff 0 26px, transparent 27px);
+  filter: blur(6px); opacity: .85;
+  animation: drift 38s linear infinite;
+}
+.clouds i:nth-child(1) { top: 70px; left: -60px; }
+.clouds i:nth-child(2) { top: -10px; left: 40%; transform: scale(1.4); animation-duration: 52s; animation-delay: -20s; }
+.clouds i:nth-child(3) { top: 110px; left: 70%; transform: scale(.8); animation-duration: 30s; animation-delay: -8s; opacity: .6; }
+.sky-sunset .clouds i { background:
+    radial-gradient(circle at 30% 60%, #ffe2a8 0 28px, transparent 29px),
+    radial-gradient(circle at 52% 40%, #fff3d6 0 38px, transparent 39px),
+    radial-gradient(circle at 74% 62%, #ffd38a 0 26px, transparent 27px); }
+@keyframes drift { from { translate: -120px 0; } to { translate: 520px 0; } }
+
+.info { position: absolute; left: 18px; top: 16px; bottom: 14px; width: 40%; display: flex; flex-direction: column; }
+.info h2 { font-size: 15px; font-weight: 700; }
+.info .ko { font-size: 11px; opacity: .85; margin-top: 2px; }
+.info .desc { word-break: keep-all; font-size: 11px; line-height: 1.4; opacity: .9; margin-top: 6px; max-width: 130px; }
+.info .time { margin-top: auto; font-size: 13px; font-weight: 700; }
+
+.can {
+  position: absolute; left: 50%; top: -22px; bottom: -22px; width: 150px;
+  translate: -50% 0; pointer-events: none;
+}
+.can canvas { width: 100% !important; height: 100% !important; display: block; }
+
+.temp { position: absolute; right: 18px; top: 10px; bottom: 14px; display: flex; flex-direction: column; align-items: flex-end; }
+.temp b { font-family: 'Doto', monospace; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -2px; }
+.temp span { margin-top: auto; font-size: 11px; font-weight: 600; }
+.sky-sunset .info, .sky-sunset .temp { text-shadow: 0 1px 8px rgb(80 40 0 / .45); }
+
+footer {
+  width: min(440px, 100%); margin-top: 26px;
+  display: flex; align-items: center; gap: 14px;
+  font-family: 'Italianno', cursive; font-size: 30px; color: #fff;
+  text-shadow: 0 1px 2px rgb(120 90 0 / .25);
+}
+footer hr { flex: 1; border: 0; border-top: 1.5px solid #fff; }
+
+.switch { margin-top: 28px; font-size: 12px; color: var(--ink); opacity: .75; }
+.switch a { color: inherit; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; opacity: 1; transform: none; }
+  .clouds i { animation: none; }
+}
