@@ -68,6 +68,60 @@ body{-webkit-tap-highlight-color:transparent}
 }
 @media (max-width:720px){.mk4{transform:scaleX(-1);right:calc(-1 * clamp(20px,5vw,72px))}}
 figcaption span{word-break:keep-all}
+
+/* ===== 커리큘럼 (키치 이전판 스타일) ===== */
+.curri{max-width:1100px;margin:0 auto;padding:clamp(40px,8vw,100px) var(--gap) clamp(70px,10vw,140px);border-top:1px solid var(--line)}
+.curri .sec-t{margin:0 0 clamp(24px,4vw,40px);font:800 clamp(28px,4.4vw,48px)/1.2 system-ui,sans-serif;color:var(--ink);word-break:keep-all}
+.curri .sec-t .en{display:block;margin-bottom:12px;font:400 clamp(13px,1.4vw,16px)/1 Silkscreen,monospace;letter-spacing:.06em}
+.weeks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.wk{display:grid;grid-template-columns:clamp(72px,11vw,120px) 1fr;background:#fff;border:1.5px solid var(--ink);border-radius:14px;color:var(--ink);overflow:hidden}
+.wk-n{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:#fff;padding:14px 6px}
+.wk-n b{font:400 12px/1 Silkscreen,monospace;letter-spacing:.1em;opacity:.75}
+.wk-n span{font:400 clamp(30px,4.6vw,50px)/1 Silkscreen,monospace}
+.wk:first-child .wk-n{background:#e0402f}
+.wk-b{padding:clamp(16px,2.4vw,26px);min-width:0}
+.wk .lv{margin:0 0 6px;font:400 12px/1.3 Silkscreen,system-ui,sans-serif;color:#e0402f;letter-spacing:.04em}
+.wk h3{margin:0 0 12px;font:800 clamp(21px,2.6vw,28px)/1.25 system-ui,sans-serif;word-break:keep-all}
+.wk ul{margin:0;padding-left:1.1em;display:grid;gap:6px;font:clamp(15px,1.5vw,17px)/1.55 system-ui,sans-serif;word-break:keep-all}
+.wk .out{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:700 15px/1.4 system-ui,sans-serif;word-break:keep-all}
+.wk .out em{font:400 11px/1 Silkscreen,system-ui,sans-serif;font-style:normal;background:var(--ink);color:#fff;padding:6px 8px}
+.has-tower .wk-b{display:grid;grid-template-columns:1fr clamp(150px,22vw,230px);column-gap:24px;align-content:start}
+.has-tower .wk-b>*:not(.tower){grid-column:1}
+.tower{grid-column:2;grid-row:1/span 6;align-self:end;text-align:center}
+.tw-t{margin:0 0 8px;font:400 11px/1 Silkscreen,monospace;letter-spacing:.06em}
+.floors{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;align-items:center;gap:4px}
+.floors li{width:calc(100% - var(--i) * 13%);padding:8px 6px;border:1.5px solid var(--ink);border-radius:6px;font:700 13px/1.2 system-ui,sans-serif;background:#fff;word-break:keep-all}
+.floors li:nth-child(2n){background:#e6ff9a}
+.floors li b{display:block;font:400 10px/1 Silkscreen,monospace;margin-bottom:3px}
+.tower.rv li{opacity:0;translate:0 -46px;transition:opacity .3s,translate .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i) * .22s + .2s)}
+.tower.rv.in li{opacity:1;translate:0 0}
+.game{margin:14px 0 0;border:1.5px dashed var(--ink);border-radius:10px;background:var(--bg)}
+.game summary{cursor:pointer;list-style:none;padding:12px 40px 12px 14px;font:700 15px/1.4 system-ui,sans-serif;position:relative;word-break:keep-all}
+.game summary::-webkit-details-marker{display:none}
+.game summary span{font:400 11px/1 Silkscreen,monospace;background:var(--ink);color:#fff;padding:4px 6px;margin-right:6px;vertical-align:2px}
+.game summary small{display:block;font-weight:500;opacity:.65;margin-top:4px}
+.game summary::after{content:"+";position:absolute;right:12px;top:50%;translate:0 -50%;font:400 18px/1 Silkscreen,monospace;transition:rotate .3s}
+.game[open] summary::after{rotate:45deg}
+.fl-list{list-style:none;margin:0;padding:0 14px 4px;display:grid;gap:8px;font:15px/1.55 system-ui,sans-serif;word-break:keep-all}
+.fl-list b{display:block}
+.fl-list q{display:block;margin-top:2px;padding:6px 10px;background:#fff;border-left:3px solid #e0402f;border-radius:4px}
+.g-sub{margin:12px 14px 6px;font:400 11px/1 Silkscreen,system-ui,sans-serif;letter-spacing:.04em}
+.g-q{margin:0 14px;padding-left:1.1em;font:15px/1.55 system-ui,sans-serif}
+.g-tags{margin:0;padding:0 14px 14px;display:flex;flex-wrap:wrap;gap:6px}
+.g-tags span{padding:5px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:600 13px/1.3 system-ui,sans-serif}
+.notes{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.notes li{padding:14px 16px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;color:var(--ink);font:700 15px/1.45 system-ui,sans-serif;word-break:keep-all}
+.notes b{display:inline-block;margin:0 6px 6px 0;font:400 11px/1 Silkscreen,monospace;padding:5px 7px;background:var(--ink);color:#fff}
+.notes small{display:block;margin-top:4px;font-weight:500;font-size:13px;opacity:.75}
+@media (prefers-reduced-motion:reduce){.tower.rv li{opacity:1;translate:0 0;transition:none}}
+@media (max-width:720px){
+ .wk{grid-template-columns:1fr}
+ .wk-n{flex-direction:row;justify-content:flex-start;padding:10px 16px;gap:10px}
+ .wk-n span{font-size:24px}
+ .has-tower .wk-b{grid-template-columns:1fr}
+ .tower{grid-column:1;grid-row:auto;margin-top:16px;max-width:240px;justify-self:center;width:100%}
+ .notes{grid-template-columns:1fr}
+}
 </style></head><body>
 <main>
 <div class="col">
@@ -81,6 +135,40 @@ figcaption span{word-break:keep-all}
 <figure class="m"><div class="win"><p class="t">CARDNEWS.EXE</p><img class="r" src="img/red.png" alt=""><div class="p screen"><iframe src="ref/cardnews/index.html" title="카드뉴스 레퍼런스: 말로만 시켜서 카드뉴스 25장 만든 8단계" loading="lazy"></iframe></div><img class="mk back mk1" src="img/mk1.png" alt="창 모서리 뒤에서 내다보는 원숭이"></div><figcaption><b>카드뉴스</b><span>한 주제를 여러 장 카드로 풀어내기</span></figcaption></figure>
 </div>
 </main>
+<section class="curri" id="curriculum" aria-labelledby="curT">
+<h2 class="sec-t" id="curT"><span class="en">Curriculum</span>5주 이렇게 가요</h2>
+<div class="board">
+<ol class="weeks">
+<li class="wk"><div class="wk-n"><b>WEEK</b><span>01</span></div>
+<div class="wk-b"><p class="lv">OT</p><h3>반가워요, AI CLUB</h3><ul><li>동아리 소개와 5주 흐름 안내</li><li>조 나누고 서로 인사하기</li><li>Claude 무료 계정 만들기</li><li>알아 두기: 무료 계정은 사용량이 5시간마다 초기화돼요. 실습은 짧게 나눠서 해요</li></ul><p class="out"><em>결과물</em>내 Claude 계정, 함께할 우리 조</p></div></li>
+<li class="wk has-tower"><div class="wk-n"><b>WEEK</b><span>02</span></div>
+<div class="wk-b"><p class="lv">MODULE 1 · 왕초보</p><h3>AI와 첫 대화</h3><ul><li>Claude로 할 수 있는 것 둘러보기</li><li>게임으로 배우는 리버스 프롬프팅: AI가 나에게 질문하게 만들기</li></ul><details class="game"><summary><span>GAME</span> 리버스 프롬프팅 탑 쌓기 <small>예시: 중간고사 공부 계획</small></summary>
+<ol class="fl-list">
+<li><b>1층 목표만 던지기</b><q>중간고사 공부 계획을 짜고 싶어. 바로 만들지 말고, 좋은 계획에 필요한 걸 나한테 하나씩 물어봐 줘.</q></li>
+<li><b>2층 인터뷰 받기</b>AI가 묻는 질문에 답하기</li>
+<li><b>3층 프롬프트 받기</b><q>지금까지 내 답을 정리해서, 이 계획을 만들 최고의 프롬프트를 써 줘.</q></li>
+<li><b>4층 실행</b>시크릿 대화를 새로 열고 3층의 프롬프트를 붙여 넣기</li>
+<li><b>5층 점검</b><q>이 계획에서 무리한 부분을 지적해 줘.</q></li>
+</ol>
+<p class="g-sub">조별 마무리 질문</p>
+<ul class="g-q"><li>AI가 물어본 것 중 내가 미처 생각 못 한 게 있었나?</li><li>이 프롬프트를 다른 주제에 쓰려면 어디를 바꾸면 될까?</li></ul>
+<p class="g-sub">다른 주제로도 쌓아 봐요</p>
+<p class="g-tags"><span>조별과제 발표 준비</span><span>동아리 MT 기획</span><span>자기소개서</span><span>자취 일주일 식단</span></p>
+</details><div class="tower" aria-label="리버스 프롬프팅 탑 쌓기 5층"><p class="tw-t">GAME · 탑 쌓기</p><ol class="floors"><li style="--i:0"><b>1F</b>목표만 던지기</li><li style="--i:1"><b>2F</b>인터뷰 받기</li><li style="--i:2"><b>3F</b>프롬프트 받기</li><li style="--i:3"><b>4F</b>실행</li><li style="--i:4"><b>5F</b>점검</li></ol></div><p class="out"><em>결과물</em>내 첫 대화, AI가 써 준 나만의 프롬프트</p></div></li>
+<li class="wk"><div class="wk-n"><b>WEEK</b><span>03</span></div>
+<div class="wk-b"><p class="lv">MODULE 2 · 왕초보 → 초급</p><h3>잘 묻는 법</h3><ul><li>맥락·예시·조건·역할 넣어 묻기 (지난주 AI가 써 준 프롬프트를 뜯어보며 배우기)</li><li>"내 질문을 더 좋게 고쳐 줘" 부탁하기</li></ul><p class="out"><em>결과물</em>같은 질문의 고치기 전/후 답변 비교</p></div></li>
+<li class="wk"><div class="wk-n"><b>WEEK</b><span>04</span></div>
+<div class="wk-b"><p class="lv">MODULE 3 · 초급</p><h3>눈에 보이는 결과물 만들기</h3><ul><li>긴 글을 도표·요약 카드로 바꾸기</li><li>수업 PDF를 올려 요약본·예상 문제 만들기</li><li>실습: 발표 대본 만들기 + AI가 맡은 청중과 질문·답변 연습</li></ul><p class="out"><em>결과물</em>도표, 시험 대비 자료, 발표 대본</p></div></li>
+<li class="wk"><div class="wk-n"><b>WEEK</b><span>05</span></div>
+<div class="wk-b"><p class="lv">MODULE 4 · 초급</p><h3>믿어도 될까?</h3><ul><li>웹 검색 켜고 출처 직접 열어 확인하기</li><li>"내 생각을 반박해 줘" 부탁하기</li><li>피드백만 받아 내 글 직접 고치기 (대신 써 달라고 하지 않기, 학교 규정 따르기)</li><li>나만의 프로젝트 하나 만들어 두기</li></ul><p class="out"><em>결과물</em>직접 고친 내 글, 계속 쓸 프로젝트</p></div></li>
+</ol>
+<ul class="notes">
+<li><b>FREE</b>전부 무료 계정으로 할 수 있어요 <small>대화, 파일 올리기, 도표·문서 만들기, 웹 검색, 프로젝트 5개</small></li>
+<li><b>TIP</b>Claude는 기억 기능이 기본으로 켜져 있어요 <small>프롬프트만으로 결과가 나오는지 보려고 탑 쌓기 4층은 시크릿 대화로 열어요</small></li>
+<li><b>NEXT</b>5주를 마치면 다음 단계로 <small>Anthropic Academy 무료 강의 "AI Fluency: Framework and foundations"(약 4시간), 수료하면 배지</small></li>
+</ul>
+</div>
+</section>
 <dialog id="pop" aria-label="크게 보기"></dialog>
 <script>
 // ponytail: 창 폭에 맞춰 iframe 배율만 바꾼다
@@ -96,6 +184,7 @@ const ro=new ResizeObserver(fitScreens);document.querySelectorAll('.screen').for
 // 블럭이 화면 아래에서 15% 들어오면 한 번만 나타난다
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('main figure').forEach(f=>{f.classList.add('rv');io.observe(f)});
+document.querySelectorAll('.tower').forEach(f=>{f.classList.add('rv');io.observe(f)});
 </script>
 <script>
 // 팝업: 창을 dialog로 옮기고(상태 유지), 자리에는 같은 높이 빈칸. 원래 자리→가운데로 커지는 FLIP
