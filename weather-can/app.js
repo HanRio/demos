@@ -141,7 +141,11 @@ export async function start({ makeCan }) {
 
   // 화면 밖 카드는 그리지 않아요.
   const seen = new IntersectionObserver((entries) => {
-    for (const e of entries) stages.find((s) => s.host === e.target).visible = e.isIntersecting;
+    for (const e of entries) {
+      const st = stages.find((s) => s.host === e.target);
+      st.visible = e.isIntersecting;
+      st.sky.setPlaying(e.isIntersecting);
+    }
   });
   stages.forEach((s) => seen.observe(s.host));
 
