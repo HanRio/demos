@@ -39,6 +39,8 @@ figure{margin:0;position:relative;z-index:0}
 /* 창 안에 실제 페이지를 띄우는 화면: 큰 화면 크기로 그린 뒤 창에 맞게 줄인다 */
 .win .screen{position:absolute;left:2.27%;top:10.23%;width:95.86%;aspect-ratio:950/935;overflow:hidden;border-radius:0 0 2.2% 2.2%/0 0 2.4% 2.4%;background:#0b0b0b}
 .screen iframe{position:absolute;left:0;top:0;width:1100px;height:1083px;border:0;transform-origin:0 0}
+.screen .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.screen iframe:not([src]){visibility:hidden}
 /* 스크롤 리빌: JS가 .rv를 붙이고, 화면에 들어오면 .in */
 .rv{opacity:0;translate:0 56px;transition:opacity 1s ease,translate 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;translate:0 0}

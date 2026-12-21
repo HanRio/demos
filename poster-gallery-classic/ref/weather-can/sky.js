@@ -151,7 +151,7 @@ void main() {
 function makeVideo(src) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const v = Object.assign(document.createElement('video'), {
-    src: new URL(src, import.meta.url).href, muted: true, loop: true, playsInline: true, autoplay: !still, crossOrigin: 'anonymous', preload: 'auto',
+    src: new URL(src, import.meta.url).href, muted: true, loop: true, playsInline: true, crossOrigin: 'anonymous', preload: 'none', // 카드가 화면 근처에 오면 그때 받아요
   });
   const state = { ready: false };
   v.addEventListener('loadeddata', () => {
@@ -162,6 +162,7 @@ function makeVideo(src) {
   tex.colorSpace = THREE.NoColorSpace; // sRGB 값을 그대로 받아 그대로 내보내요
   state.tex = tex;
   state.setPlaying = (on) => {
+    if (on && v.preload === 'none') { v.preload = 'auto'; v.load(); }
     if (still) return;
     if (on) v.play().catch(() => {}); // 자동재생이 막혀도 첫 프레임은 보여요
     else v.pause();

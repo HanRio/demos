@@ -1,8 +1,8 @@
 // SORA 화보 페이지: 라인업 사진 · 마키 · 3D 캔(첫 화면 1개, 마무리 4개) · 날씨 카드(../weather-can 재사용)
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { start, FLAVORS, makeLabelTexture, addCanLights } from '../weather-can/app.js?v=3';
-import { threeCan, loadScultaCan } from '../weather-can/cans.js?v=3';
+import { start, FLAVORS, makeLabelTexture, addCanLights } from '../weather-can/app.js?v=4';
+import { threeCan, loadScultaCan } from '../weather-can/cans.js?v=4';
 
 const NOTES = {
   citrus: { ing: 'Jeju green tangerine · Lime · Sea salt', text: '덜 익은 청귤의 쌉싸름한 향을 아침 바다처럼 맑게 담았어요. 첫 모금이 가장 상쾌해요.' },

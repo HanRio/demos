@@ -2,7 +2,7 @@
 // 다른 건 캔을 만드는 방법(makeCan) 하나뿐이라 비교가 공정해요.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { makeSky } from './sky.js?v=3';
+import { makeSky } from './sky.js?v=4';
 
 export const FLAVORS = [
   { id: 'citrus', name: 'Green Tangerine', ko: '청귤 에이드', desc: '아침 공기처럼 새콤한 첫 모금.',
@@ -216,7 +216,7 @@ export async function start({ cans }) {
       st.visible = e.isIntersecting;
       st.sky.setPlaying(e.isIntersecting);
     }
-  });
+  }, { rootMargin: '300px 0px' });
   stages.forEach((s) => seen.observe(s.host));
 
   const target = new THREE.Vector2();

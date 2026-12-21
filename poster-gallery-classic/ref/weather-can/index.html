@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SORA — 날씨 캔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Italianno&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=4">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js" crossorigin><link rel="modulepreload" href="sky.js?v=4">
+</head>
+<body>
+<header class="brand">
+  <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+    <path d="M14 34a18 18 0 0 1 36 0"/><path d="M8 42h48M16 50h32M24 58h16"/>
+  </svg>
+  <h1>SORA</h1>
+  <p>하늘을 닮은 음료 · 오늘의 날씨에 맞춰 골라 보세요</p>
+</header>
+<main id="cards"></main>
+<footer><span>Sora</span><hr><span>Seoul</span></footer>
+<div class="switch" role="group" aria-label="캔을 만든 방법">
+  <span>캔 만든 방법</span>
+  <button type="button" data-can="three" aria-pressed="true">three.js 코드</button>
+  <button type="button" data-can="sculta" aria-pressed="false">Sculta 모델링</button>
+</div>
+<!-- 배포할 때마다 ?v= 숫자를 두 페이지 모든 파일에서 같이 올려요. GitHub Pages가 10분간 캐시해서, 안 올리면 예전 파일이 섞여요. -->
+<script type="module">
+import { start } from './app.js?v=4';
+import { threeCan, loadScultaCan } from './cans.js?v=4';
+start({ cans: { three: async () => threeCan, sculta: loadScultaCan } });
+</script>
+</body>
+</html>

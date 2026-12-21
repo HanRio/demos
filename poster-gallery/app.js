@@ -7,13 +7,13 @@ const ro=new ResizeObserver(fitScreens);document.querySelectorAll('.screen').for
 
 
 // 블럭이 화면 아래에서 15% 들어오면 한 번만 나타난다
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0});
 document.querySelectorAll('.archive figure,.perk,.steps li,.board,.tower,.faq details,.sec-t,.apply>*:not(.stk)').forEach(f=>{f.classList.add('rv');io.observe(f)});
 
 // 팝업: 창을 dialog로 옮기고(상태 유지), 자리에는 같은 높이 빈칸. 원래 자리→가운데로 커지는 FLIP
 const pop=document.getElementById('pop');let cur=null,ph=null;
 const fly=(el,from,ms)=>{const to=el.getBoundingClientRect();return el.animate([{transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width})`,transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms,easing:'cubic-bezier(.2,.8,.2,1)'}).finished};
-function open(win){const r=win.getBoundingClientRect();ph=document.createElement('div');ph.className='ph';ph.style.height=r.height+'px';win.before(ph);cur=win;pop.append(win);pop.showModal();fly(win,r,450)}
+function open(win){const f=win.querySelector("iframe[data-src]:not([src])");if(f)f.src=f.dataset.src;const r=win.getBoundingClientRect();ph=document.createElement('div');ph.className='ph';ph.style.height=r.height+'px';win.before(ph);cur=win;pop.append(win);pop.showModal();fly(win,r,450)}
 async function close(){if(!cur)return;const win=cur;cur=null;const to=ph.getBoundingClientRect(),from=win.getBoundingClientRect();
   const a=win.animate([{transform:'none',transformOrigin:'0 0'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${to.width/from.width})`,transformOrigin:'0 0'}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:320,easing:'ease-in'});
   await a.finished;ph.replaceWith(win);pop.close()}
