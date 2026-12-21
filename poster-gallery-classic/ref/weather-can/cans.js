@@ -1,7 +1,7 @@
 // 캔을 만드는 두 가지 방법. 페이지 아래 버튼으로 바꿔 볼 수 있어요.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { labelMaterial, aluMaterial } from './app.js?v=2';
+import { labelMaterial, aluMaterial } from './app.js?v=3';
 
 // three.js만으로 만든 캔: 원기둥 몸통(라벨) + 회전체(Lathe) 위·아래 + 따개. 단위 m, Y가 위.
 const R = 0.033;
@@ -45,7 +45,7 @@ function cylinderUV(geo) {
 // 처음 Sculta로 바꿀 때 한 번만 불러와요.
 let loaded = null;
 export async function loadScultaCan() {
-  loaded ??= new GLTFLoader().loadAsync(new URL('./can.glb', import.meta.url).href).then((gltf) => ({
+  loaded ??= new GLTFLoader().loadAsync(new URL('./can.json', import.meta.url).href).then((gltf) => ({
     gltf, bodyGeo: cylinderUV(gltf.scene.getObjectByName('body').geometry),
   }));
   const { gltf, bodyGeo } = await loaded;
