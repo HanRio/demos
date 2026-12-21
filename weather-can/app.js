@@ -80,7 +80,7 @@ function countUp(el) {
 const BLEED = 22; // 캔이 카드 위아래로 삐져나오는 높이(px), style.css의 .stage와 같아요
 const RADIUS = 22;
 
-function makeStage(host, can, skyName) {
+function makeStage(host, skyName) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.autoClear = false;
   const sky = makeSky(skyName);
@@ -94,13 +94,7 @@ function makeStage(host, can, skyName) {
   sun.position.set(2, 3, 4);
   scene.add(sun);
 
-  // 어떤 방법으로 만든 캔이든 높이 1, 가운데 정렬로 맞춰요.
-  const box = new THREE.Box3().setFromObject(can);
-  const size = box.getSize(new THREE.Vector3());
-  can.position.sub(box.getCenter(new THREE.Vector3()));
   const pivot = new THREE.Group();
-  pivot.add(can);
-  pivot.scale.setScalar(1 / size.y);
   pivot.rotation.z = -0.12;
   scene.add(pivot);
 
@@ -119,7 +113,20 @@ function makeStage(host, can, skyName) {
   return { renderer, scene, camera, pivot, sky, host, visible: true };
 }
 
-export async function start({ makeCan }) {
+// 어떤 방법으로 만든 캔이든 높이 1, 가운데 정렬로 맞춰 갈아 끼워요.
+function setCan(stage, can) {
+  stage.pivot.clear();
+  const box = new THREE.Box3().setFromObject(can);
+  const size = box.getSize(new THREE.Vector3());
+  can.position.sub(box.getCenter(new THREE.Vector3()));
+  const fit = new THREE.Group();
+  fit.add(can);
+  fit.scale.setScalar(1 / size.y);
+  stage.pivot.add(fit);
+}
+
+// cans: { 이름: async () => (라벨 텍스처) => 캔 }  — 버튼(data-can)으로 바꿔요.
+export async function start({ cans }) {
   await document.fonts.load('800 64px "Space Grotesk"').catch(() => {});
   const list = document.querySelector('#cards');
   list.innerHTML = FLAVORS.map(card).join('');
@@ -134,10 +141,16 @@ export async function start({ makeCan }) {
   }, { threshold: 0.4 });
   list.querySelectorAll('.card').forEach((el) => io.observe(el));
 
-  const stages = await Promise.all(FLAVORS.map(async (f) => {
-    const host = list.querySelector(`[data-id="${f.id}"] .stage`);
-    return makeStage(host, await makeCan(makeLabelTexture(f)), f.sky);
-  }));
+  const stages = FLAVORS.map((f) => makeStage(list.querySelector(`[data-id="${f.id}"] .stage`), f.sky));
+  const labels = FLAVORS.map(makeLabelTexture);
+  const buttons = document.querySelectorAll('[data-can]');
+  const useCan = async (name) => {
+    const make = await cans[name]();
+    stages.forEach((s, i) => setCan(s, make(labels[i])));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.can === name)));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => useCan(b.dataset.can)));
+  await useCan('three');
 
   // 화면 밖 카드는 그리지 않아요.
   const seen = new IntersectionObserver((entries) => {
@@ -160,7 +173,6 @@ export async function start({ makeCan }) {
       if (!s.visible) return;
       if (!still) {
         s.pivot.rotation.y = t * 0.0006 + i * 1.3 + mouse.x * 1.2;
-        s.pivot.position.y = Math.sin(t * 0.0015 + i) * 0.03;
       }
       const dpr = s.renderer.getPixelRatio();
       s.renderer.getDrawingBufferSize(size);
