@@ -10,18 +10,19 @@ body {
   color: var(--ink);
   font-family: 'Space Grotesk', 'Pretendard', system-ui, sans-serif;
   display: flex; flex-direction: column; align-items: center;
-  padding: 48px 20px 40px;
+  padding: clamp(32px, 6vh, 72px) clamp(16px, 4vw, 48px) 40px;
 }
 
-.brand { text-align: center; margin-bottom: 28px; }
+.brand { text-align: center; margin-bottom: clamp(24px, 4vh, 44px); }
 .brand svg { width: 64px; height: 64px; display: block; margin: 0 auto 6px; }
 .brand h1 { font-size: 15px; letter-spacing: .5em; font-weight: 600; padding-left: .5em; }
 .brand p { font-size: 13px; margin-top: 6px; opacity: .7; }
 
-#cards { width: min(440px, 100%); display: grid; gap: 34px; }
+/* 카드 안 크기는 카드 줄 폭(cqw)에 비례해서, 넓은 화면에선 사진처럼 커져요 */
+#cards { width: min(1100px, 100%); display: grid; gap: clamp(18px, 3.5vw, 44px); container-type: inline-size; }
 
 .card {
-  position: relative; height: 172px; border-radius: 22px; overflow: visible;
+  position: relative; aspect-ratio: 2.4 / 1; border-radius: clamp(20px, 3.6cqw, 40px);
   color: #fff; isolation: isolate;
   opacity: 0; transform: translateY(40px) scale(.96);
   transition: opacity .7s ease, transform .9s cubic-bezier(.2, .9, .25, 1.15);
@@ -40,24 +41,24 @@ body {
 
 .info, .temp { z-index: 1; text-shadow: 0 1px 10px rgb(20 30 50 / .35); }
 .temp b { text-shadow: 0 2px 16px rgb(20 30 50 / .45); }
-.info { position: absolute; left: 18px; top: 16px; bottom: 14px; width: 40%; display: flex; flex-direction: column; }
-.info h2 { font-size: 15px; font-weight: 700; }
-.info .ko { font-size: 11px; opacity: .85; margin-top: 2px; }
-.info .desc { word-break: keep-all; font-size: 11px; line-height: 1.4; opacity: .9; margin-top: 6px; max-width: 130px; }
-.info .time { margin-top: auto; font-size: 13px; font-weight: 700; }
+.info { position: absolute; left: clamp(18px, 4cqw, 48px); top: clamp(16px, 3.6cqw, 40px); bottom: clamp(14px, 3.4cqw, 38px); width: 36%; display: flex; flex-direction: column; }
+.info h2 { font-size: clamp(15px, 3.4cqw, 34px); font-weight: 700; line-height: 1.1; }
+.info .ko { font-size: clamp(11px, 2.3cqw, 19px); opacity: .85; margin-top: .3em; }
+.info .desc { word-break: keep-all; font-size: clamp(11px, 2.3cqw, 18px); line-height: 1.45; opacity: .9; margin-top: .6em; max-width: 15em; }
+.info .time { margin-top: auto; font-size: clamp(13px, 2.9cqw, 26px); font-weight: 700; }
 
-.stage { position: absolute; inset: -22px 0; pointer-events: none; z-index: -1; }
+.stage { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: -1; }
 .stage canvas { width: 100% !important; height: 100% !important; display: block; }
 
-.temp { position: absolute; right: 18px; top: 10px; bottom: 14px; display: flex; flex-direction: column; align-items: flex-end; }
-.temp b { font-family: 'Doto', monospace; font-weight: 900; font-size: 64px; line-height: 1; letter-spacing: -2px; }
-.temp span { margin-top: auto; font-size: 11px; font-weight: 600; }
+.temp { position: absolute; right: clamp(18px, 4cqw, 48px); top: clamp(10px, 2.6cqw, 30px); bottom: clamp(14px, 3.4cqw, 38px); display: flex; flex-direction: column; align-items: flex-end; }
+.temp b { font-family: 'Doto', monospace; font-weight: 900; font-size: clamp(60px, 14.5cqw, 170px); line-height: 1; letter-spacing: -.03em; }
+.temp span { margin-top: auto; font-size: clamp(11px, 2.3cqw, 18px); font-weight: 600; }
 .sky-sunset .info, .sky-sunset .temp { text-shadow: 0 1px 8px rgb(80 40 0 / .45); }
 
 footer {
-  width: min(440px, 100%); margin-top: 26px;
+  width: min(1100px, 100%); margin-top: clamp(24px, 4vh, 44px);
   display: flex; align-items: center; gap: 14px;
-  font-family: 'Italianno', cursive; font-size: 30px; color: #fff;
+  font-family: 'Italianno', cursive; font-size: clamp(30px, 3vw, 44px); color: #fff;
   text-shadow: 0 1px 2px rgb(120 90 0 / .25);
 }
 footer hr { flex: 1; border: 0; border-top: 1.5px solid #fff; }
@@ -72,6 +73,8 @@ footer hr { flex: 1; border: 0; border-top: 1.5px solid #fff; }
 .switch button:hover { border-color: var(--ink); }
 .switch button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .switch button[aria-pressed="true"] { background: var(--ink); color: var(--butter-2); border-color: var(--ink); }
+
+@media (max-width: 600px) { .card { aspect-ratio: auto; height: 180px; } } /* 폰에선 높이 고정 */
 
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; opacity: 1; transform: none; }
