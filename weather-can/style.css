@@ -68,3 +68,4 @@ footer hr { flex: 1; border: 0; border-top: 1.5px solid #fff; }
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; opacity: 1; transform: none; }
 }
+.info .time, .temp span, .info .desc { text-shadow: 0 1px 3px rgb(10 20 30 / .5), 0 0 14px rgb(10 40 60 / .45); }

@@ -1,4 +1,4 @@
-// 카드 하늘: 하늘 영상(sky.mp4) 한 개를 카드마다 다른 구간으로 잘라 쓰고,
+// 카드 하늘: 카드마다 바다·하늘 영상(video/*.mp4)을 깔고,
 // 그 위에 시간대별 색보정 · 해 번짐 · 빛줄기 · 흐르는 안개 · 반짝이는 먼지 · 렌즈 플레어를 셰이더로 얹어요.
 import * as THREE from 'three';
 
@@ -7,16 +7,17 @@ const hex = (h) => {
   return new THREE.Vector3((n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
 };
 
-// crop: [영상 세로 위치(0 아래~1 위), 좌우 반전, 확대]  sun: 카드 좌표(0~1, 밖으로 나가도 됨)
+// 영상은 카드에 보이는 가로 띠만 잘라 둔 것(864x552). crop: [띠 안 세로 중심, 좌우 반전, 확대]
+// sun: 카드 좌표(0~1, 밖으로 나가도 됨)  glint: 밝은 물결·구름 위 반짝임 세기
 export const SKIES = {
-  morning: { crop: [0.78, 0, 1.12], sun: [0.08, 1.15], shadow: '#6a85b8', mid: '#b4cbee', high: '#fff4ee',
-    gradeMix: 0.5, sat: 0.95, contrast: 0.95, haze: '#eaf1fa', hazeAmt: 0.14, rays: 0.6, mist: 0.45, flare: 0.15 },
-  noon: { crop: [0.86, 1, 1.15], sun: [0.86, 1.25], shadow: '#2a5bb0', mid: '#8fbdf3', high: '#ffffff',
-    gradeMix: 0.38, sat: 1.3, contrast: 1.1, haze: '#cfe4ff', hazeAmt: 0.04, rays: 0.45, mist: 0.12, flare: 0.45 },
-  afternoon: { crop: [0.55, 0, 1.2], sun: [1.05, 0.95], shadow: '#3f4f66', mid: '#aebdcb', high: '#fff4dc',
-    gradeMix: 0.25, sat: 1.0, contrast: 1.02, haze: '#e8eef2', hazeAmt: 0.12, rays: 0.7, mist: 0.3, flare: 0.3 },
-  sunset: { crop: [0.47, 1, 1.12], sun: [0.8, 0.16], shadow: '#2a1207', mid: '#c25a24', high: '#ffe0a0',
-    gradeMix: 0.82, sat: 1.15, contrast: 1.18, haze: '#ff9a55', hazeAmt: 0.14, rays: 1.1, mist: 0.35, flare: 0.85 },
+  morning: { src: 'video/morning.mp4', crop: [0.6, 0, 1.12], sun: [0.15, 1.2], shadow: '#8a8fab', mid: '#dcc6c4', high: '#fff4e8',
+    gradeMix: 0.5, sat: 0.95, contrast: 0.9, haze: '#fbe9dd', hazeAmt: 0.2, rays: 0.3, mist: 0.35, flare: 0.15, glint: 0.5 },
+  noon: { src: 'video/noon.mp4', crop: [0.5, 0, 1.12], sun: [0.85, 1.25], shadow: '#0f4c6b', mid: '#5cc3cf', high: '#fffaf0',
+    gradeMix: 0.18, sat: 1.15, contrast: 1.08, haze: '#dff4ff', hazeAmt: 0.04, rays: 0.35, mist: 0.0, flare: 0.4, glint: 1.0 },
+  afternoon: { src: 'video/afternoon.mp4', crop: [0.5, 1, 1.12], sun: [1.05, 0.95], shadow: '#3f4f66', mid: '#b7c1cc', high: '#fff1d6',
+    gradeMix: 0.3, sat: 1.05, contrast: 1.05, haze: '#efe6da', hazeAmt: 0.1, rays: 0.7, mist: 0.15, flare: 0.3, glint: 0.2 },
+  sunset: { src: 'video/sunset.mp4', crop: [0.5, 0, 1.12], sun: [0.5, 0.8], shadow: '#2a1207', mid: '#c8642a', high: '#ffe2a6',
+    gradeMix: 0.45, sat: 1.1, contrast: 1.1, haze: '#ff9a55', hazeAmt: 0.08, rays: 1.0, mist: 0.1, flare: 0.7, glint: 1.0 },
 };
 
 const VERT = /* glsl */ `
@@ -28,7 +29,7 @@ precision highp float;
 uniform sampler2D uVideo;
 uniform vec2 uRes, uSun, uMouse;
 uniform vec3 uCrop, uShadow, uMid, uHigh, uHaze;
-uniform float uBleed, uRadius, uTime, uVidAspect, uGradeMix, uSat, uContrast, uHazeAmt, uRays, uMist, uFlare, uAlpha;
+uniform float uBleed, uRadius, uTime, uVidAspect, uGradeMix, uSat, uContrast, uHazeAmt, uRays, uMist, uFlare, uGlint, uAlpha;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -44,7 +45,7 @@ vec3 video(vec2 uv) {
   float span = (cs.y / cs.x) * uVidAspect / uCrop.z;
   float u = (uv.x - 0.5) / uCrop.z + 0.5;
   u = mix(u, 1.0 - u, uCrop.y);
-  float v = uCrop.x + sin(uTime * 0.045 + uCrop.x * 9.0) * 0.035 + (uv.y - 0.5) * span;
+  float v = uCrop.x + sin(uTime * 0.045 + uSun.x * 5.0) * 0.08 + (uv.y - 0.5) * span;
   return texture2D(uVideo, clamp(vec2(u, v), 0.001, 0.999)).rgb;
 }
 
@@ -124,47 +125,62 @@ void main() {
     col += mix(vec3(1.0, 0.75, 0.45), vec3(0.6, 0.8, 1.0), float(k) / 3.0) * g * 0.07 * uFlare;
   }
 
-  col += sunCol * dust(uv, asp) * (0.35 + exp(-d * 1.5)) * 0.9;
+  // 할레이션: 밝은 부분 주변이 따뜻하게 번지는 필름 느낌
+  float bloom = 0.0;
+  for (int k = 0; k < 8; k++) {
+    float a = float(k) * 0.785;
+    vec2 o = vec2(cos(a), sin(a)) / asp;
+    bloom += smoothstep(0.7, 1.0, luma(video(suv + o * 0.025))) + smoothstep(0.7, 1.0, luma(video(suv + o * 0.06)));
+  }
+  col += mix(sunCol, vec3(1.0, 0.55, 0.35), 0.35) * bloom / 16.0 * 0.35;
+
+  // 반짝임: 밝은 물결·구름 위에서만 강하게
+  float bright = smoothstep(0.62, 0.95, luma(video(suv)));
+  col += sunCol * dust(uv, asp) * (bright * uGlint * 1.6 + 0.12) * (0.5 + exp(-d * 1.5));
 
   // 글자 자리(왼쪽·오른쪽)만 살짝 눌러 읽기 좋게, 가장자리 비네팅, 필름 그레인
   col *= 1.0 - 0.07 * (smoothstep(0.42, 0.0, uv.x) + smoothstep(0.7, 1.0, uv.x));
+  col *= 1.0 - 0.14 * smoothstep(0.3, 0.0, uv.y); // 아래쪽 작은 글자 자리
   col *= mix(0.93, 1.0, smoothstep(0.95, 0.35, length((uv - 0.5) * vec2(1.0, 0.85))));
   col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.035;
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), alpha);
 }`;
 
-let videoTex = null;
-let ready = false;
-function sharedVideo() {
-  if (videoTex) return videoTex;
+// 카드마다 영상 하나. 화면에 보일 때만 재생해요(setPlaying).
+function makeVideo(src) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const v = Object.assign(document.createElement('video'), {
-    src: 'sky.mp4', muted: true, loop: true, playsInline: true, autoplay: true, crossOrigin: 'anonymous',
+    src, muted: true, loop: true, playsInline: true, autoplay: !still, crossOrigin: 'anonymous', preload: 'auto',
   });
-  v.addEventListener('playing', () => { ready = true; }, { once: true });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    v.autoplay = false;
-    v.addEventListener('loadeddata', () => { v.currentTime = 6; ready = true; }, { once: true });
-  } else {
-    v.play().catch(() => {}); // 자동재생이 막혀도 첫 프레임은 보여요
-    v.addEventListener('loadeddata', () => { ready = true; }, { once: true });
-  }
-  videoTex = new THREE.VideoTexture(v);
-  videoTex.colorSpace = THREE.NoColorSpace; // sRGB 값을 그대로 받아 그대로 내보내요
-  return videoTex;
+  const state = { ready: false };
+  v.addEventListener('loadeddata', () => {
+    if (still) v.currentTime = 2;
+    state.ready = true;
+  }, { once: true });
+  const tex = new THREE.VideoTexture(v);
+  tex.colorSpace = THREE.NoColorSpace; // sRGB 값을 그대로 받아 그대로 내보내요
+  state.tex = tex;
+  state.setPlaying = (on) => {
+    if (still) return;
+    if (on) v.play().catch(() => {}); // 자동재생이 막혀도 첫 프레임은 보여요
+    else v.pause();
+  };
+  return state;
 }
 
 export function makeSky(skyName) {
   const s = SKIES[skyName];
-  const tex = sharedVideo();
+  const vid = makeVideo(s.src);
+  const tex = vid.tex;
   const uniforms = {
     uVideo: { value: tex }, uRes: { value: new THREE.Vector2(1, 1) }, uBleed: { value: 0 }, uRadius: { value: 0 },
-    uTime: { value: 0 }, uVidAspect: { value: 864 / 1536 }, uAlpha: { value: 0 },
+    uTime: { value: 0 }, uVidAspect: { value: 864 / 552 }, uAlpha: { value: 0 },
     uMouse: { value: new THREE.Vector2() }, uSun: { value: new THREE.Vector2(...s.sun) },
     uCrop: { value: new THREE.Vector3(...s.crop) },
     uShadow: { value: hex(s.shadow) }, uMid: { value: hex(s.mid) }, uHigh: { value: hex(s.high) }, uHaze: { value: hex(s.haze) },
     uGradeMix: { value: s.gradeMix }, uSat: { value: s.sat }, uContrast: { value: s.contrast }, uHazeAmt: { value: s.hazeAmt },
-    uRays: { value: s.rays }, uMist: { value: s.mist }, uFlare: { value: s.flare },
+    uRays: { value: s.rays }, uMist: { value: s.mist }, uFlare: { value: s.flare }, uGlint: { value: s.glint },
   };
   const mesh = new THREE.Mesh(
     new THREE.PlaneGeometry(2, 2),
@@ -175,6 +191,7 @@ export function makeSky(skyName) {
   return {
     scene,
     camera: new THREE.Camera(),
+    setPlaying: vid.setPlaying,
     // 매 프레임: 크기(px), 시간, 마우스
     update({ width, height, bleed, radius, time, mouse }) {
       uniforms.uRes.value.set(width, height);
@@ -182,7 +199,7 @@ export function makeSky(skyName) {
       uniforms.uRadius.value = radius;
       uniforms.uTime.value = time;
       uniforms.uMouse.value.copy(mouse);
-      if (ready) uniforms.uAlpha.value = Math.min(1, uniforms.uAlpha.value + 0.03);
+      if (vid.ready) uniforms.uAlpha.value = Math.min(1, uniforms.uAlpha.value + 0.03);
     },
   };
 }
