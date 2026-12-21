@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Instrument+Serif:ital@0;1&family=Italianno&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../weather-can/style.css">
-<link rel="stylesheet" href="sora.css">
+<link rel="stylesheet" href="../weather-can/style.css?v=2">
+<link rel="stylesheet" href="sora.css?v=2">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -89,6 +89,7 @@
   <p class="credit">가상의 브랜드로 만든 포트폴리오예요. 제품 사진은 AI(Gemini)로 만들었고, 하늘·바다 영상은 Pexels 무료 영상이에요.</p>
 </section>
 
-<script type="module" src="sora.js"></script>
+<!-- 배포할 때마다 ?v= 숫자를 두 페이지 모든 파일에서 같이 올려요. GitHub Pages가 10분간 캐시해서, 안 올리면 예전 파일이 섞여요. -->
+<script type="module" src="sora.js?v=2"></script>
 </body>
 </html>

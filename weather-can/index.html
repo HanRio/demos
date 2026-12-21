@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Italianno&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -30,9 +30,10 @@
   <button type="button" data-can="three" aria-pressed="true">three.js 코드</button>
   <button type="button" data-can="sculta" aria-pressed="false">Sculta 모델링</button>
 </div>
+<!-- 배포할 때마다 ?v= 숫자를 두 페이지 모든 파일에서 같이 올려요. GitHub Pages가 10분간 캐시해서, 안 올리면 예전 파일이 섞여요. -->
 <script type="module">
-import { start } from './app.js';
-import { threeCan, loadScultaCan } from './cans.js';
+import { start } from './app.js?v=2';
+import { threeCan, loadScultaCan } from './cans.js?v=2';
 start({ cans: { three: async () => threeCan, sculta: loadScultaCan } });
 </script>
 </body>
