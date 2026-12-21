@@ -122,6 +122,27 @@ figcaption span{word-break:keep-all}
  .tower{grid-column:1;grid-row:auto;margin-top:16px;max-width:240px;justify-self:center;width:100%}
  .notes{grid-template-columns:1fr}
 }
+
+/* 배경: 하늘 사진(고정) + 먼지 낀 파란 톤 + 종이 결 노이즈 */
+html{background:#6f9cc4}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+body::before{background:url(img/sky-wide.webp) center 70%/cover no-repeat;filter:saturate(.8) contrast(.92) brightness(1.08)}
+@media (max-aspect-ratio:1/1){body::before{background-image:url(img/sky-tall.webp)}}
+body::after{z-index:-1;background:
+ radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(30,55,90,.12)),
+ linear-gradient(rgba(120,160,195,.18),rgba(120,160,195,.18)),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+/* 하늘 위에서 읽히게: 선은 흰 접힌 자국, 설명은 반투명 흰 라벨, 제목은 흰 글씨 */
+:root{--line:rgba(255,255,255,.55)}
+html{background:#6f9cc4}body{background:transparent}
+body{overflow-x:clip}
+main::before{box-shadow:1px 0 0 rgba(25,55,95,.16)}
+.rule{box-shadow:0 1px 0 rgba(25,55,95,.16)}
+figcaption b,figcaption span{display:inline-block;padding:.25em .55em;background:rgba(255,255,255,.88);border-radius:4px}
+figcaption b{margin-bottom:6px}
+figcaption span{opacity:1;color:var(--ink)}
+.curri .sec-t{color:#fff;text-shadow:0 1px 2px rgba(24,75,163,.95),0 0 16px rgba(24,75,163,.6)}
+.game{background:#fdfaf1}
 </style></head><body>
 <main>
 <div class="col">
