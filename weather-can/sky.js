@@ -142,7 +142,7 @@ function sharedVideo() {
     src: 'sky.mp4', muted: true, loop: true, playsInline: true, autoplay: true, crossOrigin: 'anonymous',
   });
   v.addEventListener('playing', () => { ready = true; }, { once: true });
-  v.addEventListener('loadeddata', () => { v.playbackRate = 0.6; });
+  v.addEventListener('loadeddata', () => { v.playbackRate = 0.3; });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     v.autoplay = false;
     v.addEventListener('loadeddata', () => { v.currentTime = 6; ready = true; }, { once: true });
