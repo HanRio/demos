@@ -8,7 +8,7 @@ const ro=new ResizeObserver(fitScreens);document.querySelectorAll('.screen').for
 
 // 블럭이 화면 아래에서 15% 들어오면 한 번만 나타난다
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.archive figure,.perk,.steps li,.board,.stamp,.faq details,.sec-t,.apply>*:not(.stk)').forEach(f=>{f.classList.add('rv');io.observe(f)});
+document.querySelectorAll('.archive figure,.perk,.steps li,.board,.tower,.faq details,.sec-t,.apply>*:not(.stk)').forEach(f=>{f.classList.add('rv');io.observe(f)});
 
 // 팝업: 창을 dialog로 옮기고(상태 유지), 자리에는 같은 높이 빈칸. 원래 자리→가운데로 커지는 FLIP
 const pop=document.getElementById('pop');let cur=null,ph=null;
