@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Claude 모의투자</title>
+<meta name="description" content="실제 과거 시세로 Claude가 1,000만 원을 굴린 기록을 재생하고, 직접 겨뤄 보는 데모.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header>
+  <h1>Claude 모의투자</h1>
+  <div class="score" id="score"></div>
+</header>
+<main>
+  <section class="watch" aria-label="종목"><div id="watch"></div></section>
+
+  <section class="center">
+    <div class="tools">
+      <div class="tabs" id="views" role="group" aria-label="보기"><button type="button" data-v="candle" aria-pressed="true">차트</button><button type="button" data-v="race" aria-pressed="false">수익률 비교</button><button type="button" data-v="ridge" aria-pressed="false">3D</button></div>
+      <div class="tabs" id="ranges" role="group" aria-label="기간"><button type="button" data-n="60" aria-pressed="false">3개월</button><button type="button" data-n="120" aria-pressed="false">6개월</button><button type="button" data-n="245" aria-pressed="true">1년</button><button type="button" data-n="0" aria-pressed="false">전체</button></div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="cv" role="img" aria-label="주가 차트"></canvas>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="toast" id="toast" aria-live="off"></div>
+  </section>
+
+  <form class="ticket" id="ticket">
+    <h2>주문 <b id="tName"></b></h2>
+    <dl><div><dt>체결일</dt><dd id="tDate"></dd></div><div><dt>종가</dt><dd id="tPrice"></dd></div><div><dt>내 현금</dt><dd id="tCash"></dd></div><div><dt>내 보유</dt><dd id="tHold"></dd></div></dl>
+    <label for="qty">수량</label>
+    <input id="qty" type="number" min="1" step="1" value="10" inputmode="numeric" required>
+    <div class="qty"><button type="button" data-p="0.25">25%</button><button type="button" data-p="0.5">50%</button><button type="button" data-p="1">최대</button></div>
+    <label for="memo">메모</label>
+    <input id="memo" type="text" maxlength="60" placeholder="왜 샀는지 적어 두기">
+    <div class="act"><button class="buy" type="submit" value="buy">매수</button><button class="sell" type="submit" value="sell">매도</button></div>
+    <p class="msg" id="msg" role="status">날짜를 과거로 돌려 산 뒤 재생하면 결과가 보입니다.</p>
+  </form>
+
+  <div class="bottom">
+  <section class="hold">
+    <div class="tools"><h2>보유 종목</h2><div class="tabs" id="who" role="group" aria-label="계좌"><button type="button" data-who="ai" aria-pressed="true">Claude</button><button type="button" data-who="me" aria-pressed="false">나</button></div></div>
+    <div class="split"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="자산 배분"></svg><div class="scroll" tabindex="0" aria-label="보유 종목 표"><table><thead><tr><th>종목</th><th>수량</th><th>평단가</th><th>평가금액</th><th>비중</th><th>수익률</th></tr></thead><tbody id="holdRows"></tbody></table></div></div>
+  </section>
+
+  <section class="log">
+    <div class="tools"><h2>매매일지</h2><button type="button" class="reset" id="reset">내 기록 지우기</button></div>
+    <ol id="log" class="scroll" tabindex="0" aria-label="매매일지 목록"></ol>
+  </section>
+  </div>
+</main>
+<footer>
+  <button id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d=""/></svg><span></span></button>
+  <button id="speed" type="button" aria-label="재생 속도">1배</button>
+  <input id="scrub" type="range" min="0" step="1" aria-label="날짜">
+  <output id="date"></output>
+  <p id="note"></p>
+</footer>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
