@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>기획서 A/B 비교 | 메이크랩</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; grid-template-rows: 60px minmax(0, 1fr); font-family: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif; letter-spacing: -0.02em; background: #0b2e2c; }
+nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+button { border: 0; border-radius: 12px; font: inherit; font-weight: 700; color: #d9ebe7; background: #174340; cursor: pointer; }
+[aria-pressed="true"] { color: #0b2e2c; background: #fff; }
+:focus-visible { outline: 3px solid #a9ded3; outline-offset: 2px; }
+main { position: relative; }
+iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #f2f5f4; }
+[data-show="a"] #b, [data-show="b"] #a { visibility: hidden; }
+</style>
+</head>
+<body data-show="a">
+<nav aria-label="비교할 안"><button type="button" data-to="a">A 지금 홈페이지</button><button type="button" data-to="b">B 돌아가는 기획서</button></nav>
+<main>
+  <iframe id="a" title="A, 지금 홈페이지의 기획서" src="https://makelab-study.vercel.app/#output"></iframe>
+  <iframe id="b" title="B, 돌아가는 기획서" src="./"></iframe>
+</main>
+<script>
+const buttons = [...document.querySelectorAll('button')];
+const show = (id) => {
+  document.body.dataset.show = id;
+  buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.to === id));
+};
+buttons.forEach((b) => { b.onclick = () => show(b.dataset.to); });
+show(location.hash === '#b' ? 'b' : 'a');
+</script>
+</body>
+</html>
